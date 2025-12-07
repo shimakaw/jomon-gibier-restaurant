@@ -19,7 +19,18 @@ function ForestContent() {
   const { addInventory, gameState, SEASONS } = useGame();
   const [gathering, setGathering] = useState(null);
   const [results, setResults] = useState([]);
+  const [showGuide, setShowGuide] = useState(false);
   const season = SEASONS[gameState.season];
+
+  const resourceGuide = [
+    { resource: '木', icon: '🪵', uses: ['罠の材料', '石斧の材料', '燃料'] },
+    { resource: '石', icon: '🪨', uses: ['石斧', '石包丁', '罠の材料'] },
+    { resource: '粘土', icon: '🏺', uses: ['土器を作る'] },
+    { resource: '草', icon: '🌿', uses: ['縄を作る', '罠の材料'] },
+    { resource: '果実', icon: '🫐', uses: ['料理の材料'] },
+    { resource: 'キノコ', icon: '🍄', uses: ['料理の材料', 'スープ'] },
+    { resource: '野草', icon: '🥬', uses: ['料理の材料', 'スープ'] }
+  ];
 
   const handleGather = (spot) => {
     setGathering(spot.id);
@@ -56,6 +67,60 @@ function ForestContent() {
             <span className="text-5xl">🌲</span>
             <h1 className="text-2xl font-bold text-green-100 mt-2">森で採取</h1>
             <p className="text-green-300/60 text-sm">木・石・粘土・草・キノコ・果実を採取できます</p>
+          </div>
+
+          {/* Resource Guide Panel */}
+          <div className="mb-4">
+            <button
+              onClick={() => setShowGuide(!showGuide)}
+              className="w-full bg-green-950/50 hover:bg-green-950/70 rounded-xl p-3 border border-green-800/30 transition-colors flex items-center justify-between"
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-xl">📚</span>
+                <span className="text-green-200 font-medium">資源ガイド</span>
+              </div>
+              <span className="text-green-400 text-xl">{showGuide ? '▼' : '▶'}</span>
+            </button>
+            
+            <AnimatePresence>
+              {showGuide && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="bg-green-950/30 rounded-xl p-4 mt-2 border border-green-800/20">
+                    <div className="space-y-3">
+                      {resourceGuide.map((item, i) => (
+                        <motion.div
+                          key={item.resource}
+                          initial={{ x: -20, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ delay: i * 0.05 }}
+                          className="bg-stone-900/40 rounded-lg p-3"
+                        >
+                          <div className="flex items-start gap-3">
+                            <span className="text-2xl">{item.icon}</span>
+                            <div className="flex-1">
+                              <p className="text-green-200 font-medium mb-1">{item.resource}</p>
+                              <div className="space-y-1">
+                                {item.uses.map((use, j) => (
+                                  <p key={j} className="text-green-400/80 text-xs flex items-center gap-1">
+                                    <span className="text-green-500">→</span>
+                                    {use}
+                                  </p>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
