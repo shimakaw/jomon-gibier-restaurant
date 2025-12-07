@@ -63,6 +63,8 @@ export function GameProvider({ children }) {
     season: 'spring',
     money: 0,
     reputation: 0,
+    trapLevel: 0,
+    huntingSkill: 0,
     unlockedTechs: [],
     unlockedDeerParts: [],
     unlockedRecipes: [],
@@ -183,6 +185,14 @@ export function GameProvider({ children }) {
     setGameState(s => ({ ...s, totalHunts: s.totalHunts + 1 }));
   };
 
+  const increaseTrapLevel = () => {
+    setGameState(s => ({ ...s, trapLevel: Math.min(s.trapLevel + 1, 10) }));
+  };
+
+  const increaseHuntingSkill = () => {
+    setGameState(s => ({ ...s, huntingSkill: Math.min(s.huntingSkill + 1, 10) }));
+  };
+
   const resetGame = () => {
     localStorage.removeItem('jomonGameState');
     setGameState({
@@ -190,6 +200,8 @@ export function GameProvider({ children }) {
       season: 'spring',
       money: 0,
       reputation: 0,
+      trapLevel: 0,
+      huntingSkill: 0,
       unlockedTechs: [],
       unlockedDeerParts: [],
       unlockedRecipes: [],
@@ -220,6 +232,8 @@ export function GameProvider({ children }) {
       addReputation,
       incrementCustomersServed,
       incrementHunts,
+      increaseTrapLevel,
+      increaseHuntingSkill,
       resetGame,
       TECHNOLOGIES,
       DEER_PARTS,
