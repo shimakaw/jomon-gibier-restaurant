@@ -117,16 +117,16 @@ function RestaurantContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🏠</span>
-            <h1 className="text-2xl font-bold text-amber-100 mt-2">Jomon Restaurant</h1>
-            <p className="text-amber-300/60 text-sm">{season.icon} {season.flavorNote}</p>
+            <h1 className="text-2xl font-bold text-amber-100 mt-2">レストラン</h1>
+            <p className="text-amber-300/60 text-sm">お客さんに縄文料理を提供します</p>
           </div>
 
           {!isOpen ? (
             <div className="text-center">
               <p className="text-stone-400 mb-4">
                 {availableRecipes.length > 0 
-                  ? `You have ${availableRecipes.length} dishes ready to serve`
-                  : 'Cook some dishes first!'}
+                  ? `${availableRecipes.length}品の料理が準備できています`
+                  : '先に料理を作りましょう！'}
               </p>
               <ActionButton
                 onClick={() => setIsOpen(true)}
@@ -135,21 +135,21 @@ function RestaurantContent() {
                 size="lg"
                 icon="🔔"
               >
-                Open Restaurant
+                開店する
               </ActionButton>
             </div>
           ) : (
             <>
               <div className="flex justify-between items-center mb-4">
-                <p className="text-amber-200 font-medium">Restaurant Open</p>
+                <p className="text-amber-200 font-medium">営業中</p>
                 <ActionButton onClick={closeRestaurant} variant="danger" size="sm">
-                  Close
+                  閉店
                 </ActionButton>
               </div>
 
               {/* Waiting customers */}
               <div className="space-y-3 mb-6">
-                <h3 className="text-stone-400 text-sm">Waiting Customers ({customers.length}/4)</h3>
+                <h3 className="text-stone-400 text-sm">待っているお客様 ({customers.length}/4)</h3>
                 <AnimatePresence>
                   {customers.map(customer => {
                     const hasFood = (gameState.inventory[customer.wants.id] || 0) > 0;
@@ -180,7 +180,7 @@ function RestaurantContent() {
                             variant={hasFood ? 'success' : 'secondary'}
                             size="sm"
                           >
-                            Serve
+                            提供
                           </ActionButton>
                         </div>
                         {/* Patience bar */}
@@ -196,13 +196,13 @@ function RestaurantContent() {
                   })}
                 </AnimatePresence>
                 {customers.length === 0 && (
-                  <p className="text-stone-500 text-center py-4">Waiting for customers...</p>
+                  <p className="text-stone-500 text-center py-4">お客様を待っています...</p>
                 )}
               </div>
 
               {/* Available dishes */}
               <div className="bg-stone-900/40 rounded-xl p-4">
-                <h3 className="text-stone-400 text-sm mb-2">Your Menu</h3>
+                <h3 className="text-stone-400 text-sm mb-2">メニュー</h3>
                 <div className="flex flex-wrap gap-2">
                   {availableRecipes.map(recipe => (
                     <div key={recipe.id} className="flex items-center gap-2 bg-stone-700/50 px-3 py-2 rounded-xl">
@@ -211,7 +211,7 @@ function RestaurantContent() {
                     </div>
                   ))}
                   {availableRecipes.length === 0 && (
-                    <p className="text-stone-500 text-sm">No dishes available - cook more!</p>
+                    <p className="text-stone-500 text-sm">料理がありません - 調理しましょう！</p>
                   )}
                 </div>
               </div>
@@ -231,28 +231,28 @@ function RestaurantContent() {
             >
               <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50 text-center">
                 <span className="text-6xl block">{serveResult.customer.icon}</span>
-                <h3 className="text-xl font-bold text-amber-100 mt-4">Customer Satisfied!</h3>
-                <p className="text-stone-400">{serveResult.customer.name} enjoyed the {serveResult.customer.wants.name}</p>
+                <h3 className="text-xl font-bold text-amber-100 mt-4">お客様が満足しました！</h3>
+                <p className="text-stone-400">{serveResult.customer.name}さんは{serveResult.customer.wants.name}を喜んでいます</p>
                 
                 <div className="mt-4 space-y-2 bg-amber-950/50 rounded-xl p-3">
                   <div className="flex justify-between text-sm">
-                    <span className="text-stone-400">Base price</span>
+                    <span className="text-stone-400">基本料金</span>
                     <span className="text-amber-300">🐚 {serveResult.earnings}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-stone-400">Tip</span>
+                    <span className="text-stone-400">チップ</span>
                     <span className="text-green-400">🐚 +{serveResult.tip}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-stone-400">Satisfaction bonus</span>
+                    <span className="text-stone-400">満足度ボーナス</span>
                     <span className="text-green-400">🐚 +{serveResult.bonus}</span>
                   </div>
                   <div className="border-t border-amber-800 pt-2 flex justify-between font-bold">
-                    <span className="text-amber-200">Total</span>
+                    <span className="text-amber-200">合計</span>
                     <span className="text-amber-400">🐚 {serveResult.total}</span>
                   </div>
                 </div>
-                <p className="text-amber-400/50 text-sm mt-4">Tap to continue</p>
+                <p className="text-amber-400/50 text-sm mt-4">タップして続ける</p>
               </div>
             </motion.div>
           )}

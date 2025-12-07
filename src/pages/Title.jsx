@@ -64,28 +64,18 @@ function TitleContent() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="text-5xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 mt-6 tracking-tight"
-          style={{ fontFamily: 'serif' }}
+          className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 mt-6"
         >
-          JOMON
+          縄文ジビエの火の店
         </motion.h1>
-        
-        <motion.h2
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="text-3xl sm:text-4xl font-bold text-amber-100/90 tracking-widest mt-2"
-        >
-          GIBIER
-        </motion.h2>
         
         <motion.p
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.9 }}
-          className="text-lg text-amber-300/70 mt-3 tracking-[0.3em]"
+          transition={{ delay: 0.7 }}
+          className="text-sm sm:text-base text-amber-300/80 mt-4 px-6 leading-relaxed"
         >
-          RESTAURANT
+          火を起こすところから始まる、<br />縄文時代の料理と狩猟のシミュレーション
         </motion.p>
       </motion.div>
 
@@ -102,9 +92,9 @@ function TitleContent() {
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(217, 119, 6, 0.3)' }}
                 whileTap={{ scale: 0.95 }}
-                className="w-56 py-4 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 text-amber-100 text-xl font-bold rounded-2xl shadow-xl border border-amber-500/30 tracking-wide"
+                className="w-56 py-4 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 text-amber-100 text-xl font-bold rounded-2xl shadow-xl border border-amber-500/30"
               >
-                Start Game
+                ゲーム開始
               </motion.button>
             </Link>
 
@@ -117,7 +107,7 @@ function TitleContent() {
               }}
               className="w-56 py-3 bg-stone-800/60 text-stone-300 font-medium rounded-xl border border-stone-600/30 block mx-auto hover:bg-stone-700/60 transition-colors"
             >
-              New Game
+              新しいゲーム
             </motion.button>
           </motion.div>
         )}
@@ -129,7 +119,7 @@ function TitleContent() {
         transition={{ delay: 2 }}
         className="absolute bottom-8 text-stone-500 text-sm z-10"
       >
-        A Prehistoric Cooking Simulation
+        先史時代の料理シミュレーション
       </motion.p>
     </div>
   );

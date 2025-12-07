@@ -7,26 +7,26 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const WORKER_TYPES = {
   hunter: { 
-    name: 'Hunter', 
+    name: '狩人', 
     icon: '🏹', 
-    description: 'Helps gather meat from hunts',
-    bonus: '+10% meat from hunts per level',
+    description: '狩猟を手伝います',
+    bonus: 'レベルごとに+10%の肉',
     baseCost: 50,
     color: 'from-amber-700 to-amber-900'
   },
   cook: { 
-    name: 'Cook', 
+    name: '料理係', 
     icon: '👨‍🍳', 
-    description: 'Assists in the kitchen',
-    bonus: '+5% satisfaction per level',
+    description: '調理を手伝います',
+    bonus: 'レベルごとに+5%の満足度',
     baseCost: 60,
     color: 'from-orange-700 to-orange-900'
   },
   crafter: { 
-    name: 'Crafter', 
+    name: 'クラフト係', 
     icon: '⚒️', 
-    description: 'Helps with crafting items',
-    bonus: '+8% chance for extra items per level',
+    description: '工芸を手伝います',
+    bonus: 'レベルごとに+8%の追加アイテム',
     baseCost: 40,
     color: 'from-stone-600 to-stone-800'
   }
@@ -88,9 +88,9 @@ function WorkersContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">👥</span>
-            <h1 className="text-2xl font-bold text-teal-100 mt-2">Worker Management</h1>
+            <h1 className="text-2xl font-bold text-teal-100 mt-2">バイト管理</h1>
             <p className="text-teal-300/60 text-sm">
-              {gameState.workers.length} workers employed
+              狩人・料理係・クラフト係を雇い、レベルアップさせます
             </p>
           </div>
 
@@ -100,13 +100,13 @@ function WorkersContent() {
             className="w-full mb-6"
             icon="➕"
           >
-            Hire New Worker
+            新規雇用
           </ActionButton>
 
           {/* All Workers List */}
           {gameState.workers.length > 0 ? (
             <div className="space-y-3 mb-6">
-              <h3 className="text-teal-200 font-medium text-sm">Your Team ({gameState.workers.length})</h3>
+              <h3 className="text-teal-200 font-medium text-sm">雇用中のバイト ({gameState.workers.length})</h3>
               {gameState.workers.map((worker, i) => {
                 const typeInfo = getWorkerTypeInfo(worker.type);
                 const expProgress = getExpProgress(worker);
@@ -138,7 +138,7 @@ function WorkersContent() {
                     {worker.level < 10 && (
                       <div className="mb-3">
                         <div className="flex justify-between text-xs text-white/60 mb-1">
-                          <span>Experience</span>
+                          <span>経験値</span>
                           <span>{expProgress}/100</span>
                         </div>
                         <div className="h-2 bg-black/30 rounded-full overflow-hidden">
@@ -154,14 +154,14 @@ function WorkersContent() {
 
                     {worker.level >= 10 && (
                       <div className="mb-3 text-center">
-                        <span className="text-amber-300 font-bold text-sm">⭐ MAX LEVEL ⭐</span>
+                        <span className="text-amber-300 font-bold text-sm">⭐ 最高レベル ⭐</span>
                       </div>
                     )}
 
                     {/* Stats & Actions */}
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex-1 bg-black/20 rounded-lg p-2">
-                        <p className="text-white/50 text-xs">Bonus</p>
+                        <p className="text-white/50 text-xs">ボーナス</p>
                         <p className="text-white text-xs font-medium">{typeInfo.bonus}</p>
                       </div>
                       <ActionButton
@@ -170,7 +170,7 @@ function WorkersContent() {
                         variant="secondary"
                         size="sm"
                       >
-                        Train 🐚10
+                        訓練 🐚10
                       </ActionButton>
                     </div>
                   </motion.div>
@@ -220,7 +220,7 @@ function WorkersContent() {
                 onClick={e => e.stopPropagation()}
                 className="bg-gradient-to-br from-teal-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-teal-700/50"
               >
-                <h3 className="text-xl font-bold text-teal-100 text-center mb-4">Hire Worker</h3>
+                <h3 className="text-xl font-bold text-teal-100 text-center mb-4">バイトを雇う</h3>
                 
                 <div className="space-y-3">
                   {Object.entries(WORKER_TYPES).map(([type, typeInfo]) => {
@@ -245,14 +245,14 @@ function WorkersContent() {
                               <p className="text-stone-200 font-medium">{typeInfo.name}</p>
                               <p className="text-stone-400 text-sm">{typeInfo.description}</p>
                               <p className={`text-sm mt-1 ${canAfford ? 'text-green-400' : 'text-red-400'}`}>
-                                Cost: 🐚 {cost}
+                                コスト: 🐚 {cost}
                               </p>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <span className="text-stone-500 text-xs">Currently</span>
-                            <p className="text-teal-400 font-bold">{currentCount}</p>
-                          </div>
+                              </div>
+                              </div>
+                              <div className="text-right">
+                              <span className="text-stone-500 text-xs">現在</span>
+                              <p className="text-teal-400 font-bold">{currentCount}</p>
+                              </div>
                         </div>
                       </button>
                     );
@@ -262,7 +262,7 @@ function WorkersContent() {
                 {selectedType && (
                   <div className="mt-4 p-3 bg-teal-950/50 rounded-xl">
                     <p className="text-teal-300 text-sm">
-                      <span className="font-medium">Bonus:</span> {selectedType.bonus}
+                      <span className="font-medium">ボーナス:</span> {selectedType.bonus}
                     </p>
                   </div>
                 )}
@@ -273,7 +273,7 @@ function WorkersContent() {
                     variant="secondary"
                     className="flex-1"
                   >
-                    Cancel
+                    キャンセル
                   </ActionButton>
                   <ActionButton 
                     onClick={() => handleHire(selectedType?.type)}
@@ -281,7 +281,7 @@ function WorkersContent() {
                     variant="success"
                     className="flex-1"
                   >
-                    Hire
+                    雇う
                   </ActionButton>
                 </div>
               </motion.div>

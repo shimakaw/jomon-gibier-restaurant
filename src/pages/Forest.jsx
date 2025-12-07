@@ -6,13 +6,13 @@ import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const GATHERING_SPOTS = [
-  { id: 'trees', name: 'Trees', icon: '🌳', resources: [{ item: 'wood', min: 1, max: 3 }], action: 'Chop' },
-  { id: 'rocks', name: 'Rocks', icon: '🪨', resources: [{ item: 'stone', min: 1, max: 2 }], action: 'Mine' },
-  { id: 'plants', name: 'Plants', icon: '🌿', resources: [{ item: 'plantFiber', min: 2, max: 5 }], action: 'Gather' },
-  { id: 'riverbank', name: 'Riverbank', icon: '🏞️', resources: [{ item: 'clay', min: 1, max: 3 }], action: 'Dig' },
-  { id: 'bushes', name: 'Berry Bushes', icon: '🫐', resources: [{ item: 'berries', min: 2, max: 6 }], action: 'Pick' },
-  { id: 'forest', name: 'Forest Floor', icon: '🍄', resources: [{ item: 'mushrooms', min: 1, max: 4 }, { item: 'nuts', min: 1, max: 3 }], action: 'Forage' },
-  { id: 'garden', name: 'Wild Garden', icon: '🥬', resources: [{ item: 'vegetables', min: 2, max: 4 }], action: 'Harvest' }
+  { id: 'trees', name: '木', icon: '🌳', resources: [{ item: 'wood', min: 1, max: 3 }], action: '伐採' },
+  { id: 'rocks', name: '石', icon: '🪨', resources: [{ item: 'stone', min: 1, max: 2 }], action: '採掘' },
+  { id: 'plants', name: '草', icon: '🌿', resources: [{ item: 'plantFiber', min: 2, max: 5 }], action: '採取' },
+  { id: 'riverbank', name: '川辺', icon: '🏞️', resources: [{ item: 'clay', min: 1, max: 3 }], action: '掘る' },
+  { id: 'bushes', name: '果実', icon: '🫐', resources: [{ item: 'berries', min: 2, max: 6 }], action: '摘む' },
+  { id: 'forest', name: '林床', icon: '🍄', resources: [{ item: 'mushrooms', min: 1, max: 4 }, { item: 'nuts', min: 1, max: 3 }], action: '拾う' },
+  { id: 'garden', name: '野草', icon: '🥬', resources: [{ item: 'vegetables', min: 2, max: 4 }], action: '収穫' }
 ];
 
 function ForestContent() {
@@ -54,8 +54,8 @@ function ForestContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🌲</span>
-            <h1 className="text-2xl font-bold text-green-100 mt-2">Forest Gathering</h1>
-            <p className="text-green-300/60 text-sm">Collect resources from nature</p>
+            <h1 className="text-2xl font-bold text-green-100 mt-2">森で採取</h1>
+            <p className="text-green-300/60 text-sm">木・石・粘土・草・キノコ・果実を採取できます</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -99,7 +99,7 @@ function ForestContent() {
               onClick={() => setResults([])}
             >
               <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50">
-                <h3 className="text-xl font-bold text-green-100 text-center mb-4">Gathered!</h3>
+                <h3 className="text-xl font-bold text-green-100 text-center mb-4">採取完了！</h3>
                 <div className="space-y-2">
                   {results.map((r, i) => (
                     <div key={i} className="flex items-center justify-between bg-green-950/50 rounded-xl p-3">
@@ -108,7 +108,7 @@ function ForestContent() {
                     </div>
                   ))}
                 </div>
-                <p className="text-green-400/50 text-sm text-center mt-4">Tap to continue</p>
+                <p className="text-green-400/50 text-sm text-center mt-4">タップして続ける</p>
               </div>
             </motion.div>
           )}

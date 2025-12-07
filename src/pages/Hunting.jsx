@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const ANIMALS = [
   { 
     id: 'rabbit', 
-    name: 'Rabbit', 
+    name: 'ウサギ', 
     icon: '🐇', 
     difficulty: 30, 
     requires: 'smallHunting',
@@ -16,7 +16,7 @@ const ANIMALS = [
   },
   { 
     id: 'bird', 
-    name: 'Pheasant', 
+    name: 'キジ', 
     icon: '🐦', 
     difficulty: 40, 
     requires: 'smallHunting',
@@ -24,7 +24,7 @@ const ANIMALS = [
   },
   { 
     id: 'boar', 
-    name: 'Wild Boar', 
+    name: 'イノシシ', 
     icon: '🐗', 
     difficulty: 60, 
     requires: 'bigHunting',
@@ -32,7 +32,7 @@ const ANIMALS = [
   },
   { 
     id: 'deer', 
-    name: 'Deer', 
+    name: 'シカ', 
     icon: '🦌', 
     difficulty: 70, 
     requires: 'bigHunting',
@@ -134,8 +134,8 @@ function HuntingContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🏹</span>
-            <h1 className="text-2xl font-bold text-amber-100 mt-2">Hunting Grounds</h1>
-            <p className="text-amber-300/60 text-sm">Track and hunt wild game</p>
+            <h1 className="text-2xl font-bold text-amber-100 mt-2">狩り</h1>
+            <p className="text-amber-300/60 text-sm">ウサギ、イノシシ、シカを追い、タイミングよく捕獲します</p>
           </div>
 
           <div className="space-y-3">
@@ -161,10 +161,10 @@ function HuntingContent() {
                               style={{ width: `${animal.difficulty}%` }}
                             />
                           </div>
-                          <span className="text-stone-500 text-xs">Difficulty</span>
+                          <span className="text-stone-500 text-xs">難易度</span>
                         </div>
                         <p className="text-stone-500 text-xs mt-1">
-                          Rewards: {Object.entries(animal.rewards).map(([k,v]) => `${v} ${k}`).join(', ')}
+                          報酬: {Object.entries(animal.rewards).map(([k,v]) => `${v} ${k}`).join(', ')}
                         </p>
                       </div>
                     </div>
@@ -174,7 +174,7 @@ function HuntingContent() {
                       variant="primary"
                       size="sm"
                     >
-                      Hunt
+                      狩る
                     </ActionButton>
                   </div>
                 </motion.div>
@@ -202,7 +202,7 @@ function HuntingContent() {
                     >
                       {hunting.icon}
                     </motion.span>
-                    <p className="text-amber-200 mt-4 text-lg">Tracking {hunting.name}...</p>
+                    <p className="text-amber-200 mt-4 text-lg">{hunting.name}を追跡中...</p>
                     <motion.div 
                       className="w-full h-1 bg-stone-700 rounded-full mt-4 overflow-hidden"
                     >
@@ -218,7 +218,7 @@ function HuntingContent() {
 
                 {huntPhase === 'aiming' && (
                   <div className="text-center">
-                    <p className="text-amber-200 mb-4">Aim carefully!</p>
+                    <p className="text-amber-200 mb-4">狙いを定めて！</p>
                     <div className="relative h-16 bg-stone-700 rounded-xl overflow-hidden">
                       {/* Target zone */}
                       <div 
@@ -241,7 +241,7 @@ function HuntingContent() {
                     </div>
                     <div className="mt-4">
                       <ActionButton onClick={takeShot} variant="danger" className="w-full">
-                        🎯 SHOOT!
+                        🎯 射る！
                       </ActionButton>
                     </div>
                   </div>
@@ -259,7 +259,7 @@ function HuntingContent() {
                           {result.critical ? '🎯' : '✅'}
                         </motion.span>
                         <p className="text-green-400 text-xl font-bold mt-4">
-                          {result.critical ? 'CRITICAL HIT!' : 'Hunt Successful!'}
+                          {result.critical ? '急所ヒット！' : '狩猟成功！'}
                         </p>
                         <div className="mt-4 space-y-2">
                           {Object.entries(result.rewards).map(([item, amount]) => (
@@ -272,7 +272,7 @@ function HuntingContent() {
                           ))}
                           {result.rewards.newPart && (
                             <div className="bg-amber-900/50 rounded-xl p-3 mt-3">
-                              <p className="text-amber-400 font-bold">🆕 New deer part discovered!</p>
+                              <p className="text-amber-400 font-bold">🆕 新しい部位を発見！</p>
                               <p className="text-amber-200 capitalize">{result.rewards.newPart}</p>
                             </div>
                           )}
@@ -281,12 +281,12 @@ function HuntingContent() {
                     ) : (
                       <>
                         <span className="text-6xl block">💨</span>
-                        <p className="text-red-400 text-xl font-bold mt-4">The prey escaped!</p>
-                        <p className="text-stone-400 mt-2">Better luck next time...</p>
+                        <p className="text-red-400 text-xl font-bold mt-4">獲物に逃げられた！</p>
+                        <p className="text-stone-400 mt-2">次はきっと...</p>
                       </>
                     )}
                     <ActionButton onClick={closeResult} variant="secondary" className="w-full mt-6">
-                      Continue
+                      続ける
                     </ActionButton>
                   </div>
                 )}

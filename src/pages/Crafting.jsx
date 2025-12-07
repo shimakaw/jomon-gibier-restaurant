@@ -64,10 +64,10 @@ function CraftingContent() {
   };
 
   const tabs = [
-    { id: 'tools', label: 'Tools', icon: '🛠️' },
-    { id: 'boneCrafts', label: 'Bone', icon: '🦴' },
-    { id: 'antlerCrafts', label: 'Antler', icon: '🦌' },
-    { id: 'leather', label: 'Leather', icon: '📜' }
+    { id: 'tools', label: '道具', icon: '🛠️' },
+    { id: 'boneCrafts', label: '骨', icon: '🦴' },
+    { id: 'antlerCrafts', label: '角', icon: '🦌' },
+    { id: 'leather', label: '革', icon: '📜' }
   ];
 
   return (
@@ -83,8 +83,8 @@ function CraftingContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🛠️</span>
-            <h1 className="text-2xl font-bold text-stone-100 mt-2">Crafting Workshop</h1>
-            <p className="text-stone-400 text-sm">Create tools and items</p>
+            <h1 className="text-2xl font-bold text-stone-100 mt-2">加工</h1>
+            <p className="text-stone-400 text-sm">罠・縄・石斧・石包丁・骨角の工芸品を作れます</p>
           </div>
 
           {/* Tabs */}
@@ -144,7 +144,7 @@ function CraftingContent() {
                       variant="secondary"
                       size="sm"
                     >
-                      {crafting === recipe.id ? '...' : 'Craft'}
+                      {crafting === recipe.id ? '...' : '作る'}
                     </ActionButton>
                   </div>
                 </motion.div>
@@ -172,13 +172,13 @@ function CraftingContent() {
                 >
                   {result.icon}
                 </motion.span>
-                <h3 className="text-xl font-bold text-stone-100 mt-4">Crafted: {result.name}</h3>
+                <h3 className="text-xl font-bold text-stone-100 mt-4">完成: {result.name}</h3>
                 <div className="mt-3 space-y-1">
                   {Object.entries(result.yields).map(([item, amount]) => (
                     <p key={item} className="text-green-400">+{amount} {item}</p>
                   ))}
                 </div>
-                <p className="text-stone-500 text-sm mt-4">Tap to continue</p>
+                <p className="text-stone-500 text-sm mt-4">タップして続ける</p>
               </div>
             </motion.div>
           )}

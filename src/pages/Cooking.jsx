@@ -59,8 +59,8 @@ function CookingContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🍳</span>
-            <h1 className="text-2xl font-bold text-orange-100 mt-2">Cooking Fire</h1>
-            <p className="text-orange-300/60 text-sm">{season.icon} {season.flavorNote}</p>
+            <h1 className="text-2xl font-bold text-orange-100 mt-2">調理</h1>
+            <p className="text-orange-300/60 text-sm">焼く・煮る・串焼き・スープなどの料理を作ります</p>
           </div>
 
           <div className="grid grid-cols-1 gap-3">
@@ -83,7 +83,7 @@ function CookingContent() {
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-stone-200 font-semibold">{recipe.name}</p>
-                          {learned && <span className="text-xs bg-green-800/50 text-green-400 px-2 py-0.5 rounded">Learned</span>}
+                          {learned && <span className="text-xs bg-green-800/50 text-green-400 px-2 py-0.5 rounded">習得済み</span>}
                           {!unlocked && <span className="text-stone-500">🔒</span>}
                         </div>
                         <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
@@ -108,7 +108,7 @@ function CookingContent() {
                       variant="primary"
                       size="sm"
                     >
-                      {cooking === recipe.id ? '...' : 'Cook'}
+                      {cooking === recipe.id ? '...' : '調理'}
                     </ActionButton>
                   </div>
                 </motion.div>
@@ -124,7 +124,7 @@ function CookingContent() {
           transition={{ delay: 0.3 }}
           className="bg-stone-800/40 rounded-2xl p-4 border border-stone-700/30"
         >
-          <h3 className="text-stone-300 font-medium mb-3">Prepared Dishes</h3>
+          <h3 className="text-stone-300 font-medium mb-3">完成した料理</h3>
           <div className="flex flex-wrap gap-2">
             {recipes.filter(r => (gameState.inventory[r.id] || 0) > 0).map(recipe => (
               <div key={recipe.id} className="flex items-center gap-2 bg-stone-700/50 px-3 py-2 rounded-xl">
@@ -133,7 +133,7 @@ function CookingContent() {
               </div>
             ))}
             {!recipes.some(r => (gameState.inventory[r.id] || 0) > 0) && (
-              <p className="text-stone-500 text-sm">No dishes prepared yet</p>
+              <p className="text-stone-500 text-sm">まだ料理がありません</p>
             )}
           </div>
         </motion.div>
@@ -159,12 +159,12 @@ function CookingContent() {
                 </motion.span>
                 <h3 className="text-xl font-bold text-orange-100 mt-4">{result.recipe.name}</h3>
                 {result.isNew && (
-                  <p className="text-amber-400 mt-2">🆕 New recipe learned!</p>
+                  <p className="text-amber-400 mt-2">🆕 新レシピ習得！</p>
                 )}
                 <p className="text-stone-400 mt-2 text-sm">
-                  Ready to serve • ⭐ {result.recipe.satisfaction} satisfaction
+                  提供できます • ⭐ 満足度 {result.recipe.satisfaction}
                 </p>
-                <p className="text-orange-400/50 text-sm mt-4">Tap to continue</p>
+                <p className="text-orange-400/50 text-sm mt-4">タップして続ける</p>
               </div>
             </motion.div>
           )}

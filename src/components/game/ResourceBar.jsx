@@ -7,10 +7,10 @@ export default function ResourceBar() {
   const season = SEASONS[gameState.season];
 
   const keyResources = [
-    { key: 'meat', icon: '🥩', label: 'Meat' },
-    { key: 'bones', icon: '🦴', label: 'Bones' },
-    { key: 'wood', icon: '🪵', label: 'Wood' },
-    { key: 'stone', icon: '🪨', label: 'Stone' }
+    { key: 'meat', icon: '🥩', label: '肉' },
+    { key: 'bones', icon: '🦴', label: '骨' },
+    { key: 'wood', icon: '🪵', label: '木' },
+    { key: 'stone', icon: '🪨', label: '石' }
   ];
 
   return (
@@ -23,7 +23,7 @@ export default function ResourceBar() {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 bg-amber-950/50 px-3 py-1.5 rounded-xl">
             <span className="text-lg">{season.icon}</span>
-            <span className="text-amber-100 font-medium text-sm">Day {gameState.day}</span>
+            <span className="text-amber-100 font-medium text-sm">{gameState.day}日目</span>
           </div>
           <div className="flex items-center gap-1.5 bg-amber-950/50 px-3 py-1.5 rounded-xl">
             <span className="text-lg">🐚</span>

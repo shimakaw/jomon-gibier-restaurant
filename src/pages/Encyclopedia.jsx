@@ -73,9 +73,9 @@ function EncyclopediaContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">📖</span>
-            <h1 className="text-2xl font-bold text-rose-100 mt-2">Deer Encyclopedia</h1>
+            <h1 className="text-2xl font-bold text-rose-100 mt-2">図鑑</h1>
             <p className="text-rose-300/60 text-sm">
-              Discovered: {discoveredCount}/{totalParts} parts
+              シカの12部位の特徴と料理法を確認できます
             </p>
           </div>
 
@@ -129,14 +129,14 @@ function EncyclopediaContent() {
           <div className="bg-stone-800/40 rounded-xl p-4 mb-4">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xl">{season.icon}</span>
-              <span className="text-stone-300 font-medium">{season.name} Notes</span>
+              <span className="text-stone-300 font-medium">{season.name}の豆知識</span>
             </div>
             <p className="text-stone-400 text-sm">{SEASONAL_NOTES[gameState.season]}</p>
           </div>
 
           {/* Parts list */}
           <div className="space-y-2">
-            <h3 className="text-stone-400 text-sm mb-3">Discovered Parts</h3>
+            <h3 className="text-stone-400 text-sm mb-3">発見した部位</h3>
             {Object.entries(DEER_PARTS).map(([partId, part]) => {
               const discovered = isDiscovered(partId);
               const quality = part.quality;
@@ -165,7 +165,7 @@ function EncyclopediaContent() {
                     </div>
                     {discovered && (
                       <span className="text-white/60 text-sm">
-                        {gameState.inventory[partId] || 0} in stock
+                        在庫: {gameState.inventory[partId] || 0}
                       </span>
                     )}
                   </div>
@@ -200,18 +200,18 @@ function EncyclopediaContent() {
 
                 <div className="mt-4 space-y-3">
                   <div className="bg-black/20 rounded-xl p-4">
-                    <p className="text-white/60 text-sm mb-1">Description</p>
+                    <p className="text-white/60 text-sm mb-1">説明</p>
                     <p className="text-white">{selectedPart.description}</p>
                   </div>
 
                   <div className="bg-black/20 rounded-xl p-4">
-                    <p className="text-white/60 text-sm mb-1">👨‍🍳 Cooking Tips</p>
+                    <p className="text-white/60 text-sm mb-1">👨‍🍳 調理のコツ</p>
                     <p className="text-white text-sm">{COOKING_TIPS[selectedPart.id]}</p>
                   </div>
 
                   <div className="bg-black/20 rounded-xl p-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-white/60 text-sm">In Inventory</span>
+                      <span className="text-white/60 text-sm">在庫</span>
                       <span className="text-white font-bold text-xl">
                         {gameState.inventory[selectedPart.id] || 0}
                       </span>
@@ -223,7 +223,7 @@ function EncyclopediaContent() {
                   onClick={() => setSelectedPart(null)}
                   className="w-full mt-4 py-3 bg-black/30 hover:bg-black/40 text-white rounded-xl transition-colors"
                 >
-                  Close
+                  閉じる
                 </button>
               </motion.div>
             </motion.div>

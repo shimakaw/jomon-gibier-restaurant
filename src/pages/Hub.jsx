@@ -22,7 +22,7 @@ function HubContent() {
           className="bg-gradient-to-br from-amber-900/40 to-stone-800/40 rounded-3xl p-6 border border-amber-800/30 shadow-2xl"
         >
           <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-amber-100 mb-1">Jomon Village</h1>
+            <h1 className="text-2xl font-bold text-amber-100 mb-1">集落</h1>
             <p className="text-amber-300/60 text-sm">
               {season.icon} {season.name} • {season.flavorNote}
             </p>
@@ -32,7 +32,7 @@ function HubContent() {
 
           <div className="mt-6 flex justify-center">
             <ActionButton onClick={advanceDay} variant="secondary" icon="🌙">
-              End Day
+              一日を終える
             </ActionButton>
           </div>
         </motion.div>
@@ -47,41 +47,41 @@ function HubContent() {
           <div className="bg-stone-800/60 rounded-2xl p-4 border border-stone-700/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">📜</span>
-              <span className="text-stone-300 font-medium">Technologies</span>
+              <span className="text-stone-300 font-medium">技術</span>
             </div>
             <p className="text-3xl font-bold text-amber-400">{gameState.unlockedTechs.length}</p>
-            <p className="text-stone-500 text-sm">unlocked</p>
+            <p className="text-stone-500 text-sm">習得済み</p>
           </div>
           <div className="bg-stone-800/60 rounded-2xl p-4 border border-stone-700/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">👥</span>
-              <span className="text-stone-300 font-medium">Workers</span>
+              <span className="text-stone-300 font-medium">バイト</span>
             </div>
             <p className="text-3xl font-bold text-teal-400">{gameState.workers.length}</p>
-            <p className="text-stone-500 text-sm">hired</p>
+            <p className="text-stone-500 text-sm">雇用中</p>
           </div>
           <div className="bg-stone-800/60 rounded-2xl p-4 border border-stone-700/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🦌</span>
-              <span className="text-stone-300 font-medium">Hunts</span>
+              <span className="text-stone-300 font-medium">狩り</span>
             </div>
             <p className="text-3xl font-bold text-red-400">{gameState.totalHunts}</p>
-            <p className="text-stone-500 text-sm">completed</p>
+            <p className="text-stone-500 text-sm">成功数</p>
           </div>
           <div className="bg-stone-800/60 rounded-2xl p-4 border border-stone-700/30">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">🍽️</span>
-              <span className="text-stone-300 font-medium">Customers</span>
+              <span className="text-stone-300 font-medium">お客様</span>
             </div>
             <p className="text-3xl font-bold text-orange-400">{gameState.customersServed}</p>
-            <p className="text-stone-500 text-sm">served</p>
+            <p className="text-stone-500 text-sm">接客数</p>
           </div>
         </motion.div>
 
         <div className="text-center">
           <Link to={createPageUrl('Title')}>
             <button className="text-stone-500 text-sm hover:text-stone-400 transition-colors">
-              ← Back to Title
+              ← タイトルに戻る
             </button>
           </Link>
         </div>

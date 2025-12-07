@@ -48,19 +48,19 @@ function TechTreeContent() {
 
   const techGroups = [
     { 
-      name: 'Basic Survival',
+      name: '基本サバイバル',
       techs: ['fire', 'rope', 'trap', 'smallHunting']
     },
     {
-      name: 'Stone Tools',
+      name: '石器',
       techs: ['stoneAxe', 'stoneKnife', 'bigHunting']
     },
     {
-      name: 'Pottery & Cooking',
+      name: '土器と調理',
       techs: ['pottery', 'boiling', 'boneBroth']
     },
     {
-      name: 'Preservation',
+      name: '保存技術',
       techs: ['preservation', 'fermentation']
     }
   ];
@@ -78,9 +78,9 @@ function TechTreeContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">📜</span>
-            <h1 className="text-2xl font-bold text-indigo-100 mt-2">Technology Tree</h1>
+            <h1 className="text-2xl font-bold text-indigo-100 mt-2">技術ツリー</h1>
             <p className="text-indigo-300/60 text-sm">
-              Unlocked: {gameState.unlockedTechs.length}/{Object.keys(TECHNOLOGIES).length}
+              火→蔓の紐→罠→石斧→石包丁→土器→発酵の順にアンロックできます
             </p>
           </div>
 
@@ -123,9 +123,9 @@ function TechTreeContent() {
                           <p className={`font-medium text-sm ${unlocked ? 'text-green-300' : 'text-stone-200'}`}>
                             {tech.name}
                           </p>
-                          {unlocked && <span className="text-xs text-green-400">✓ Unlocked</span>}
+                          {unlocked && <span className="text-xs text-green-400">✓ 習得済み</span>}
                           {!unlocked && available && !affordable && (
-                            <span className="text-xs text-yellow-400">Need resources</span>
+                            <span className="text-xs text-yellow-400">資源不足</span>
                           )}
                         </div>
                       </div>
@@ -162,7 +162,7 @@ function TechTreeContent() {
 
                 {selectedTech.requires.length > 0 && (
                   <div className="mt-4">
-                    <p className="text-stone-500 text-sm mb-2">Requires:</p>
+                    <p className="text-stone-500 text-sm mb-2">必要技術:</p>
                     <div className="flex flex-wrap gap-2">
                       {selectedTech.requires.map(req => (
                         <span 
@@ -180,7 +180,7 @@ function TechTreeContent() {
 
                 {TECH_COSTS[selectedTech.id] && (
                   <div className="mt-4">
-                    <p className="text-stone-500 text-sm mb-2">Cost:</p>
+                    <p className="text-stone-500 text-sm mb-2">コスト:</p>
                     <div className="flex flex-wrap gap-2">
                       {Object.entries(TECH_COSTS[selectedTech.id]).map(([item, amount]) => (
                         <span 
@@ -202,7 +202,7 @@ function TechTreeContent() {
                     variant="secondary"
                     className="flex-1"
                   >
-                    Close
+                    閉じる
                   </ActionButton>
                   {!isUnlocked(selectedTech.id) && (
                     <ActionButton 
@@ -211,7 +211,7 @@ function TechTreeContent() {
                       variant="primary"
                       className="flex-1"
                     >
-                      Unlock
+                      習得
                     </ActionButton>
                   )}
                 </div>
@@ -244,10 +244,10 @@ function TechTreeContent() {
                 >
                   {unlockResult.icon}
                 </motion.span>
-                <h3 className="text-2xl font-bold text-amber-100 mt-4">Technology Unlocked!</h3>
+                <h3 className="text-2xl font-bold text-amber-100 mt-4">技術習得！</h3>
                 <p className="text-amber-300 text-xl mt-2">{unlockResult.name}</p>
                 <p className="text-amber-400/60 mt-2">{unlockResult.description}</p>
-                <p className="text-amber-500/50 text-sm mt-6">Tap to continue</p>
+                <p className="text-amber-500/50 text-sm mt-6">タップして続ける</p>
               </motion.div>
             </motion.div>
           )}

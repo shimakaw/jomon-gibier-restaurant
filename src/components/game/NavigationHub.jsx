@@ -5,15 +5,15 @@ import { motion } from 'framer-motion';
 import { useGame } from './GameProvider';
 
 const navItems = [
-  { page: 'Forest', icon: '🌲', label: 'Forest', color: 'from-green-700 to-green-900' },
-  { page: 'Hunting', icon: '🏹', label: 'Hunt', color: 'from-amber-700 to-amber-900', requiresTech: 'smallHunting' },
-  { page: 'Butchering', icon: '🔪', label: 'Butcher', color: 'from-red-700 to-red-900', requiresTech: 'stoneKnife' },
-  { page: 'Cooking', icon: '🍳', label: 'Cook', color: 'from-orange-600 to-orange-800', requiresTech: 'fire' },
-  { page: 'Crafting', icon: '🛠️', label: 'Craft', color: 'from-stone-600 to-stone-800' },
-  { page: 'Restaurant', icon: '🏠', label: 'Restaurant', color: 'from-amber-600 to-amber-800', requiresTech: 'fire' },
-  { page: 'TechTree', icon: '📜', label: 'Tech', color: 'from-indigo-700 to-indigo-900' },
-  { page: 'Workers', icon: '👥', label: 'Workers', color: 'from-teal-700 to-teal-900' },
-  { page: 'Encyclopedia', icon: '📖', label: 'Deer Guide', color: 'from-rose-700 to-rose-900' }
+  { page: 'Forest', icon: '🌲', label: '森へ', color: 'from-green-700 to-green-900' },
+  { page: 'Hunting', icon: '🏹', label: '狩りへ', color: 'from-amber-700 to-amber-900', requiresTech: 'smallHunting' },
+  { page: 'Butchering', icon: '🔪', label: '解体', color: 'from-red-700 to-red-900', requiresTech: 'stoneKnife' },
+  { page: 'Cooking', icon: '🍳', label: '調理', color: 'from-orange-600 to-orange-800', requiresTech: 'fire' },
+  { page: 'Crafting', icon: '🛠️', label: '加工', color: 'from-stone-600 to-stone-800' },
+  { page: 'Restaurant', icon: '🏠', label: 'レストラン', color: 'from-amber-600 to-amber-800', requiresTech: 'fire' },
+  { page: 'TechTree', icon: '📜', label: '技術', color: 'from-indigo-700 to-indigo-900' },
+  { page: 'Workers', icon: '👥', label: 'バイト', color: 'from-teal-700 to-teal-900' },
+  { page: 'Encyclopedia', icon: '📖', label: '図鑑', color: 'from-rose-700 to-rose-900' }
 ];
 
 export default function NavigationHub({ compact = false }) {

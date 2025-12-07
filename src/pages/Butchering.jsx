@@ -13,8 +13,8 @@ function ButcheringContent() {
   const BUTCHERING_OPTIONS = [
     { 
       id: 'basic',
-      name: 'Basic Butchering',
-      description: 'Simple cuts, basic yields',
+      name: '簡易解体',
+      description: 'シンプルな部位取り',
       cost: { meat: 5 },
       yields: [
         { item: 'loin', chance: 0.3, amount: 1 },
@@ -25,8 +25,8 @@ function ButcheringContent() {
     },
     {
       id: 'skilled',
-      name: 'Skilled Butchering',
-      description: 'Better cuts, more variety',
+      name: '熟練解体',
+      description: '高品質な部位を多く取れる',
       cost: { meat: 8 },
       yields: [
         { item: 'loin', chance: 0.6, amount: 2 },
@@ -41,8 +41,8 @@ function ButcheringContent() {
     },
     {
       id: 'master',
-      name: 'Master Butchering',
-      description: 'Extract every part',
+      name: '名人解体',
+      description: 'すべての部位を取り出す',
       cost: { meat: 10, bones: 2 },
       yields: [
         { item: 'loin', chance: 0.9, amount: 3 },
@@ -102,13 +102,13 @@ function ButcheringContent() {
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🔪</span>
-            <h1 className="text-2xl font-bold text-red-100 mt-2">Butchering Station</h1>
-            <p className="text-red-300/60 text-sm">Process meat into specific cuts</p>
+            <h1 className="text-2xl font-bold text-red-100 mt-2">解体</h1>
+            <p className="text-red-300/60 text-sm">捕まえた動物を部位ごとに分けます</p>
           </div>
 
           <div className="bg-stone-800/40 rounded-xl p-3 mb-4">
             <p className="text-stone-400 text-sm text-center">
-              Available: <span className="text-red-400 font-bold">{gameState.inventory.meat || 0}</span> raw meat
+              現在: <span className="text-red-400 font-bold">{gameState.inventory.meat || 0}</span> 生肉
             </p>
           </div>
 
@@ -134,7 +134,7 @@ function ButcheringContent() {
                   </div>
                   
                   <div className="flex items-center gap-2 text-xs text-stone-400 mb-3">
-                    <span>Cost:</span>
+                    <span>必要:</span>
                     {Object.entries(option.cost).map(([item, amount]) => (
                       <span key={item} className={`${hasInventory(item, amount) ? 'text-green-400' : 'text-red-400'}`}>
                         {amount} {item}
@@ -157,7 +157,7 @@ function ButcheringContent() {
                     size="sm"
                     className="w-full"
                   >
-                    {processing === option.id ? 'Processing...' : 'Butcher'}
+                    {processing === option.id ? '解体中...' : '解体する'}
                   </ActionButton>
                 </motion.div>
               );
@@ -176,7 +176,7 @@ function ButcheringContent() {
               onClick={() => setResult(null)}
             >
               <div className="bg-gradient-to-br from-red-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-red-700/50">
-                <h3 className="text-xl font-bold text-red-100 text-center mb-4">🔪 Butchering Complete!</h3>
+                <h3 className="text-xl font-bold text-red-100 text-center mb-4">🔪 解体完了！</h3>
                 {result.length > 0 ? (
                   <div className="space-y-2">
                     {result.map((r, i) => (
@@ -187,9 +187,9 @@ function ButcheringContent() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-stone-400 text-center">No cuts obtained. Try again!</p>
+                  <p className="text-stone-400 text-center">部位が取れませんでした。もう一度お試しください！</p>
                 )}
-                <p className="text-red-400/50 text-sm text-center mt-4">Tap to continue</p>
+                <p className="text-red-400/50 text-sm text-center mt-4">タップして続ける</p>
               </div>
             </motion.div>
           )}

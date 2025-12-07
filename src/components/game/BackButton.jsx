@@ -13,7 +13,7 @@ export default function BackButton({ to = 'Hub' }) {
       <Link to={createPageUrl(to)}>
         <button className="flex items-center gap-2 bg-stone-800/80 hover:bg-stone-700/80 text-stone-200 px-4 py-2 rounded-xl transition-colors shadow-lg">
           <ArrowLeft className="w-4 h-4" />
-          <span className="font-medium text-sm">Back</span>
+          <span className="font-medium text-sm">戻る</span>
         </button>
       </Link>
     </motion.div>
