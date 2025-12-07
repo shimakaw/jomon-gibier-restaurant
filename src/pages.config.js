@@ -7,6 +7,8 @@ import Cooking from './pages/Cooking';
 import Crafting from './pages/Crafting';
 import Restaurant from './pages/Restaurant';
 import TechTree from './pages/TechTree';
+import Workers from './pages/Workers';
+import Encyclopedia from './pages/Encyclopedia';
 
 
 export const PAGES = {
@@ -19,6 +21,8 @@ export const PAGES = {
     "Crafting": Crafting,
     "Restaurant": Restaurant,
     "TechTree": TechTree,
+    "Workers": Workers,
+    "Encyclopedia": Encyclopedia,
 }
 
 export const pagesConfig = {
