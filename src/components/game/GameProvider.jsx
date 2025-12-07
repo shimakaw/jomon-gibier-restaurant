@@ -1,0 +1,240 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+const GameContext = createContext(null);
+
+export const TECHNOLOGIES = {
+  fire: { id: 'fire', name: 'Fire Making', icon: '🔥', requires: [], description: 'Create fire to cook and stay warm' },
+  rope: { id: 'rope', name: 'Rope Crafting', icon: '🪢', requires: ['fire'], description: 'Twist plant fibers into strong ropes' },
+  trap: { id: 'trap', name: 'Trap Making', icon: '🪤', requires: ['rope'], description: 'Build traps to catch small animals' },
+  smallHunting: { id: 'smallHunting', name: 'Small Game Hunting', icon: '🐇', requires: ['trap'], description: 'Hunt rabbits and birds' },
+  stoneAxe: { id: 'stoneAxe', name: 'Stone Axe', icon: '🪓', requires: ['rope'], description: 'Craft axes for chopping and hunting' },
+  stoneKnife: { id: 'stoneKnife', name: 'Stone Knife', icon: '🔪', requires: ['stoneAxe'], description: 'Sharp blades for butchering' },
+  bigHunting: { id: 'bigHunting', name: 'Deer Hunting', icon: '🦌', requires: ['stoneAxe', 'smallHunting'], description: 'Hunt large game like deer' },
+  pottery: { id: 'pottery', name: 'Pottery', icon: '🏺', requires: ['fire'], description: 'Create clay vessels for cooking' },
+  boiling: { id: 'boiling', name: 'Boiling', icon: '♨️', requires: ['pottery'], description: 'Cook soups and stews' },
+  boneBroth: { id: 'boneBroth', name: 'Bone Broth', icon: '🍲', requires: ['boiling', 'stoneKnife'], description: 'Extract nutrients from bones' },
+  preservation: { id: 'preservation', name: 'Preservation', icon: '🧂', requires: ['fire'], description: 'Smoke and dry meat for storage' },
+  fermentation: { id: 'fermentation', name: 'Fermentation', icon: '🫙', requires: ['pottery', 'preservation'], description: 'Ferment foods for unique flavors' }
+};
+
+export const DEER_PARTS = {
+  loin: { id: 'loin', name: 'Loin', quality: 'premium', description: 'Tender back meat, best for roasting' },
+  shoulder: { id: 'shoulder', name: 'Shoulder', quality: 'good', description: 'Flavorful meat for stews' },
+  leg: { id: 'leg', name: 'Leg', quality: 'good', description: 'Lean meat, great for skewers' },
+  ribs: { id: 'ribs', name: 'Ribs', quality: 'good', description: 'Perfect for slow cooking' },
+  neck: { id: 'neck', name: 'Neck', quality: 'standard', description: 'Rich in connective tissue' },
+  bones: { id: 'bones', name: 'Bones', quality: 'crafting', description: 'For broth and tools' },
+  liver: { id: 'liver', name: 'Liver', quality: 'organ', description: 'Nutrient-rich delicacy' },
+  heart: { id: 'heart', name: 'Heart', quality: 'organ', description: 'Prized tender organ' },
+  skin: { id: 'skin', name: 'Hide', quality: 'crafting', description: 'For leather and clothing' },
+  sinew: { id: 'sinew', name: 'Sinew', quality: 'crafting', description: 'Strong natural cord' },
+  fat: { id: 'fat', name: 'Fat', quality: 'cooking', description: 'For cooking and preservation' },
+  antlers: { id: 'antlers', name: 'Antlers', quality: 'crafting', description: 'For tools and decoration' }
+};
+
+export const RECIPES = {
+  roastedMeat: { id: 'roastedMeat', name: 'Roasted Meat', icon: '🍖', requires: ['fire'], ingredients: { meat: 1 }, satisfaction: 10, price: 5 },
+  skewer: { id: 'skewer', name: 'Meat Skewer', icon: '🥩', requires: ['fire', 'stoneKnife'], ingredients: { meat: 2 }, satisfaction: 15, price: 8 },
+  stew: { id: 'stew', name: 'Jomon Stew', icon: '🥘', requires: ['boiling'], ingredients: { meat: 2, vegetables: 2 }, satisfaction: 25, price: 15 },
+  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3 }, satisfaction: 30, price: 20 },
+  liverDish: { id: 'liverDish', name: 'Grilled Liver', icon: '🫀', requires: ['fire', 'stoneKnife'], ingredients: { liver: 1 }, satisfaction: 20, price: 12 },
+  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { meat: 3, fat: 1 }, satisfaction: 35, price: 25 },
+  fermentedDish: { id: 'fermentedDish', name: 'Fermented Delicacy', icon: '🫕', requires: ['fermentation'], ingredients: { meat: 2, vegetables: 1 }, satisfaction: 40, price: 30 }
+};
+
+export const SEASONS = {
+  spring: { name: 'Spring', icon: '🌸', bonus: 'vegetables', flavorNote: 'Fresh, tender flavors' },
+  summer: { name: 'Summer', icon: '☀️', bonus: 'hunting', flavorNote: 'Rich, full-bodied taste' },
+  autumn: { name: 'Autumn', icon: '🍂', bonus: 'mushrooms', flavorNote: 'Deep, earthy notes' },
+  winter: { name: 'Winter', icon: '❄️', bonus: 'fat', flavorNote: 'Fatty, warming dishes' }
+};
+
+const DEFAULT_INVENTORY = {
+  wood: 0, stone: 0, plantFiber: 0, clay: 0,
+  meat: 0, bones: 0, skin: 0, sinew: 0, fat: 0, antlers: 0,
+  liver: 0, heart: 0, loin: 0, shoulder: 0, leg: 0, ribs: 0, neck: 0,
+  vegetables: 0, mushrooms: 0, nuts: 0, berries: 0,
+  rope: 0, trap: 0
+};
+
+export function GameProvider({ children }) {
+  const [gameState, setGameState] = useState({
+    day: 1,
+    season: 'spring',
+    money: 0,
+    reputation: 0,
+    unlockedTechs: [],
+    unlockedDeerParts: [],
+    unlockedRecipes: [],
+    inventory: { ...DEFAULT_INVENTORY },
+    workers: [],
+    restaurantMenu: [],
+    customersServed: 0,
+    totalHunts: 0,
+    isLoaded: false
+  });
+
+  useEffect(() => {
+    const saved = localStorage.getItem('jomonGameState');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setGameState({ ...parsed, inventory: { ...DEFAULT_INVENTORY, ...parsed.inventory }, isLoaded: true });
+    } else {
+      setGameState(s => ({ ...s, isLoaded: true }));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (gameState.isLoaded) {
+      localStorage.setItem('jomonGameState', JSON.stringify(gameState));
+    }
+  }, [gameState]);
+
+  const unlockTech = (techId) => {
+    if (!gameState.unlockedTechs.includes(techId)) {
+      setGameState(s => ({ ...s, unlockedTechs: [...s.unlockedTechs, techId] }));
+    }
+  };
+
+  const canUnlockTech = (techId) => {
+    const tech = TECHNOLOGIES[techId];
+    if (!tech) return false;
+    return tech.requires.every(req => gameState.unlockedTechs.includes(req));
+  };
+
+  const addInventory = (item, amount = 1) => {
+    setGameState(s => ({
+      ...s,
+      inventory: { ...s.inventory, [item]: (s.inventory[item] || 0) + amount }
+    }));
+  };
+
+  const removeInventory = (item, amount = 1) => {
+    setGameState(s => ({
+      ...s,
+      inventory: { ...s.inventory, [item]: Math.max(0, (s.inventory[item] || 0) - amount) }
+    }));
+  };
+
+  const hasInventory = (item, amount = 1) => {
+    return (gameState.inventory[item] || 0) >= amount;
+  };
+
+  const addMoney = (amount) => {
+    setGameState(s => ({ ...s, money: s.money + amount }));
+  };
+
+  const advanceDay = () => {
+    setGameState(s => {
+      const newDay = s.day + 1;
+      const seasons = ['spring', 'summer', 'autumn', 'winter'];
+      const seasonIndex = Math.floor((newDay - 1) / 30) % 4;
+      return { ...s, day: newDay, season: seasons[seasonIndex] };
+    });
+  };
+
+  const unlockDeerPart = (partId) => {
+    if (!gameState.unlockedDeerParts.includes(partId)) {
+      setGameState(s => ({ ...s, unlockedDeerParts: [...s.unlockedDeerParts, partId] }));
+    }
+  };
+
+  const unlockRecipe = (recipeId) => {
+    if (!gameState.unlockedRecipes.includes(recipeId)) {
+      setGameState(s => ({ ...s, unlockedRecipes: [...s.unlockedRecipes, recipeId] }));
+    }
+  };
+
+  const hireWorker = (type, name) => {
+    const id = `worker_${Date.now()}`;
+    setGameState(s => ({
+      ...s,
+      workers: [...s.workers, { id, type, name, level: 1, exp: 0 }]
+    }));
+  };
+
+  const addWorkerExp = (workerId, exp) => {
+    setGameState(s => ({
+      ...s,
+      workers: s.workers.map(w => {
+        if (w.id === workerId) {
+          const newExp = w.exp + exp;
+          const newLevel = Math.floor(newExp / 100) + 1;
+          return { ...w, exp: newExp, level: Math.min(newLevel, 10) };
+        }
+        return w;
+      })
+    }));
+  };
+
+  const setMenu = (recipes) => {
+    setGameState(s => ({ ...s, restaurantMenu: recipes }));
+  };
+
+  const addReputation = (amount) => {
+    setGameState(s => ({ ...s, reputation: Math.max(0, s.reputation + amount) }));
+  };
+
+  const incrementCustomersServed = () => {
+    setGameState(s => ({ ...s, customersServed: s.customersServed + 1 }));
+  };
+
+  const incrementHunts = () => {
+    setGameState(s => ({ ...s, totalHunts: s.totalHunts + 1 }));
+  };
+
+  const resetGame = () => {
+    localStorage.removeItem('jomonGameState');
+    setGameState({
+      day: 1,
+      season: 'spring',
+      money: 0,
+      reputation: 0,
+      unlockedTechs: [],
+      unlockedDeerParts: [],
+      unlockedRecipes: [],
+      inventory: { ...DEFAULT_INVENTORY },
+      workers: [],
+      restaurantMenu: [],
+      customersServed: 0,
+      totalHunts: 0,
+      isLoaded: true
+    });
+  };
+
+  return (
+    <GameContext.Provider value={{
+      gameState,
+      unlockTech,
+      canUnlockTech,
+      addInventory,
+      removeInventory,
+      hasInventory,
+      addMoney,
+      advanceDay,
+      unlockDeerPart,
+      unlockRecipe,
+      hireWorker,
+      addWorkerExp,
+      setMenu,
+      addReputation,
+      incrementCustomersServed,
+      incrementHunts,
+      resetGame,
+      TECHNOLOGIES,
+      DEER_PARTS,
+      RECIPES,
+      SEASONS
+    }}>
+      {children}
+    </GameContext.Provider>
+  );
+}
+
+export const useGame = () => {
+  const context = useContext(GameContext);
+  if (!context) {
+    throw new Error('useGame must be used within a GameProvider');
+  }
+  return context;
+};

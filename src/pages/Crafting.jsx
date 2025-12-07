@@ -1,0 +1,197 @@
+import React, { useState } from 'react';
+import { GameProvider, useGame } from '@/components/game/GameProvider';
+import ResourceBar from '@/components/game/ResourceBar';
+import BackButton from '@/components/game/BackButton';
+import ActionButton from '@/components/game/ActionButton';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const CRAFTING_RECIPES = {
+  tools: [
+    { id: 'rope', name: 'Rope', icon: '🪢', cost: { plantFiber: 5 }, yields: { rope: 1 }, requires: 'rope' },
+    { id: 'trap', name: 'Trap', icon: '🪤', cost: { rope: 2, wood: 3 }, yields: { trap: 1 }, requires: 'trap' },
+    { id: 'stoneAxe', name: 'Stone Axe', icon: '🪓', cost: { stone: 3, wood: 2, rope: 1 }, yields: { stoneAxe: 1 }, requires: 'stoneAxe' },
+    { id: 'stoneKnife', name: 'Stone Knife', icon: '🔪', cost: { stone: 2, wood: 1 }, yields: { stoneKnife: 1 }, requires: 'stoneKnife' },
+    { id: 'pottery', name: 'Clay Pot', icon: '🏺', cost: { clay: 5 }, yields: { pottery: 1 }, requires: 'pottery' }
+  ],
+  boneCrafts: [
+    { id: 'boneNeedle', name: 'Bone Needle', icon: '🪡', cost: { bones: 2 }, yields: { boneNeedle: 1 }, requires: 'stoneKnife' },
+    { id: 'boneHook', name: 'Fishing Hook', icon: '🪝', cost: { bones: 3 }, yields: { boneHook: 1 }, requires: 'stoneKnife' },
+    { id: 'boneFlute', name: 'Bone Flute', icon: '🎵', cost: { bones: 5 }, yields: { boneFlute: 1 }, requires: 'stoneKnife' }
+  ],
+  antlerCrafts: [
+    { id: 'antlerTool', name: 'Antler Pick', icon: '⛏️', cost: { antlers: 1, rope: 1 }, yields: { antlerTool: 1 }, requires: 'stoneKnife' },
+    { id: 'antlerDecor', name: 'Antler Decoration', icon: '🎀', cost: { antlers: 2 }, yields: { antlerDecor: 1, reputation: 5 }, requires: 'stoneKnife' }
+  ],
+  leather: [
+    { id: 'leatherStrip', name: 'Leather Strip', icon: '📜', cost: { skin: 2 }, yields: { leatherStrip: 2 }, requires: 'stoneKnife' },
+    { id: 'leatherBag', name: 'Leather Bag', icon: '👜', cost: { skin: 5, sinew: 2 }, yields: { leatherBag: 1 }, requires: 'stoneKnife' }
+  ]
+};
+
+function CraftingContent() {
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation } = useGame();
+  const [crafting, setCrafting] = useState(null);
+  const [result, setResult] = useState(null);
+  const [activeTab, setActiveTab] = useState('tools');
+
+  const canCraft = (recipe) => {
+    if (recipe.requires && !gameState.unlockedTechs.includes(recipe.requires)) return false;
+    return Object.entries(recipe.cost).every(([item, amount]) => hasInventory(item, amount));
+  };
+
+  const isUnlocked = (recipe) => {
+    if (!recipe.requires) return true;
+    return gameState.unlockedTechs.includes(recipe.requires);
+  };
+
+  const craft = (recipe) => {
+    if (!canCraft(recipe)) return;
+    
+    setCrafting(recipe.id);
+    Object.entries(recipe.cost).forEach(([item, amount]) => removeInventory(item, amount));
+
+    setTimeout(() => {
+      Object.entries(recipe.yields).forEach(([item, amount]) => {
+        if (item === 'reputation') {
+          addReputation(amount);
+        } else {
+          addInventory(item, amount);
+        }
+      });
+      setResult(recipe);
+      setCrafting(null);
+    }, 1500);
+  };
+
+  const tabs = [
+    { id: 'tools', label: 'Tools', icon: '🛠️' },
+    { id: 'boneCrafts', label: 'Bone', icon: '🦴' },
+    { id: 'antlerCrafts', label: 'Antler', icon: '🦌' },
+    { id: 'leather', label: 'Leather', icon: '📜' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-stone-800 via-stone-900 to-stone-900 p-4">
+      <div className="max-w-lg mx-auto space-y-4">
+        <BackButton />
+        <ResourceBar />
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-gradient-to-br from-stone-700/40 to-stone-800/40 rounded-3xl p-6 border border-stone-600/30"
+        >
+          <div className="text-center mb-6">
+            <span className="text-5xl">🛠️</span>
+            <h1 className="text-2xl font-bold text-stone-100 mt-2">Crafting Workshop</h1>
+            <p className="text-stone-400 text-sm">Create tools and items</p>
+          </div>
+
+          {/* Tabs */}
+          <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+            {tabs.map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl whitespace-nowrap transition-colors ${
+                  activeTab === tab.id 
+                    ? 'bg-amber-700 text-amber-100' 
+                    : 'bg-stone-700/50 text-stone-400 hover:bg-stone-700'
+                }`}
+              >
+                <span>{tab.icon}</span>
+                <span className="text-sm font-medium">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-3">
+            {CRAFTING_RECIPES[activeTab].map((recipe, i) => {
+              const unlocked = isUnlocked(recipe);
+              const available = canCraft(recipe);
+              
+              return (
+                <motion.div
+                  key={recipe.id}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.08 }}
+                  className={`bg-stone-800/60 rounded-2xl p-4 border ${!unlocked ? 'border-stone-800/50 opacity-40' : 'border-stone-700/30'}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl">{recipe.icon}</span>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <p className="text-stone-200 font-semibold">{recipe.name}</p>
+                          {!unlocked && <span className="text-stone-500">🔒</span>}
+                        </div>
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {Object.entries(recipe.cost).map(([item, amount]) => (
+                            <span 
+                              key={item} 
+                              className={`text-xs px-2 py-0.5 rounded ${hasInventory(item, amount) ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
+                            >
+                              {amount}x {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <ActionButton
+                      onClick={() => craft(recipe)}
+                      disabled={!available || crafting !== null || !unlocked}
+                      variant="secondary"
+                      size="sm"
+                    >
+                      {crafting === recipe.id ? '...' : 'Craft'}
+                    </ActionButton>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Result popup */}
+        <AnimatePresence>
+          {result && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+              onClick={() => setResult(null)}
+            >
+              <div className="bg-gradient-to-br from-stone-700 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-stone-600/50 text-center">
+                <motion.span 
+                  className="text-7xl block"
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring' }}
+                >
+                  {result.icon}
+                </motion.span>
+                <h3 className="text-xl font-bold text-stone-100 mt-4">Crafted: {result.name}</h3>
+                <div className="mt-3 space-y-1">
+                  {Object.entries(result.yields).map(([item, amount]) => (
+                    <p key={item} className="text-green-400">+{amount} {item}</p>
+                  ))}
+                </div>
+                <p className="text-stone-500 text-sm mt-4">Tap to continue</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+export default function Crafting() {
+  return (
+    <GameProvider>
+      <CraftingContent />
+    </GameProvider>
+  );
+}
