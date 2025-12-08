@@ -3,6 +3,7 @@ import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
 import NavigationHub from '@/components/game/NavigationHub';
 import ActionButton from '@/components/game/ActionButton';
+import HintSystem from '@/components/game/HintSystem';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -13,6 +14,7 @@ function HubContent() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-900 via-stone-800 to-stone-900 p-4">
+      <HintSystem />
       <div className="max-w-lg mx-auto space-y-6">
         <ResourceBar />
 
