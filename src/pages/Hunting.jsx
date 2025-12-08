@@ -48,7 +48,7 @@ const ANIMALS = [
 ];
 
 function HuntingContent() {
-  const { gameState, addInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, consumeStamina, increaseTrapSkill, increaseTrackingSkill, SEASONS } = useGame();
+  const { gameState, addInventory, removeInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, consumeStamina, increaseTrapSkill, increaseTrackingSkill, SEASONS } = useGame();
   const [hunting, setHunting] = useState(null);
   const [huntMode, setHuntMode] = useState(null);
   const [useBait, setUseBait] = useState(false);
@@ -113,10 +113,36 @@ function HuntingContent() {
       removeInventory('meat', 1);
     }
     
-    // Calculate success based on probability
-    setTimeout(() => {
-      executeHunt(animal, mode, withBait);
+    // Calculate success based on probability with safety timeout
+    const huntTimer = setTimeout(() => {
+      try {
+        executeHunt(animal, mode, withBait);
+      } catch (error) {
+        console.error('Hunt execution error:', error);
+        setResult({
+          success: false,
+          rewards: {},
+          chances: calculateTrapChance(animal, mode, withBait),
+          mode,
+          xpGains: { trapSkill: 0, trackingSkill: 0, workerSkill: 0 },
+          error: true
+        });
+      }
     }, 2000);
+    
+    // Safety timeout - if result not set after 5 seconds, show error
+    setTimeout(() => {
+      if (hunting && !result) {
+        setResult({
+          success: false,
+          rewards: {},
+          chances: calculateTrapChance(animal, mode, withBait),
+          mode,
+          xpGains: { trapSkill: 0, trackingSkill: 0, workerSkill: 0 },
+          error: true
+        });
+      }
+    }, 5000);
   };
 
   const executeHunt = (animal, mode, withBait) => {
@@ -487,8 +513,10 @@ function HuntingContent() {
                       </>
                     ) : (
                       <>
-                        <span className="text-6xl block">🍂</span>
-                        <p className="text-red-400 text-xl font-bold mt-4">今日は罠に何もかからなかった。</p>
+                        <span className="text-6xl block">{result.error ? '⚠️' : '🍂'}</span>
+                        <p className="text-red-400 text-xl font-bold mt-4">
+                          {result.error ? '罠の結果を取得できませんでした。もう一度試してください。' : '今日は罠に何もかからなかった。'}
+                        </p>
                         {result.xpGains && (
                           <div className="mt-2 space-y-1">
                             <p className="text-stone-400 text-sm">足跡やフンを観察して経験を積んだ。</p>
