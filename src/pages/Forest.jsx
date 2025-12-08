@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
+import TutorialBubble from '@/components/game/TutorialBubble';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const MATERIAL_SPOTS = [
@@ -15,11 +16,17 @@ const MATERIAL_SPOTS = [
 ];
 
 function ForestContent() {
-  const { gameState, addInventory, consumeStamina, incrementForestVisits, increaseTrackingSkill, SEASONS, PLANT_CATALOG } = useGame();
+  const { gameState, addInventory, consumeStamina, incrementForestVisits, increaseTrackingSkill, advanceTutorial, markTaskGathered, SEASONS, PLANT_CATALOG } = useGame();
   const [gathering, setGathering] = useState(null);
   const [gatheringType, setGatheringType] = useState(null);
   const [result, setResult] = useState(null);
   const season = SEASONS[gameState.season];
+
+  useEffect(() => {
+    if (gameState.tutorial.step === 0) {
+      advanceTutorial();
+    }
+  }, []);
 
   // Calculate seasonal foraging chances
   const getSeasonalForageChances = () => {
@@ -70,6 +77,14 @@ function ForestContent() {
       // Small tracking skill increase
       increaseTrackingSkill(0.5);
       
+      // Mark task as done
+      if (Object.keys(rewards).length > 0) {
+        markTaskGathered();
+        if (gameState.tutorial.step === 1) {
+          advanceTutorial();
+        }
+      }
+      
       setResult(rewards);
       setGathering(null);
       setGatheringType(null);
@@ -87,6 +102,12 @@ function ForestContent() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-green-950/60 via-green-900/70 to-stone-900/80" />
       </div>
+
+      <TutorialBubble 
+        step={gameState.tutorial.step} 
+        onNext={advanceTutorial} 
+        show={gameState.tutorial.step === 1 || gameState.tutorial.step === 5} 
+      />
 
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
@@ -113,7 +134,7 @@ function ForestContent() {
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-amber-900/40 rounded-2xl p-4 mb-4 border border-amber-700/30"
+            className={`bg-amber-900/40 rounded-2xl p-4 mb-4 border ${gameState.tutorial.step === 1 ? 'border-amber-400 border-4 animate-pulse' : 'border-amber-700/30'}`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">

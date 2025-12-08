@@ -5,6 +5,7 @@ import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
+import TutorialBubble from '@/components/game/TutorialBubble';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const ANIMALS = [
@@ -48,12 +49,18 @@ const ANIMALS = [
 ];
 
 function HuntingContent() {
-  const { gameState, addInventory, removeInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, consumeStamina, increaseTrapSkill, increaseTrackingSkill, SEASONS } = useGame();
+  const { gameState, addInventory, removeInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, consumeStamina, increaseTrapSkill, increaseTrackingSkill, advanceTutorial, SEASONS } = useGame();
   const [hunting, setHunting] = useState(null);
   const [huntMode, setHuntMode] = useState(null);
   const [useBait, setUseBait] = useState(false);
   const [result, setResult] = useState(null);
   const season = SEASONS[gameState.season];
+
+  useEffect(() => {
+    if (gameState.tutorial.step === 4) {
+      advanceTutorial();
+    }
+  }, []);
 
   // Calculate trap hunting success chance with new mechanics
   const calculateTrapChance = (animal, mode, useBait) => {
@@ -180,6 +187,11 @@ function HuntingContent() {
       }
     }
 
+    // Tutorial progression
+    if (gameState.tutorial.step === 5 && success) {
+      advanceTutorial();
+    }
+
     // Always clear hunting state and set result
     setHunting(null);
     setResult({ success, rewards, chances, mode, xpGains });
@@ -196,6 +208,12 @@ function HuntingContent() {
 
   return (
     <div className="min-h-screen relative overflow-hidden p-4 pb-24">
+      <TutorialBubble 
+        step={gameState.tutorial.step} 
+        onNext={advanceTutorial} 
+        show={gameState.tutorial.step === 6} 
+      />
+
       {/* Hunting Ground Background */}
       <div className="absolute inset-0 z-0">
         <img 

@@ -6,16 +6,26 @@ import NavigationHub from '@/components/game/NavigationHub';
 import ActionButton from '@/components/game/ActionButton';
 import HintSystem from '@/components/game/HintSystem';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
+import TutorialBubble from '@/components/game/TutorialBubble';
+import TaskPanel from '@/components/game/TaskPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
 function HubContent() {
-  const { gameState, advanceDay, endDay, SEASONS } = useGame();
+  const { gameState, endDay, advanceTutorial, completeTutorial, SEASONS } = useGame();
   const [showDayEnd, setShowDayEnd] = useState(false);
   const [dayEndMessage, setDayEndMessage] = useState('');
   const season = SEASONS[gameState.season];
+
+  const handleTutorialNext = () => {
+    if (gameState.tutorial.step === 9) {
+      completeTutorial();
+    } else {
+      advanceTutorial();
+    }
+  };
 
   const handleEndDay = () => {
     let message = '';
@@ -45,10 +55,13 @@ function HubContent() {
         <div className="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/60 to-stone-900/80" />
       </div>
       
+      <TutorialBubble step={gameState.tutorial.step} onNext={handleTutorialNext} show={gameState.tutorial.step === 0 || gameState.tutorial.step === 2 || gameState.tutorial.step === 4 || gameState.tutorial.step === 8 || gameState.tutorial.step === 9} />
       <HintSystem />
       <div className="max-w-lg mx-auto space-y-6 relative z-10">
         <StaminaBar />
         <ResourceBar />
+
+        {!gameState.tutorial.completed && <TaskPanel />}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

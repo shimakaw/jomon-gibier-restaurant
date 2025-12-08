@@ -1,19 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
+import TutorialBubble from '@/components/game/TutorialBubble';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function CookingContent() {
-  const { gameState, RECIPES, addInventory, removeInventory, hasInventory, unlockRecipe, consumeStamina, increaseCookingSkill, eatFood, checkRestaurantUnlock, SEASONS } = useGame();
+  const { gameState, RECIPES, addInventory, removeInventory, hasInventory, unlockRecipe, consumeStamina, increaseCookingSkill, eatFood, checkRestaurantUnlock, advanceTutorial, markTaskCooked, SEASONS } = useGame();
   const [cooking, setCooking] = useState(null);
   const [result, setResult] = useState(null);
   const [eating, setEating] = useState(null);
   const [showRestaurantUnlock, setShowRestaurantUnlock] = useState(false);
   const season = SEASONS[gameState.season];
+
+  useEffect(() => {
+    if (gameState.tutorial.step === 6) {
+      advanceTutorial();
+    }
+  }, []);
 
   const hasFire = gameState.unlockedTechs.includes('fire');
   const hasButcheringSkill = gameState.hasButcheringSkill;
@@ -97,6 +104,12 @@ function CookingContent() {
       
       increaseCookingSkill(skillGain);
       
+      // Mark task and tutorial
+      markTaskCooked();
+      if (gameState.tutorial.step === 7) {
+        advanceTutorial();
+      }
+      
       // Check restaurant unlock
       const wasUnlocked = gameState.restaurantUnlocked;
       checkRestaurantUnlock();
@@ -125,6 +138,12 @@ function CookingContent() {
 
   return (
     <div className="min-h-screen relative overflow-hidden p-4">
+      <TutorialBubble 
+        step={gameState.tutorial.step} 
+        onNext={advanceTutorial} 
+        show={gameState.tutorial.step === 7} 
+      />
+
       {/* Cooking Fire Background */}
       <div className="absolute inset-0 z-0">
         <img 

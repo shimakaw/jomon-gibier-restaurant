@@ -19,6 +19,8 @@ const navItems = [
 export default function NavigationHub({ compact = false }) {
   const { gameState } = useGame();
 
+  const shouldHideAdvanced = !gameState.tutorial.completed;
+
   const isUnlocked = (item) => {
     if (!item.requiresTech) return true;
     return gameState.unlockedTechs.includes(item.requiresTech);

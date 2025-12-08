@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
+import TutorialBubble from '@/components/game/TutorialBubble';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CRAFTING_RECIPES = {
@@ -31,11 +32,17 @@ const CRAFTING_RECIPES = {
 };
 
 function CraftingContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted, increasePotteryLevel, consumeStamina } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted, increasePotteryLevel, consumeStamina, advanceTutorial, markTaskCrafted } = useGame();
   const [crafting, setCrafting] = useState(null);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('tools');
   const [showPotteryUnlock, setShowPotteryUnlock] = useState(false);
+
+  useEffect(() => {
+    if (gameState.tutorial.step === 2) {
+      advanceTutorial();
+    }
+  }, []);
 
   const canCraft = (recipe) => {
     if (recipe.requires && !gameState.unlockedTechs.includes(recipe.requires)) return false;
@@ -62,6 +69,14 @@ function CraftingContent() {
           addInventory(item, amount);
         }
       });
+      
+      // Mark task as done
+      markTaskCrafted();
+
+      // Tutorial progression
+      if (gameState.tutorial.step === 3 && recipe.id === 'rope') {
+        advanceTutorial();
+      }
       
       // Track hunting tool crafting
       if (['rope', 'trap', 'stoneAxe', 'stoneKnife'].includes(recipe.id)) {
@@ -96,6 +111,12 @@ function CraftingContent() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-800 via-stone-900 to-stone-900 p-4 pb-24">
+      <TutorialBubble 
+        step={gameState.tutorial.step} 
+        onNext={advanceTutorial} 
+        show={gameState.tutorial.step === 3} 
+      />
+
       <div className="max-w-lg mx-auto space-y-4">
         <BackButton />
         <StaminaBar />
@@ -135,13 +156,16 @@ function CraftingContent() {
               const unlocked = isUnlocked(recipe);
               const available = canCraft(recipe);
               
+              const isRope = recipe.id === 'rope';
+              const shouldHighlight = gameState.tutorial.step === 3 && isRope;
+              
               return (
                 <motion.div
                   key={recipe.id}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.08 }}
-                  className={`bg-stone-800/60 rounded-2xl p-4 border ${!unlocked ? 'border-stone-800/50 opacity-40' : 'border-stone-700/30'}`}
+                  className={`bg-stone-800/60 rounded-2xl p-4 border ${!unlocked ? 'border-stone-800/50 opacity-40' : shouldHighlight ? 'border-amber-400 border-4 animate-pulse' : 'border-stone-700/30'}`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
