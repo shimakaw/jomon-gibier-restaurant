@@ -11,15 +11,56 @@ function CookingContent() {
   const [result, setResult] = useState(null);
   const season = SEASONS[gameState.season];
 
+  const hasFire = gameState.unlockedTechs.includes('fire');
+  const hasButcheringSkill = gameState.hasButcheringSkill;
+  const potteryLevel = gameState.potteryLevel || 0;
+
+  const getRecipeUnlockStatus = (recipe) => {
+    // Whole roast - requires fire only
+    if (recipe.id === 'roastedMeat') {
+      if (!hasFire) return { unlocked: false, reason: '火の技術が必要' };
+      return { unlocked: true };
+    }
+
+    // Part-specific grilling - requires fire + butchering skill
+    if (recipe.id === 'skewer' || recipe.id === 'liverDish') {
+      if (!hasFire) return { unlocked: false, reason: '火の技術が必要' };
+      if (!hasButcheringSkill) return { unlocked: false, reason: '解体の経験が足りない（3回以上の解体が必要）' };
+      return { unlocked: true };
+    }
+
+    // Boiling/stewing recipes - requires pottery level >= 5
+    if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') {
+      if (potteryLevel < 5) return { unlocked: false, reason: `土器の技術をもっと高める必要がある（現在Lv.${potteryLevel}/5）` };
+      return { unlocked: true };
+    }
+
+    // Smoking recipes - requires preservation tech
+    if (recipe.id === 'smokedMeat') {
+      if (!gameState.unlockedTechs.includes('preservation')) return { unlocked: false, reason: '保存の技術が必要' };
+      return { unlocked: true };
+    }
+
+    // Fermentation recipes - requires fermentation tech
+    if (recipe.id === 'fermentedDish') {
+      if (!gameState.unlockedTechs.includes('fermentation')) return { unlocked: false, reason: '発酵の技術が必要' };
+      return { unlocked: true };
+    }
+
+    return { unlocked: true };
+  };
+
   const canCook = (recipe) => {
-    // Check tech requirements
-    if (!recipe.requires.every(tech => gameState.unlockedTechs.includes(tech))) return false;
+    // Check unlock status
+    const unlockStatus = getRecipeUnlockStatus(recipe);
+    if (!unlockStatus.unlocked) return false;
+    
     // Check ingredients
     return Object.entries(recipe.ingredients).every(([item, amount]) => hasInventory(item, amount));
   };
 
   const isUnlocked = (recipe) => {
-    return recipe.requires.every(tech => gameState.unlockedTechs.includes(tech));
+    return getRecipeUnlockStatus(recipe).unlocked;
   };
 
   const cook = (recipe) => {
@@ -76,11 +117,44 @@ function CookingContent() {
             <p className="text-orange-300/60 text-sm">焼く・煮る・串焼き・スープなどの料理を作ります</p>
           </div>
 
+          {/* Progress warnings */}
+          {!hasFire && (
+            <div className="bg-red-900/30 rounded-xl p-3 mb-4 border border-red-800/30">
+              <p className="text-red-300 text-sm text-center">
+                🔥 まだ火の技術がないため、料理ができない。
+              </p>
+            </div>
+          )}
+          
+          {hasFire && !hasButcheringSkill && (
+            <div className="bg-amber-900/30 rounded-xl p-3 mb-4 border border-amber-800/30">
+              <p className="text-amber-300 text-sm text-center">
+                まだ解体の技術がないため、丸ごと焼くことしかできない。
+              </p>
+            </div>
+          )}
+
+          {potteryLevel < 5 && (
+            <div className="bg-stone-800/60 rounded-xl p-3 mb-4">
+              <div className="flex items-center justify-between">
+                <span className="text-stone-400 text-sm">土器の技術</span>
+                <span className="text-amber-400 font-bold">Lv.{potteryLevel}/5</span>
+              </div>
+              <div className="w-full bg-stone-700 rounded-full h-2 mt-2 overflow-hidden">
+                <div 
+                  className="bg-amber-600 h-full transition-all"
+                  style={{ width: `${(potteryLevel / 5) * 100}%` }}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 gap-3">
             {recipes.map((recipe, i) => {
-              const unlocked = isUnlocked(recipe);
+              const unlockStatus = getRecipeUnlockStatus(recipe);
               const available = canCook(recipe);
               const learned = gameState.unlockedRecipes.includes(recipe.id);
+              const hasIngredients = Object.entries(recipe.ingredients).every(([item, amount]) => hasInventory(item, amount));
               
               return (
                 <motion.div
@@ -88,43 +162,50 @@ function CookingContent() {
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: i * 0.08 }}
-                  className={`bg-stone-800/60 rounded-2xl p-4 border ${!unlocked ? 'border-stone-800/50 opacity-40' : 'border-stone-700/30'}`}
+                  className={`bg-stone-800/60 rounded-2xl p-4 border ${!unlockStatus.unlocked ? 'border-stone-800/50 opacity-40' : 'border-stone-700/30'}`}
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-1">
                       <span className="text-4xl">{recipe.icon}</span>
-                      <div>
+                      <div className="flex-1">
                         <div className="flex items-center gap-2">
                           <p className="text-stone-200 font-semibold">{recipe.name}</p>
                           {learned && <span className="text-xs bg-green-800/50 text-green-400 px-2 py-0.5 rounded">習得済み</span>}
-                          {!unlocked && <span className="text-stone-500">🔒</span>}
+                          {!unlockStatus.unlocked && <span className="text-stone-500 text-sm">🔒</span>}
                         </div>
-                        <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
-                          <span>⭐ {recipe.satisfaction}</span>
-                          <span>🐚 {recipe.price}</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1 mt-2">
-                          {Object.entries(recipe.ingredients).map(([item, amount]) => {
-                            const hasEnough = hasInventory(item, amount);
-                            const current = gameState.inventory[item] || 0;
-                            return (
-                              <span 
-                                key={item} 
-                                className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
-                              >
-                                {item} {current}/{amount}
-                              </span>
-                            );
-                          })}
-                        </div>
-                        {unlocked && !available && (
-                          <p className="text-red-400 text-xs mt-2">❌ 材料が不足しています</p>
+                        
+                        {unlockStatus.unlocked ? (
+                          <>
+                            <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
+                              <span>⭐ {recipe.satisfaction}</span>
+                              <span>🐚 {recipe.price}</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {Object.entries(recipe.ingredients).map(([item, amount]) => {
+                                const hasEnough = hasInventory(item, amount);
+                                const current = gameState.inventory[item] || 0;
+                                return (
+                                  <span 
+                                    key={item} 
+                                    className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
+                                  >
+                                    {item} {current}/{amount}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                            {!hasIngredients && (
+                              <p className="text-red-400 text-xs mt-2">❌ 材料が不足しています</p>
+                            )}
+                          </>
+                        ) : (
+                          <p className="text-stone-500 text-xs mt-1">{unlockStatus.reason}</p>
                         )}
                       </div>
                     </div>
                     <ActionButton
                       onClick={() => cook(recipe)}
-                      disabled={!available || cooking !== null || !unlocked}
+                      disabled={!available || cooking !== null || !unlockStatus.unlocked}
                       variant="primary"
                       size="sm"
                     >
