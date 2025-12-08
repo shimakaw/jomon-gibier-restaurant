@@ -7,70 +7,73 @@ import ActionButton from '@/components/game/ActionButton';
 import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const GATHERING_SPOTS = [
-  { id: 'trees', name: '木', icon: '🌳', resources: [{ item: 'wood', min: 1, max: 3 }], action: '伐採', position: { top: '20%', left: '15%' } },
-  { id: 'rocks', name: '石', icon: '🪨', resources: [{ item: 'stone', min: 1, max: 2 }], action: '採掘', position: { top: '70%', left: '25%' } },
-  { id: 'plants', name: '草', icon: '🌿', resources: [{ item: 'plantFiber', min: 2, max: 5 }], action: '採取', position: { top: '45%', left: '70%' } },
-  { id: 'riverbank', name: '川辺', icon: '🏞️', resources: [{ item: 'clay', min: 1, max: 3 }], action: '掘る', position: { top: '75%', left: '65%' } },
-  { id: 'bushes', name: '果実', icon: '🫐', resources: [{ item: 'berries', min: 2, max: 6 }], action: '摘む', position: { top: '15%', left: '75%' } },
-  { id: 'forest', name: '林床', icon: '🍄', resources: [{ item: 'mushrooms', min: 1, max: 4 }, { item: 'nuts', min: 1, max: 3 }], action: '拾う', position: { top: '50%', left: '20%' } },
-  { id: 'garden', name: '野草', icon: '🥬', resources: [{ item: 'vegetables', min: 2, max: 4 }], action: '収穫', position: { top: '30%', left: '45%' } }
+const MATERIAL_SPOTS = [
+  { name: '木', icon: '🪵', resources: { wood: 4 }, action: '伐採', position: { top: '20%', left: '70%' } },
+  { name: '石', icon: '🪨', resources: { stone: 3 }, action: '採取', position: { top: '60%', left: '25%' } },
+  { name: '植物繊維', icon: '🌿', resources: { plantFiber: 5 }, action: '収集', position: { top: '45%', left: '60%' } },
+  { name: '粘土', icon: '🧱', resources: { clay: 2 }, action: '採掘', position: { top: '75%', left: '55%' } },
 ];
 
 function ForestContent() {
-  const { addInventory, gameState, SEASONS, incrementForestVisits, consumeStamina } = useGame();
+  const { gameState, addInventory, consumeStamina, incrementForestVisits, increaseTrackingSkill, SEASONS, PLANT_CATALOG } = useGame();
   const [gathering, setGathering] = useState(null);
-  const [results, setResults] = useState([]);
-  const [showGuide, setShowGuide] = useState(false);
-  const [floatingTexts, setFloatingTexts] = useState([]);
-  const [visited, setVisited] = useState(false);
+  const [gatheringType, setGatheringType] = useState(null);
+  const [result, setResult] = useState(null);
   const season = SEASONS[gameState.season];
 
-  // Increment forest visits on first render
-  React.useEffect(() => {
-    if (!visited) {
-      incrementForestVisits();
-      setVisited(true);
-    }
-  }, [visited, incrementForestVisits]);
+  // Calculate seasonal foraging chances
+  const getSeasonalForageChances = () => {
+    const currentSeason = gameState.season;
+    const chances = {
+      spring: { sansai: 0.6, herbs: 0.5, mushrooms: 0.2, berries: 0.1, acorns: 0 },
+      summer: { berries: 0.6, herbs: 0.4, sansai: 0.3, mushrooms: 0.1, acorns: 0 },
+      autumn: { acorns: 0.6, mushrooms: 0.5, berries: 0.4, sansai: 0.1, herbs: 0.1 },
+      winter: { mushrooms: 0.15, herbs: 0.1, sansai: 0, berries: 0, acorns: 0 }
+    };
+    return chances[currentSeason] || chances.spring;
+  };
 
-  const resourceGuide = [
-    { resource: '木', icon: '🪵', uses: ['罠の材料', '石斧の材料', '燃料'] },
-    { resource: '石', icon: '🪨', uses: ['石斧', '石包丁', '罠の材料'] },
-    { resource: '粘土', icon: '🏺', uses: ['土器を作る'] },
-    { resource: '草', icon: '🌿', uses: ['縄を作る', '罠の材料'] },
-    { resource: '果実', icon: '🫐', uses: ['料理の材料'] },
-    { resource: 'キノコ', icon: '🍄', uses: ['料理の材料', 'スープ'] },
-    { resource: '野草', icon: '🥬', uses: ['料理の材料', 'スープ'] }
-  ];
-
-  const handleGather = (spot) => {
-    if (gathering || gameState.currentStamina < 10) return;
+  const startGathering = (spot, type = 'materials') => {
+    if (gameState.currentStamina < 5) return;
     
-    setGathering(spot.id);
-    consumeStamina(10);
+    setGathering(spot);
+    setGatheringType(type);
+    setResult(null);
+    consumeStamina(5);
+    incrementForestVisits();
 
     setTimeout(() => {
-      const gathered = [];
-      spot.resources.forEach(r => {
-        let amount = Math.floor(Math.random() * (r.max - r.min + 1)) + r.min;
-        // Season bonus
-        if (season.bonus === r.item) {
-          amount = Math.floor(amount * 1.5);
-        }
-        addInventory(r.item, amount);
-        gathered.push({ item: r.item, amount, icon: spot.icon });
-      });
+      let rewards = {};
       
-      // Add floating text
-      const textId = Date.now();
-      setFloatingTexts(prev => [...prev, { id: textId, spot, gathered }]);
-      setTimeout(() => {
-        setFloatingTexts(prev => prev.filter(t => t.id !== textId));
-      }, 2000);
+      if (type === 'food') {
+        // Seasonal foraging
+        const chances = getSeasonalForageChances();
+        const foragedItems = {};
+        
+        Object.entries(chances).forEach(([foodType, chance]) => {
+          const rolls = gameState.season === 'winter' ? 2 : 3; // Fewer rolls in winter
+          for (let i = 0; i < rolls; i++) {
+            if (Math.random() < chance) {
+              foragedItems[foodType] = (foragedItems[foodType] || 0) + 1;
+            }
+          }
+        });
+        
+        rewards = foragedItems;
+      } else {
+        // Regular materials gathering
+        rewards = { ...spot.resources };
+      }
       
+      Object.entries(rewards).forEach(([item, amount]) => addInventory(item, amount));
+      
+      // Small tracking skill increase
+      increaseTrackingSkill(0.5);
+      
+      setResult(rewards);
       setGathering(null);
-    }, 800);
+      setGatheringType(null);
+    }, 1500);
   };
 
   return (
@@ -99,161 +102,169 @@ function ForestContent() {
           }}
         >
           <div className="text-center mb-6">
-            <span className="text-5xl drop-shadow-lg">🌲</span>
-            <h1 className="text-2xl font-bold text-green-100 mt-2 drop-shadow-lg">森で採取</h1>
-            <p className="text-green-300/80 text-sm drop-shadow">木・石・粘土・草・キノコ・果実を採取できます</p>
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <span className="text-5xl">{season.icon}</span>
+              <h1 className="text-2xl font-bold text-green-100">{season.label}</h1>
+            </div>
+            <p className="text-green-300/80 text-sm">{season.hint}</p>
           </div>
 
-          {/* Resource Guide Panel */}
-          <div className="mb-4">
-            <button
-              onClick={() => setShowGuide(!showGuide)}
-              className="w-full bg-green-950/50 hover:bg-green-950/70 rounded-xl p-3 border border-green-800/30 transition-colors flex items-center justify-between"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-xl">📚</span>
-                <span className="text-green-200 font-medium">資源ガイド</span>
+          {/* Seasonal Foraging Button */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="bg-amber-900/40 rounded-2xl p-4 mb-4 border border-amber-700/30"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-3xl">🌲</span>
+                <div>
+                  <p className="text-amber-100 font-semibold">季節の食料を探す</p>
+                  <p className="text-amber-300/60 text-xs">{season.hint}</p>
+                </div>
               </div>
-              <span className="text-green-400 text-xl">{showGuide ? '▼' : '▶'}</span>
-            </button>
-            
-            <AnimatePresence>
-              {showGuide && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden"
+              <ActionButton
+                onClick={() => startGathering({ name: '季節の食料' }, 'food')}
+                disabled={gathering !== null || gameState.currentStamina < 5}
+                variant="success"
+                size="md"
+              >
+                採取
+              </ActionButton>
+            </div>
+          </motion.div>
+
+          {/* Interactive Material Gathering Spots */}
+          <div className="mt-4">
+            <h3 className="text-green-200 font-medium mb-3 text-sm">素材を集める</h3>
+            <div className="relative h-80 bg-stone-900/40 rounded-2xl border border-green-800/30 overflow-hidden">
+              {MATERIAL_SPOTS.map((spot, i) => (
+                <motion.button
+                  key={spot.name}
+                  onClick={() => startGathering(spot, 'materials')}
+                  disabled={gathering !== null || gameState.currentStamina < 5}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="absolute transform -translate-x-1/2 -translate-y-1/2 disabled:opacity-40"
+                  style={spot.position}
                 >
-                  <div className="bg-green-950/30 rounded-xl p-4 mt-2 border border-green-800/20">
-                    <div className="space-y-3">
-                      {resourceGuide.map((item, i) => (
-                        <motion.div
-                          key={item.resource}
-                          initial={{ x: -20, opacity: 0 }}
-                          animate={{ x: 0, opacity: 1 }}
-                          transition={{ delay: i * 0.05 }}
-                          className="bg-stone-900/40 rounded-lg p-3"
-                        >
-                          <div className="flex items-start gap-3">
-                            <span className="text-2xl">{item.icon}</span>
-                            <div className="flex-1">
-                              <p className="text-green-200 font-medium mb-1">{item.resource}</p>
-                              <div className="space-y-1">
-                                {item.uses.map((use, j) => (
-                                  <p key={j} className="text-green-400/80 text-xs flex items-center gap-1">
-                                    <span className="text-green-500">→</span>
-                                    {use}
-                                  </p>
-                                ))}
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      ))}
+                  <motion.div
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    className="bg-green-800/60 backdrop-blur-sm rounded-full p-3 border-2 border-green-600/50 shadow-xl"
+                  >
+                    <span className="text-3xl">{spot.icon}</span>
+                  </motion.div>
+                </motion.button>
+              ))}
+            </div>
+          </div>
+
+          {/* Seasonal Food Guide */}
+          <div className="mt-4 bg-stone-900/40 rounded-xl p-4">
+            <h3 className="text-green-200 font-medium mb-3 text-sm">この季節に見つかる食料</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {Object.entries(PLANT_CATALOG).map(([key, plant]) => {
+                const isInSeason = plant.season.includes(gameState.season);
+                return (
+                  <div 
+                    key={key}
+                    className={`flex items-center gap-2 p-2 rounded-lg ${isInSeason ? 'bg-green-900/30' : 'bg-stone-800/30 opacity-40'}`}
+                  >
+                    <span className="text-xl">{plant.icon}</span>
+                    <div>
+                      <p className={`text-xs font-medium ${isInSeason ? 'text-green-300' : 'text-stone-500'}`}>
+                        {plant.name}
+                      </p>
+                      {isInSeason && plant.canEatRaw && (
+                        <p className="text-xs text-green-500">生食可</p>
+                      )}
                     </div>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Interactive Resource Map */}
-          <div className="relative w-full h-80 bg-gradient-to-b from-green-800/20 to-green-950/30 rounded-2xl border-2 border-green-700/40 overflow-hidden mb-4"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(34, 197, 94, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(22, 163, 74, 0.1) 0%, transparent 50%)',
-              boxShadow: 'inset 0 4px 12px rgba(0,0,0,0.4)'
-            }}
-          >
-            <div className="absolute inset-0 flex items-center justify-center text-green-700/20 text-xs">
-              森のマップ - 資源をタップして採取
+                );
+              })}
             </div>
-            {GATHERING_SPOTS.map((spot) => (
-              <motion.button
-                key={spot.id}
-                onClick={() => handleGather(spot)}
-                disabled={gathering !== null}
-                whileHover={{ scale: gathering ? 1 : 1.15 }}
-                whileTap={{ scale: gathering ? 1 : 0.9 }}
-                className="absolute transform -translate-x-1/2 -translate-y-1/2 disabled:opacity-50 disabled:cursor-not-allowed"
-                style={{ top: spot.position.top, left: spot.position.left }}
-              >
-                <motion.div
-                  animate={{ 
-                    y: gathering === spot.id ? [0, -3, 0] : [0, -5, 0],
-                  }}
-                  transition={{ 
-                    duration: gathering === spot.id ? 0.4 : 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                  className="relative"
-                >
-                  <div className="absolute -inset-2 bg-green-400/20 rounded-full blur-xl" />
-                  <div className="relative bg-green-900/70 backdrop-blur-sm rounded-full p-2.5 border-2 border-green-500/50 shadow-xl">
-                    <span className="text-2xl drop-shadow-lg filter brightness-110">{spot.icon}</span>
-                  </div>
-                </motion.div>
-              </motion.button>
-            ))}
-
-            {/* Floating text animations */}
-            <AnimatePresence>
-              {floatingTexts.map((text) => (
-                <motion.div
-                  key={text.id}
-                  initial={{ y: 0, opacity: 1, scale: 0.8 }}
-                  animate={{ y: -60, opacity: 0, scale: 1.2 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 2, ease: "easeOut" }}
-                  className="absolute pointer-events-none"
-                  style={{ 
-                    top: text.spot.position.top, 
-                    left: text.spot.position.left,
-                    transform: 'translate(-50%, -50%)'
-                  }}
-                >
-                  <div className="bg-green-900/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border-2 border-green-400/50 shadow-2xl">
-                    {text.gathered.map((g, i) => (
-                      <p key={i} className="text-green-100 font-bold text-sm whitespace-nowrap">
-                        {g.item} +{g.amount}
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {GATHERING_SPOTS.map((spot, i) => (
-              <motion.div
-                key={spot.id}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-stone-800/60 rounded-2xl p-4 border border-stone-700/30"
-              >
-                <div className="text-center mb-3">
-                  <span className="text-3xl">{spot.icon}</span>
-                  <p className="text-stone-200 font-medium mt-1">{spot.name}</p>
-                  <p className="text-stone-500 text-xs">
-                    {spot.resources.map(r => r.item).join(', ')}
-                  </p>
-                </div>
-                <ActionButton
-                  onClick={() => handleGather(spot)}
-                  disabled={gathering !== null}
-                  variant="success"
-                  size="sm"
-                  className="w-full"
-                >
-                  {gathering === spot.id ? '...' : spot.action}
-                </ActionButton>
-              </motion.div>
-            ))}
           </div>
         </motion.div>
+
+        {/* Gathering Progress */}
+        <AnimatePresence>
+          {gathering && !result && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+            >
+              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50">
+                <div className="text-center">
+                  <motion.span 
+                    className="text-6xl block"
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 1, repeat: Infinity }}
+                  >
+                    {gatheringType === 'food' ? '🌲' : gathering.icon}
+                  </motion.span>
+                  <p className="text-green-200 mt-4 text-lg">
+                    {gatheringType === 'food' ? '季節の食料を探しています...' : `${gathering.name}を${gathering.action}中...`}
+                  </p>
+                  <motion.div 
+                    className="w-full h-1 bg-stone-700 rounded-full mt-4 overflow-hidden"
+                  >
+                    <motion.div
+                      className="h-full bg-green-500"
+                      initial={{ width: 0 }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: 1.3 }}
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {result && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+              onClick={() => setResult(null)}
+            >
+              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50 text-center">
+                <motion.span 
+                  className="text-6xl block"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                >
+                  ✨
+                </motion.span>
+                <h3 className="text-xl font-bold text-green-100 mt-4">採取完了！</h3>
+                {Object.keys(result).length > 0 ? (
+                  <div className="mt-4 space-y-2">
+                    {Object.entries(result).map(([item, amount]) => {
+                      const plant = PLANT_CATALOG[item];
+                      const displayName = plant ? plant.name : item;
+                      const displayIcon = plant ? plant.icon : '📦';
+                      return (
+                        <div key={item} className="flex justify-between items-center bg-green-950/50 rounded-xl p-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xl">{displayIcon}</span>
+                            <span className="text-green-200">{displayName}</span>
+                          </div>
+                          <span className="text-green-400 font-bold">+{amount}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-stone-400 mt-4">何も見つかりませんでした...</p>
+                )}
+                <p className="text-green-400/50 text-sm mt-4">タップして続ける</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <MiniMapNavigation currentPage="Forest" />
