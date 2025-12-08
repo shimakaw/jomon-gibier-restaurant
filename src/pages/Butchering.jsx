@@ -7,11 +7,12 @@ import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function ButcheringContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, unlockDeerPart, incrementAnimalsButchered, checkButcheringSkill } = useGame();
+  const { gameState, INGREDIENTS, addInventory, removeInventory, hasInventory, unlockDeerPart, incrementAnimalsButchered, checkButcheringSkill } = useGame();
   const [processing, setProcessing] = useState(null);
   const [result, setResult] = useState(null);
   const [showSkillUnlock, setShowSkillUnlock] = useState(false);
 
+  // USING UNIFIED INGREDIENT KEYS
   const BUTCHERING_OPTIONS = [
     { 
       id: 'basic',
@@ -19,9 +20,8 @@ function ButcheringContent() {
       description: 'シンプルな部位取り',
       cost: { rawMeat: 5 },
       yields: [
-        { item: 'loin', chance: 0.3, amount: 1 },
-        { item: 'shoulder', chance: 0.5, amount: 1 },
-        { item: 'leg', chance: 0.5, amount: 1 },
+        { item: 'meat_shoulder', chance: 0.6, amount: 1 },
+        { item: 'meat_thigh', chance: 0.6, amount: 1 },
         { item: 'bones', chance: 1, amount: 2 }
       ]
     },
@@ -31,13 +31,12 @@ function ButcheringContent() {
       description: '高品質な部位を多く取れる',
       cost: { rawMeat: 8 },
       yields: [
-        { item: 'loin', chance: 0.6, amount: 2 },
-        { item: 'shoulder', chance: 0.7, amount: 2 },
-        { item: 'leg', chance: 0.7, amount: 2 },
-        { item: 'ribs', chance: 0.5, amount: 1 },
+        { item: 'meat_loin', chance: 0.5, amount: 1 },
+        { item: 'meat_shoulder', chance: 0.8, amount: 2 },
+        { item: 'meat_thigh', chance: 0.8, amount: 2 },
+        { item: 'meat_rib', chance: 0.6, amount: 1 },
         { item: 'bones', chance: 1, amount: 3 },
-        { item: 'liver', chance: 0.4, amount: 1 },
-        { item: 'heart', chance: 0.3, amount: 1 }
+        { item: 'meat_offal', chance: 0.5, amount: 1 }
       ],
       requires: 'stoneKnife'
     },
@@ -47,16 +46,14 @@ function ButcheringContent() {
       description: 'すべての部位を取り出す',
       cost: { rawMeat: 10, bones: 2 },
       yields: [
-        { item: 'loin', chance: 0.9, amount: 3 },
-        { item: 'shoulder', chance: 0.9, amount: 2 },
-        { item: 'leg', chance: 0.9, amount: 2 },
-        { item: 'ribs', chance: 0.8, amount: 2 },
-        { item: 'neck', chance: 0.7, amount: 1 },
+        { item: 'meat_loin', chance: 0.9, amount: 2 },
+        { item: 'meat_shoulder', chance: 0.9, amount: 2 },
+        { item: 'meat_thigh', chance: 0.9, amount: 2 },
+        { item: 'meat_rib', chance: 0.8, amount: 2 },
+        { item: 'meat_offal', chance: 0.8, amount: 1 },
         { item: 'bones', chance: 1, amount: 5 },
-        { item: 'liver', chance: 0.8, amount: 1 },
-        { item: 'heart', chance: 0.7, amount: 1 },
-        { item: 'fat', chance: 0.6, amount: 2 },
-        { item: 'sinew', chance: 0.5, amount: 2 }
+        { item: 'fat', chance: 0.7, amount: 2 },
+        { item: 'sinew', chance: 0.6, amount: 2 }
       ],
       requires: 'stoneKnife'
     }
@@ -156,11 +153,15 @@ function ButcheringContent() {
                   </div>
 
                   <div className="flex flex-wrap gap-1 mb-3">
-                    {option.yields.map(y => (
-                      <span key={y.item} className="text-xs bg-stone-700/50 px-2 py-1 rounded text-stone-300 capitalize">
-                        {y.item} ({Math.round(y.chance * 100)}%)
-                      </span>
-                    ))}
+                    {option.yields.map(y => {
+                      const ingredientData = INGREDIENTS[y.item];
+                      const displayName = ingredientData ? ingredientData.nameJP : y.item;
+                      return (
+                        <span key={y.item} className="text-xs bg-stone-700/50 px-2 py-1 rounded text-stone-300">
+                          {displayName} ({Math.round(y.chance * 100)}%)
+                        </span>
+                      );
+                    })}
                   </div>
 
                   <ActionButton
@@ -192,12 +193,20 @@ function ButcheringContent() {
                 <h3 className="text-xl font-bold text-red-100 text-center mb-4">🔪 解体完了！</h3>
                 {result.length > 0 ? (
                   <div className="space-y-2">
-                    {result.map((r, i) => (
-                      <div key={i} className="flex items-center justify-between bg-red-950/50 rounded-xl p-3">
-                        <span className="text-red-200 capitalize">{r.item}</span>
-                        <span className="text-red-400 font-bold">+{r.amount}</span>
-                      </div>
-                    ))}
+                    {result.map((r, i) => {
+                      const ingredientData = INGREDIENTS[r.item];
+                      const displayName = ingredientData ? ingredientData.nameJP : r.item;
+                      const displayIcon = ingredientData ? ingredientData.icon : '📦';
+                      return (
+                        <div key={i} className="flex items-center justify-between bg-red-950/50 rounded-xl p-3">
+                          <span className="text-red-200 flex items-center gap-2">
+                            <span>{displayIcon}</span>
+                            <span>{displayName}</span>
+                          </span>
+                          <span className="text-red-400 font-bold">+{r.amount}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
                   <p className="text-stone-400 text-center">部位が取れませんでした。もう一度お試しください！</p>
