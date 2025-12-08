@@ -199,6 +199,14 @@ export function GameProvider({ children }) {
     restaurantMenu: [],
     customersServed: 0,
     totalHunts: 0,
+    tutorial: { step: 0, completed: false },
+    dailyTasks: {
+      visitedForest: false,
+      gathered: false,
+      crafted: false,
+      cooked: false,
+      ate: false
+    },
     isLoaded: false
   });
 
@@ -323,8 +331,35 @@ export function GameProvider({ children }) {
     setGameState(s => ({ 
       ...s, 
       forestVisits: s.forestVisits + 1,
-      forestFamiliarity: Math.min(s.forestFamiliarity + 0.5, 100)
+      forestFamiliarity: Math.min(s.forestFamiliarity + 0.5, 100),
+      dailyTasks: { ...s.dailyTasks, visitedForest: true }
     }));
+  };
+
+  const advanceTutorial = () => {
+    setGameState(s => ({
+      ...s,
+      tutorial: { ...s.tutorial, step: s.tutorial.step + 1 }
+    }));
+  };
+
+  const completeTutorial = () => {
+    setGameState(s => ({
+      ...s,
+      tutorial: { step: 10, completed: true }
+    }));
+  };
+
+  const markTaskGathered = () => {
+    setGameState(s => ({ ...s, dailyTasks: { ...s.dailyTasks, gathered: true } }));
+  };
+
+  const markTaskCrafted = () => {
+    setGameState(s => ({ ...s, dailyTasks: { ...s.dailyTasks, crafted: true } }));
+  };
+
+  const markTaskCooked = () => {
+    setGameState(s => ({ ...s, dailyTasks: { ...s.dailyTasks, cooked: true } }));
   };
 
   const incrementTrapsPlaced = () => {
@@ -391,7 +426,8 @@ export function GameProvider({ children }) {
         ...s,
         inventory: { ...s.inventory, [itemKey]: s.inventory[itemKey] - 1 },
         currentStamina: Math.min(s.maxStamina, s.currentStamina + recovery),
-        ateToday: true
+        ateToday: true,
+        dailyTasks: { ...s.dailyTasks, ate: true }
       };
     });
   };
@@ -455,7 +491,14 @@ export function GameProvider({ children }) {
         actionsToday: 0,
         maxStamina: newMaxStamina,
         currentStamina: newMaxStamina,
-        ateToday: ateEnough
+        ateToday: ateEnough,
+        dailyTasks: {
+          visitedForest: false,
+          gathered: false,
+          crafted: false,
+          cooked: false,
+          ate: false
+        }
       };
     });
   };
@@ -552,6 +595,11 @@ export function GameProvider({ children }) {
       increaseTrackingSkill,
       resetGame,
       eatFood,
+      advanceTutorial,
+      completeTutorial,
+      markTaskGathered,
+      markTaskCrafted,
+      markTaskCooked,
       TECHNOLOGIES,
       DEER_PARTS,
       RECIPES,
