@@ -29,7 +29,7 @@ const CRAFTING_RECIPES = {
 };
 
 function CraftingContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, addReputation } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel } = useGame();
   const [crafting, setCrafting] = useState(null);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('tools');
@@ -58,6 +58,12 @@ function CraftingContent() {
           addInventory(item, amount);
         }
       });
+      
+      // Increase trapLevel when crafting traps
+      if (recipe.id === 'trap') {
+        increaseTrapLevel();
+      }
+      
       setResult(recipe);
       setCrafting(null);
     }, 1500);

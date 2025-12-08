@@ -42,16 +42,14 @@ const ANIMALS = [
 ];
 
 function HuntingContent() {
-  const { gameState, addInventory, incrementHunts, unlockDeerPart, increaseHuntingSkill, increaseTrapLevel, SEASONS } = useGame();
+  const { gameState, addInventory, incrementHunts, unlockDeerPart, increaseHuntingSkill, increaseTrapLevel, addWorkerExp, SEASONS } = useGame();
   const [hunting, setHunting] = useState(null);
-  const [huntPhase, setHuntPhase] = useState(null); // 'tracking', 'aiming', 'result'
-  const [aimPosition, setAimPosition] = useState(50);
-  const [targetZone, setTargetZone] = useState({ start: 40, end: 60 });
+  const [huntMode, setHuntMode] = useState(null); // 'manual' or 'worker'
   const [result, setResult] = useState(null);
   const season = SEASONS[gameState.season];
 
   // Calculate hunting success chance
-  const calculateHuntingChance = () => {
+  const calculateHuntingChance = (mode) => {
     const baseChance = 0.05;
     const trapBonus = gameState.trapLevel * 0.03;
     const playerBonus = gameState.huntingSkill * 0.02;
@@ -62,14 +60,19 @@ function HuntingContent() {
       .reduce((sum, w) => sum + w.level, 0);
     const workerBonus = totalHunterLevel * 0.02;
     
-    const totalChance = baseChance + trapBonus + playerBonus + workerBonus;
+    let totalChance;
+    if (mode === 'manual') {
+      totalChance = baseChance + trapBonus + playerBonus;
+    } else {
+      totalChance = baseChance + trapBonus + workerBonus;
+    }
     
     return {
       baseChance,
       trapBonus,
       playerBonus,
       workerBonus,
-      totalChance: Math.min(totalChance, 0.95) // Cap at 95%
+      totalChance: Math.max(0, Math.min(totalChance, 0.95)) // Clamp between 0 and 95%
     };
   };
 
@@ -77,76 +80,46 @@ function HuntingContent() {
     return gameState.unlockedTechs.includes(animal.requires);
   };
 
-  const startHunt = (animal) => {
+  const startHunt = (animal, mode) => {
     setHunting(animal);
-    setHuntPhase('tracking');
+    setHuntMode(mode);
     setResult(null);
     
-    // Random target zone
-    const zoneStart = Math.random() * 60 + 10;
-    setTargetZone({ start: zoneStart, end: zoneStart + 20 });
-    setAimPosition(50);
-
-    setTimeout(() => setHuntPhase('aiming'), 2000);
+    // Calculate success based on probability
+    setTimeout(() => {
+      executeHunt(animal, mode);
+    }, 1500);
   };
 
-  useEffect(() => {
-    if (huntPhase === 'aiming') {
-      const interval = setInterval(() => {
-        setAimPosition(p => {
-          const newPos = p + (Math.random() - 0.5) * 30;
-          return Math.max(0, Math.min(100, newPos));
-        });
-      }, 100);
-      return () => clearInterval(interval);
-    }
-  }, [huntPhase]);
-
-  const takeShot = () => {
-    setHuntPhase('result');
-    const inZone = aimPosition >= targetZone.start && aimPosition <= targetZone.end;
-    const critical = aimPosition >= targetZone.start + 7 && aimPosition <= targetZone.end - 7;
+  const executeHunt = (animal, mode) => {
+    const chances = calculateHuntingChance(mode);
     
-    let success = false;
+    // Roll for success
+    const roll = Math.random();
+    const success = roll < chances.totalChance;
+    
     let rewards = {};
-    const chances = calculateHuntingChance();
+    let skillGained = false;
     
-    if (inZone) {
-      // Use the calculated probability
-      let finalChance = chances.totalChance;
-      
-      // Season bonus
-      if (season.bonus === 'hunting') {
-        finalChance += 0.10; // +10% for hunting season
-      }
-      
-      // Critical hit bonus
-      if (critical) {
-        finalChance += 0.15; // +15% for critical
-      }
-      
-      // Roll for success
-      const roll = Math.random();
-      success = roll < Math.min(finalChance, 0.95);
-    }
-
     if (success) {
-      rewards = { ...hunting.rewards };
-      if (critical) {
-        Object.keys(rewards).forEach(k => rewards[k] = Math.floor(rewards[k] * 1.5));
-      }
+      rewards = { ...animal.rewards };
       Object.entries(rewards).forEach(([item, amount]) => addInventory(item, amount));
       incrementHunts();
       
       // Increase skills on successful hunt
-      if (Math.random() < 0.3) { // 30% chance to level up
+      if (mode === 'manual') {
         increaseHuntingSkill();
-      }
-      if (Math.random() < 0.2) { // 20% chance to level up trap
-        increaseTrapLevel();
+        skillGained = true;
+      } else {
+        // Increase hunter worker exp
+        const hunters = gameState.workers.filter(w => w.type === 'hunter');
+        if (hunters.length > 0) {
+          hunters.forEach(h => addWorkerExp(h.id, 10));
+          skillGained = true;
+        }
       }
       
-      if (hunting.special) {
+      if (animal.special) {
         const parts = ['loin', 'shoulder', 'leg', 'ribs', 'neck', 'liver', 'heart'];
         const randomPart = parts[Math.floor(Math.random() * parts.length)];
         if (!gameState.unlockedDeerParts.includes(randomPart)) {
@@ -154,16 +127,32 @@ function HuntingContent() {
           rewards.newPart = randomPart;
         }
       }
+    } else {
+      // Small skill gain on failure
+      if (mode === 'manual') {
+        if (Math.random() < 0.5) {
+          increaseHuntingSkill();
+          skillGained = true;
+        }
+      } else {
+        const hunters = gameState.workers.filter(w => w.type === 'hunter');
+        if (hunters.length > 0) {
+          hunters.forEach(h => addWorkerExp(h.id, 5));
+          skillGained = true;
+        }
+      }
     }
 
-    setResult({ success, critical: success && critical, rewards, chances });
+    setResult({ success, rewards, chances, mode, skillGained });
   };
 
   const closeResult = () => {
     setHunting(null);
-    setHuntPhase(null);
+    setHuntMode(null);
     setResult(null);
   };
+
+  const hasHunters = gameState.workers.filter(w => w.type === 'hunter').length > 0;
 
   return (
     <div className="min-h-screen relative overflow-hidden p-4">
@@ -257,19 +246,34 @@ function HuntingContent() {
                         <p className="text-stone-500 text-xs mt-1">
                           報酬: {Object.entries(animal.rewards).map(([k,v]) => `${v} ${k}`).join(', ')}
                         </p>
-                        <div className="mt-2 text-xs">
-                          <p className="text-green-400">成功率: {Math.round(calculateHuntingChance().totalChance * 100)}%</p>
+                        <div className="mt-2 text-xs space-y-1">
+                          <p className="text-green-400">自分: {Math.round(calculateHuntingChance('manual').totalChance * 100)}%</p>
+                          {hasHunters && (
+                            <p className="text-teal-400">狩人: {Math.round(calculateHuntingChance('worker').totalChance * 100)}%</p>
+                          )}
                         </div>
                       </div>
                     </div>
-                    <ActionButton
-                      onClick={() => startHunt(animal)}
-                      disabled={!unlocked || hunting !== null}
-                      variant="primary"
-                      size="sm"
-                    >
-                      狩る
-                    </ActionButton>
+                    <div className="flex flex-col gap-2">
+                      <ActionButton
+                        onClick={() => startHunt(animal, 'manual')}
+                        disabled={!unlocked || hunting !== null}
+                        variant="primary"
+                        size="sm"
+                      >
+                        自分で狩る
+                      </ActionButton>
+                      {hasHunters && (
+                        <ActionButton
+                          onClick={() => startHunt(animal, 'worker')}
+                          disabled={!unlocked || hunting !== null}
+                          variant="secondary"
+                          size="sm"
+                        >
+                          狩人に任せる
+                        </ActionButton>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -277,9 +281,9 @@ function HuntingContent() {
           </div>
         </motion.div>
 
-        {/* Hunting Mini-game */}
+        {/* Hunting Result */}
         <AnimatePresence>
-          {hunting && (
+          {hunting && !result && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -287,61 +291,41 @@ function HuntingContent() {
               className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
             >
               <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50">
-                {huntPhase === 'tracking' && (
-                  <div className="text-center">
-                    <motion.span 
-                      className="text-6xl block"
-                      animate={{ x: [-20, 20, -20] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      {hunting.icon}
-                    </motion.span>
-                    <p className="text-amber-200 mt-4 text-lg">{hunting.name}を追跡中...</p>
-                    <motion.div 
-                      className="w-full h-1 bg-stone-700 rounded-full mt-4 overflow-hidden"
-                    >
-                      <motion.div
-                        className="h-full bg-amber-500"
-                        initial={{ width: 0 }}
-                        animate={{ width: '100%' }}
-                        transition={{ duration: 2 }}
-                      />
-                    </motion.div>
-                  </div>
-                )}
+                <div className="text-center">
+                  <motion.span 
+                    className="text-6xl block"
+                    animate={{ x: [-20, 20, -20] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    {hunting.icon}
+                  </motion.span>
+                  <p className="text-amber-200 mt-4 text-lg">
+                    {huntMode === 'manual' ? `${hunting.name}を追跡中...` : `狩人が${hunting.name}を追っています...`}
+                  </p>
+                  <motion.div 
+                    className="w-full h-1 bg-stone-700 rounded-full mt-4 overflow-hidden"
+                  >
+                    <motion.div
+                      className="h-full bg-amber-500"
+                      initial={{ width: 0 }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: 1.5 }}
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
-                {huntPhase === 'aiming' && (
-                  <div className="text-center">
-                    <p className="text-amber-200 mb-4">狙いを定めて！</p>
-                    <div className="relative h-16 bg-stone-700 rounded-xl overflow-hidden">
-                      {/* Target zone */}
-                      <div 
-                        className="absolute top-0 bottom-0 bg-green-600/40"
-                        style={{ 
-                          left: `${targetZone.start}%`, 
-                          width: `${targetZone.end - targetZone.start}%` 
-                        }}
-                      />
-                      {/* Center of target */}
-                      <div 
-                        className="absolute top-0 bottom-0 w-1 bg-green-400"
-                        style={{ left: `${(targetZone.start + targetZone.end) / 2}%` }}
-                      />
-                      {/* Aim cursor */}
-                      <motion.div
-                        className="absolute top-0 bottom-0 w-2 bg-red-500 rounded"
-                        style={{ left: `${aimPosition}%` }}
-                      />
-                    </div>
-                    <div className="mt-4">
-                      <ActionButton onClick={takeShot} variant="danger" className="w-full">
-                        🎯 射る！
-                      </ActionButton>
-                    </div>
-                  </div>
-                )}
-
-                {huntPhase === 'result' && result && (
+          {result && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+            >
+              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50">
+                {result && (
                   <div className="text-center">
                     {result.success ? (
                       <>
@@ -350,42 +334,30 @@ function HuntingContent() {
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                         >
-                          {result.critical ? '🎯' : '✅'}
+                          ✅
                         </motion.span>
                         <p className="text-green-400 text-xl font-bold mt-4">
-                          {result.critical ? '急所ヒット！' : '狩猟成功！'}
+                          {result.mode === 'manual' ? '捕獲成功！シカを仕留めた。' : '狩人が獲物を持ち帰った！'}
                         </p>
+                        {result.skillGained && (
+                          <p className="text-amber-300 text-sm mt-2">
+                            {result.mode === 'manual' 
+                              ? '経験を積んだことで、狩りの腕前が少し上がった。' 
+                              : '狩人の腕も少し上がったようだ。'}
+                          </p>
+                        )}
 
                         {/* Show probability breakdown */}
                         <div className="bg-stone-900/50 rounded-xl p-3 mt-4 mb-4">
-                          <p className="text-stone-400 text-xs mb-2">成功確率の内訳</p>
-                          <div className="space-y-1 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-stone-400">基本確率</span>
-                              <span className="text-amber-300">{Math.round(result.chances.baseChance * 100)}%</span>
-                            </div>
-                            {result.chances.trapBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">罠の熟練</span>
-                                <span className="text-green-400">+{Math.round(result.chances.trapBonus * 100)}%</span>
-                              </div>
-                            )}
-                            {result.chances.playerBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">プレイヤー経験</span>
-                                <span className="text-green-400">+{Math.round(result.chances.playerBonus * 100)}%</span>
-                              </div>
-                            )}
-                            {result.chances.workerBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">狩人バイト</span>
-                                <span className="text-green-400">+{Math.round(result.chances.workerBonus * 100)}%</span>
-                              </div>
-                            )}
-                            <div className="border-t border-stone-700 pt-1 mt-1 flex justify-between font-bold">
-                              <span className="text-stone-300">合計</span>
-                              <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
-                            </div>
+                          <p className="text-stone-400 text-xs mb-2">
+                            罠レベル +{Math.round(result.chances.trapBonus * 100)}% / {' '}
+                            {result.mode === 'manual' 
+                              ? `狩りの経験 +${Math.round(result.chances.playerBonus * 100)}%` 
+                              : `狩人 +${Math.round(result.chances.workerBonus * 100)}%`}
+                          </p>
+                          <div className="flex justify-between font-bold">
+                            <span className="text-stone-300">成功確率</span>
+                            <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
                           </div>
                         </div>
 
@@ -409,42 +381,25 @@ function HuntingContent() {
                     ) : (
                       <>
                         <span className="text-6xl block">💨</span>
-                        <p className="text-red-400 text-xl font-bold mt-4">獲物に逃げられた！</p>
+                        <p className="text-red-400 text-xl font-bold mt-4">逃げられてしまった…</p>
+                        {result.skillGained && (
+                          <p className="text-stone-400 text-sm mt-2">失敗も経験になる。</p>
+                        )}
                         
-                        {/* Show probability breakdown even on failure */}
+                        {/* Show probability breakdown */}
                         <div className="bg-stone-900/50 rounded-xl p-3 mt-4 mb-4">
-                          <p className="text-stone-400 text-xs mb-2">成功確率の内訳</p>
-                          <div className="space-y-1 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-stone-400">基本確率</span>
-                              <span className="text-amber-300">{Math.round(result.chances.baseChance * 100)}%</span>
-                            </div>
-                            {result.chances.trapBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">罠の熟練</span>
-                                <span className="text-green-400">+{Math.round(result.chances.trapBonus * 100)}%</span>
-                              </div>
-                            )}
-                            {result.chances.playerBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">プレイヤー経験</span>
-                                <span className="text-green-400">+{Math.round(result.chances.playerBonus * 100)}%</span>
-                              </div>
-                            )}
-                            {result.chances.workerBonus > 0 && (
-                              <div className="flex justify-between">
-                                <span className="text-stone-400">狩人バイト</span>
-                                <span className="text-green-400">+{Math.round(result.chances.workerBonus * 100)}%</span>
-                              </div>
-                            )}
-                            <div className="border-t border-stone-700 pt-1 mt-1 flex justify-between font-bold">
-                              <span className="text-stone-300">合計</span>
-                              <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
-                            </div>
+                          <p className="text-stone-400 text-xs mb-2">
+                            罠レベル +{Math.round(result.chances.trapBonus * 100)}% / {' '}
+                            {result.mode === 'manual' 
+                              ? `狩りの経験 +${Math.round(result.chances.playerBonus * 100)}%` 
+                              : `狩人 +${Math.round(result.chances.workerBonus * 100)}%`}
+                          </p>
+                          <div className="flex justify-between font-bold">
+                            <span className="text-stone-300">成功確率</span>
+                            <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
                           </div>
                         </div>
                         
-                        <p className="text-stone-400 mt-2">次はきっと...</p>
                         <p className="text-stone-500 text-xs mt-2">💡 罠や狩猟スキルを上げて成功率を高めよう</p>
                       </>
                     )}
