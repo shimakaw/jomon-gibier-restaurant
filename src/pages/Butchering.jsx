@@ -103,7 +103,7 @@ function ButcheringContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-950 via-stone-900 to-stone-900 p-4">
+    <div className="min-h-screen bg-gradient-to-b from-red-950 via-stone-900 to-stone-900 p-4 pb-24">
       <div className="max-w-lg mx-auto space-y-4">
         <BackButton />
         <ResourceBar />
