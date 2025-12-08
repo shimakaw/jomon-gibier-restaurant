@@ -32,15 +32,122 @@ export const DEER_PARTS = {
   antlers: { id: 'antlers', name: 'Antlers', quality: 'crafting', description: 'For tools and decoration' }
 };
 
+// RECIPES - Using unified ingredient keys
 export const RECIPES = {
-  roastedMeat: { id: 'roastedMeat', name: 'Roasted Meat', icon: '🍖', requires: ['fire'], ingredients: { rawMeat: 1 }, satisfaction: 10, price: 5 },
-  skewer: { id: 'skewer', name: 'Meat Skewer', icon: '🥩', requires: ['fire', 'stoneKnife'], ingredients: { rawMeat: 2 }, satisfaction: 15, price: 8 },
-  stew: { id: 'stew', name: 'Jomon Stew', icon: '🥘', requires: ['boiling'], ingredients: { rawMeat: 2, sansai: 2, mushrooms: 1 }, satisfaction: 25, price: 15 },
-  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3, herbs: 1 }, satisfaction: 30, price: 20, yuraHint: 'bones' },
-  liverDish: { id: 'liverDish', name: 'Grilled Liver', icon: '🫀', requires: ['fire', 'stoneKnife'], ingredients: { liver: 1 }, satisfaction: 20, price: 12 },
-  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { rawMeat: 3, fat: 1 }, satisfaction: 35, price: 25, yuraHint: 'preservation' },
-  driedMeat: { id: 'driedMeat', name: '干し肉', icon: '🥩', requires: ['preservation'], ingredients: { rawMeat: 2 }, satisfaction: 30, price: 22, yuraHint: 'deerMeat' },
-  fermentedDish: { id: 'fermentedDish', name: 'Fermented Delicacy', icon: '🫕', requires: ['fermentation'], ingredients: { rawMeat: 2, berries: 1, herbs: 1 }, satisfaction: 40, price: 30 }
+  roastedMeat: { 
+    id: 'roastedMeat', 
+    name: '丸焼き', 
+    nameEN: 'Whole Roast',
+    icon: '🍖', 
+    requires: ['fire'], 
+    ingredients: { meat_shoulder: 1 }, 
+    satisfaction: 15, 
+    price: 8,
+    imageUrl: null,
+    description: '肉を丸ごと火で焼いた料理'
+  },
+  skewer: { 
+    id: 'skewer', 
+    name: '串焼き', 
+    nameEN: 'Meat Skewer',
+    icon: '🍢', 
+    requires: ['fire', 'stoneKnife'], 
+    ingredients: { meat_thigh: 1, berries: 1 }, 
+    satisfaction: 20, 
+    price: 12,
+    imageUrl: null,
+    description: '肉と木の実を串に刺して焼いた料理'
+  },
+  stew: { 
+    id: 'stew', 
+    name: '煮込み料理', 
+    nameEN: 'Jomon Stew',
+    icon: '🥘', 
+    requires: ['boiling'], 
+    ingredients: { meat_rib: 1, mushrooms: 2, sansai: 1 }, 
+    satisfaction: 30, 
+    price: 18,
+    imageUrl: null,
+    potteryLevel: 2,
+    description: '土器で煮込んだ栄養たっぷりの料理'
+  },
+  boneBrothSoup: { 
+    id: 'boneBrothSoup', 
+    name: '骨スープ', 
+    nameEN: 'Bone Broth',
+    icon: '🍲', 
+    requires: ['boneBroth'], 
+    ingredients: { bones: 3, herbs: 1 }, 
+    satisfaction: 35, 
+    price: 22,
+    imageUrl: null,
+    potteryLevel: 2,
+    yuraHint: 'bones',
+    description: '骨からとった栄養豊富なスープ'
+  },
+  offal: { 
+    id: 'offal', 
+    name: '内臓焼き', 
+    nameEN: 'Grilled Offal',
+    icon: '🫀', 
+    requires: ['fire', 'stoneKnife'], 
+    ingredients: { meat_offal: 1 }, 
+    satisfaction: 25, 
+    price: 15,
+    imageUrl: null,
+    description: '内臓を焼いた栄養価の高い料理'
+  },
+  driedMeat: { 
+    id: 'driedMeat', 
+    name: '干し肉', 
+    nameEN: 'Dried Meat',
+    icon: '🥩', 
+    requires: ['preservation'], 
+    ingredients: { meat_loin: 1 }, 
+    satisfaction: 28, 
+    price: 20,
+    imageUrl: null,
+    yuraHint: 'deerMeat',
+    description: '乾燥させて保存できる肉'
+  },
+  preservedMeat: { 
+    id: 'preservedMeat', 
+    name: '塩漬け肉', 
+    nameEN: 'Preserved Meat',
+    icon: '🧂', 
+    requires: ['preservation'], 
+    ingredients: { meat_shoulder: 1, herbs: 2 }, 
+    satisfaction: 32, 
+    price: 24,
+    imageUrl: null,
+    description: '薬草で保存した肉'
+  },
+  sausage: { 
+    id: 'sausage', 
+    name: '腸詰め', 
+    nameEN: 'Primitive Sausage',
+    icon: '🌭', 
+    requires: ['fire'], 
+    ingredients: { meat_offal: 1, fat: 2, herbs: 1 }, 
+    satisfaction: 38, 
+    price: 28,
+    imageUrl: null,
+    potteryLevel: 3,
+    description: '内臓と脂を使った保存食'
+  },
+  fermentedDish: { 
+    id: 'fermentedDish', 
+    name: '発酵料理', 
+    nameEN: 'Fermented Delicacy',
+    icon: '🫕', 
+    requires: ['fermentation'], 
+    ingredients: { acorns: 3, herbs: 2 }, 
+    satisfaction: 40, 
+    price: 30,
+    imageUrl: null,
+    potteryLevel: 4,
+    description: 'どんぐりを発酵させた特別な料理'
+  }
 };
 
 export const SEASONS = {
@@ -76,6 +183,25 @@ export const SEASONS = {
     bonus: 'fat', 
     flavorNote: 'Fatty, warming dishes' 
   }
+};
+
+// UNIFIED INGREDIENT SYSTEM - All keys must match across forest, butchering, and recipes
+export const INGREDIENTS = {
+  // Forest plants
+  sansai: { nameJP: "山菜", icon: "🌿", category: "plant" },
+  berries: { nameJP: "木の実", icon: "🫐", category: "plant" },
+  mushrooms: { nameJP: "キノコ", icon: "🍄", category: "plant" },
+  herbs: { nameJP: "薬草・香草", icon: "🌾", category: "plant" },
+  acorns: { nameJP: "どんぐり", icon: "🌰", category: "plant" },
+  
+  // Meat parts
+  meat_shoulder: { nameJP: "肩肉", icon: "🥩", category: "meat" },
+  meat_thigh: { nameJP: "モモ肉", icon: "🍖", category: "meat" },
+  meat_rib: { nameJP: "アバラ肉", icon: "🥩", category: "meat" },
+  meat_loin: { nameJP: "ロース", icon: "🥩", category: "meat" },
+  meat_offal: { nameJP: "内臓", icon: "🫀", category: "meat" },
+  bones: { nameJP: "骨", icon: "🦴", category: "material" },
+  fat: { nameJP: "脂", icon: "🧈", category: "material" }
 };
 
 export const PLANT_CATALOG = {
@@ -135,35 +261,36 @@ const DEFAULT_INVENTORY = {
   plantFiber: 0,
   clay: 0,
   
-  // Raw food from forest (seasonal foraged items)
+  // Raw food from forest - UNIFIED KEYS
   acorns: 0,
   mushrooms: 0,
   sansai: 0,
   berries: 0,
   herbs: 0,
   
-  // Raw meat and animal parts
-  rawMeat: 0,
+  // Meat parts - UNIFIED KEYS
+  meat_shoulder: 0,
+  meat_thigh: 0,
+  meat_rib: 0,
+  meat_loin: 0,
+  meat_offal: 0,
+  
+  // Materials from animals
   bones: 0,
   skin: 0,
   sinew: 0,
   fat: 0,
   antlers: 0,
-  liver: 0,
-  heart: 0,
-  loin: 0,
-  shoulder: 0,
-  leg: 0,
-  ribs: 0,
-  neck: 0,
   
   // Cooked food
   roastedMeat: 0,
   skewer: 0,
   stew: 0,
   boneBrothSoup: 0,
-  liverDish: 0,
-  smokedMeat: 0,
+  offal: 0,
+  driedMeat: 0,
+  preservedMeat: 0,
+  sausage: 0,
   fermentedDish: 0
 };
 

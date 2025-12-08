@@ -9,7 +9,7 @@ import TutorialBubble from '@/components/game/TutorialBubble';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function CookingContent() {
-  const { gameState, RECIPES, addInventory, removeInventory, hasInventory, unlockRecipe, consumeStamina, increaseCookingSkill, eatFood, checkRestaurantUnlock, advanceTutorial, markTaskCooked, SEASONS } = useGame();
+  const { gameState, RECIPES, INGREDIENTS, addInventory, removeInventory, hasInventory, unlockRecipe, consumeStamina, increaseCookingSkill, eatFood, checkRestaurantUnlock, advanceTutorial, markTaskCooked, SEASONS } = useGame();
   const [cooking, setCooking] = useState(null);
   const [result, setResult] = useState(null);
   const [eating, setEating] = useState(null);
@@ -27,35 +27,39 @@ function CookingContent() {
   const potteryLevel = gameState.potteryLevel || 0;
 
   const getRecipeUnlockStatus = (recipe) => {
-    // Whole roast - requires fire only
-    if (recipe.id === 'roastedMeat') {
-      if (!hasFire) return { unlocked: false, reason: '火の技術が必要' };
-      return { unlocked: true };
+    // Check fire requirement
+    if (recipe.requires.includes('fire') && !hasFire) {
+      return { unlocked: false, reason: '火の技術が必要' };
     }
 
-    // Part-specific grilling - requires fire + butchering skill
-    if (recipe.id === 'skewer' || recipe.id === 'liverDish') {
-      if (!hasFire) return { unlocked: false, reason: '火の技術が必要' };
-      if (!hasButcheringSkill) return { unlocked: false, reason: '解体の経験が足りない（3回以上の解体が必要）' };
-      return { unlocked: true };
+    // Check knife requirement
+    if (recipe.requires.includes('stoneKnife') && !gameState.unlockedTechs.includes('stoneKnife')) {
+      return { unlocked: false, reason: '石包丁が必要' };
     }
 
-    // Boiling/stewing recipes - requires pottery level >= 5
-    if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') {
-      if (potteryLevel < 5) return { unlocked: false, reason: `土器の技術をもっと高める必要がある（現在Lv.${potteryLevel}/5）` };
-      return { unlocked: true };
+    // Check pottery level requirement
+    if (recipe.potteryLevel && potteryLevel < recipe.potteryLevel) {
+      return { unlocked: false, reason: `土器の技術をもっと高める必要がある（現在Lv.${potteryLevel}/${recipe.potteryLevel}）` };
     }
 
-    // Smoking recipes - requires preservation tech
-    if (recipe.id === 'smokedMeat') {
-      if (!gameState.unlockedTechs.includes('preservation')) return { unlocked: false, reason: '保存の技術が必要' };
-      return { unlocked: true };
+    // Check boiling requirement
+    if (recipe.requires.includes('boiling') && !gameState.unlockedTechs.includes('boiling')) {
+      return { unlocked: false, reason: '煮る技術が必要（土器Lv.2以上）' };
     }
 
-    // Fermentation recipes - requires fermentation tech
-    if (recipe.id === 'fermentedDish') {
-      if (!gameState.unlockedTechs.includes('fermentation')) return { unlocked: false, reason: '発酵の技術が必要' };
-      return { unlocked: true };
+    // Check bone broth requirement
+    if (recipe.requires.includes('boneBroth') && !gameState.unlockedTechs.includes('boneBroth')) {
+      return { unlocked: false, reason: '骨スープの技術が必要' };
+    }
+
+    // Check preservation requirement
+    if (recipe.requires.includes('preservation') && !gameState.unlockedTechs.includes('preservation')) {
+      return { unlocked: false, reason: '保存の技術が必要' };
+    }
+
+    // Check fermentation requirement
+    if (recipe.requires.includes('fermentation') && !gameState.unlockedTechs.includes('fermentation')) {
+      return { unlocked: false, reason: '発酵の技術が必要' };
     }
 
     return { unlocked: true };
@@ -98,9 +102,10 @@ function CookingContent() {
 
       // Increase cooking skill based on recipe complexity
       let skillGain = 0.5; // default for roastedMeat
-      if (recipe.id === 'skewer' || recipe.id === 'liverDish') skillGain = 1;
+      if (recipe.id === 'skewer' || recipe.id === 'offal') skillGain = 1;
       if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') skillGain = 1.5;
-      if (recipe.id === 'smokedMeat' || recipe.id === 'fermentedDish') skillGain = 2;
+      if (recipe.id === 'driedMeat' || recipe.id === 'preservedMeat') skillGain = 1.8;
+      if (recipe.id === 'sausage' || recipe.id === 'fermentedDish') skillGain = 2;
       
       increaseCookingSkill(skillGain);
       
@@ -232,27 +237,38 @@ function CookingContent() {
                         
                         {unlockStatus.unlocked ? (
                           <>
-                            <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
-                              <span>⭐ {recipe.satisfaction}</span>
-                              <span>🐚 {recipe.price}</span>
-                            </div>
-                            <div className="flex flex-wrap gap-1 mt-2">
-                              {Object.entries(recipe.ingredients).map(([item, amount]) => {
-                                const hasEnough = hasInventory(item, amount);
-                                const current = gameState.inventory[item] || 0;
-                                return (
-                                  <span 
-                                    key={item} 
-                                    className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
-                                  >
-                                    {item} {current}/{amount}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                            {!hasIngredients && (
-                              <p className="text-red-400 text-xs mt-2">❌ 材料が不足しています</p>
-                            )}
+                           <p className="text-stone-500 text-xs mt-1">{recipe.description}</p>
+                           <div className="flex items-center gap-3 mt-1 text-xs text-stone-400">
+                             <span>⭐ {recipe.satisfaction}</span>
+                             <span>🐚 {recipe.price}</span>
+                           </div>
+                           <div className="mt-2 space-y-1">
+                             <p className="text-stone-400 text-xs font-medium">必要な材料：</p>
+                             {Object.entries(recipe.ingredients).map(([item, amount]) => {
+                               const hasEnough = hasInventory(item, amount);
+                               const current = gameState.inventory[item] || 0;
+                               const ingredientData = INGREDIENTS[item];
+                               const displayName = ingredientData ? ingredientData.nameJP : item;
+                               const displayIcon = ingredientData ? ingredientData.icon : '📦';
+                               return (
+                                 <div 
+                                   key={item} 
+                                   className={`flex items-center justify-between text-xs px-2 py-1 rounded ${hasEnough ? 'bg-green-900/20 text-green-300' : 'bg-red-900/20 text-red-300'}`}
+                                 >
+                                   <span className="flex items-center gap-1">
+                                     <span>{displayIcon}</span>
+                                     <span>{displayName}</span>
+                                   </span>
+                                   <span className="font-medium">
+                                     {current}/{amount}
+                                   </span>
+                                 </div>
+                               );
+                             })}
+                           </div>
+                           {!hasIngredients && (
+                             <p className="text-red-400 text-xs mt-2">❌ 材料が不足しています</p>
+                           )}
                           </>
                         ) : (
                           <p className="text-stone-500 text-xs mt-1">{unlockStatus.reason}</p>
@@ -284,11 +300,7 @@ function CookingContent() {
           <h3 className="text-stone-300 font-medium mb-3">完成した料理</h3>
           <div className="grid grid-cols-1 gap-2">
             {recipes.filter(r => (gameState.inventory[r.id] || 0) > 0).map(recipe => {
-              let baseRecovery = 25;
-              if (recipe.id === 'skewer' || recipe.id === 'liverDish') baseRecovery = 30;
-              if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') baseRecovery = 40;
-              if (recipe.id === 'smokedMeat') baseRecovery = 45;
-              if (recipe.id === 'fermentedDish') baseRecovery = 50;
+              const baseRecovery = recipe.satisfaction + 10;
               const recovery = baseRecovery + Math.floor(gameState.cookingSkill);
               
               return (
