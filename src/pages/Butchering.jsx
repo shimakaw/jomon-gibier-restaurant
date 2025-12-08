@@ -6,9 +6,10 @@ import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function ButcheringContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, unlockDeerPart, incrementAnimalsButchered } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, unlockDeerPart, incrementAnimalsButchered, checkButcheringSkill } = useGame();
   const [processing, setProcessing] = useState(null);
   const [result, setResult] = useState(null);
+  const [showSkillUnlock, setShowSkillUnlock] = useState(false);
 
   const BUTCHERING_OPTIONS = [
     { 
@@ -86,7 +87,14 @@ function ButcheringContent() {
       });
       
       // Track butchering experience
+      const prevButchered = gameState.animalsButchered;
       incrementAnimalsButchered();
+      checkButcheringSkill();
+      
+      // Check if skill was just unlocked
+      if (!gameState.hasButcheringSkill && prevButchered + 1 >= 3) {
+        setTimeout(() => setShowSkillUnlock(true), 500);
+      }
       
       setResult(results);
       setProcessing(null);
@@ -195,6 +203,38 @@ function ButcheringContent() {
                 )}
                 <p className="text-red-400/50 text-sm text-center mt-4">タップして続ける</p>
               </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Skill unlock notification */}
+        <AnimatePresence>
+          {showSkillUnlock && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              onClick={() => setShowSkillUnlock(false)}
+            >
+              <motion.div
+                initial={{ scale: 0.8, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full border-2 border-amber-600/50 text-center"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2, type: 'spring' }}
+                  className="text-6xl mb-4"
+                >
+                  ✨
+                </motion.div>
+                <h3 className="text-2xl font-bold text-amber-100 mb-3">新技術習得！</h3>
+                <p className="text-amber-200 text-lg mb-2">解体の技術を身につけた！</p>
+                <p className="text-stone-300 text-sm">部位ごとに火を通せるようになった。</p>
+                <p className="text-stone-500 text-xs mt-6">タップして続ける</p>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

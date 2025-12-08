@@ -70,6 +70,8 @@ export function GameProvider({ children }) {
     animalsButchered: 0,
     toolsCrafted: 0,
     trapWorkerSkill: 0,
+    potteryLevel: 0,
+    hasButcheringSkill: false,
     unlockedTechs: [],
     unlockedDeerParts: [],
     unlockedRecipes: [],
@@ -218,6 +220,19 @@ export function GameProvider({ children }) {
     setGameState(s => ({ ...s, trapWorkerSkill: s.trapWorkerSkill + amount }));
   };
 
+  const increasePotteryLevel = () => {
+    setGameState(s => ({ ...s, potteryLevel: s.potteryLevel + 1 }));
+  };
+
+  const checkButcheringSkill = () => {
+    setGameState(s => {
+      if (!s.hasButcheringSkill && s.animalsButchered >= 3) {
+        return { ...s, hasButcheringSkill: true };
+      }
+      return s;
+    });
+  };
+
   const resetGame = () => {
     localStorage.removeItem('jomonGameState');
     setGameState({
@@ -232,6 +247,8 @@ export function GameProvider({ children }) {
       animalsButchered: 0,
       toolsCrafted: 0,
       trapWorkerSkill: 0,
+      potteryLevel: 0,
+      hasButcheringSkill: false,
       unlockedTechs: [],
       unlockedDeerParts: [],
       unlockedRecipes: [],
@@ -269,6 +286,8 @@ export function GameProvider({ children }) {
       incrementAnimalsButchered,
       incrementToolsCrafted,
       increaseTrapWorkerSkill,
+      increasePotteryLevel,
+      checkButcheringSkill,
       resetGame,
       TECHNOLOGIES,
       DEER_PARTS,

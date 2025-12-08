@@ -29,10 +29,11 @@ const CRAFTING_RECIPES = {
 };
 
 function CraftingContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted, increasePotteryLevel } = useGame();
   const [crafting, setCrafting] = useState(null);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('tools');
+  const [showPotteryUnlock, setShowPotteryUnlock] = useState(false);
 
   const canCraft = (recipe) => {
     if (recipe.requires && !gameState.unlockedTechs.includes(recipe.requires)) return false;
@@ -67,6 +68,15 @@ function CraftingContent() {
       // Increase trapLevel when crafting traps
       if (recipe.id === 'trap') {
         increaseTrapLevel();
+      }
+      
+      // Increase pottery level and check for unlock
+      if (recipe.id === 'pottery') {
+        const prevLevel = gameState.potteryLevel;
+        increasePotteryLevel();
+        if (prevLevel + 1 >= 5 && prevLevel < 5) {
+          setTimeout(() => setShowPotteryUnlock(true), 500);
+        }
       }
       
       setResult(recipe);
@@ -163,6 +173,38 @@ function CraftingContent() {
             })}
           </div>
         </motion.div>
+
+        {/* Pottery mastery unlock notification */}
+        <AnimatePresence>
+          {showPotteryUnlock && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              onClick={() => setShowPotteryUnlock(false)}
+            >
+              <motion.div
+                initial={{ scale: 0.8, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full border-2 border-amber-600/50 text-center"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2, type: 'spring' }}
+                  className="text-6xl mb-4"
+                >
+                  🏺
+                </motion.div>
+                <h3 className="text-2xl font-bold text-amber-100 mb-3">技術の向上！</h3>
+                <p className="text-amber-200 text-lg mb-2">土器の技術が上がり、</p>
+                <p className="text-stone-300 text-sm">煮込み料理ができるようになった。</p>
+                <p className="text-stone-500 text-xs mt-6">タップして続ける</p>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Result popup */}
         <AnimatePresence>
