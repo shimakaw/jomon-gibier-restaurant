@@ -104,15 +104,22 @@ function CookingContent() {
                           <span>🐚 {recipe.price}</span>
                         </div>
                         <div className="flex flex-wrap gap-1 mt-2">
-                          {Object.entries(recipe.ingredients).map(([item, amount]) => (
-                            <span 
-                              key={item} 
-                              className={`text-xs px-2 py-0.5 rounded ${hasInventory(item, amount) ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
-                            >
-                              {amount}x {item}
-                            </span>
-                          ))}
+                          {Object.entries(recipe.ingredients).map(([item, amount]) => {
+                            const hasEnough = hasInventory(item, amount);
+                            const current = gameState.inventory[item] || 0;
+                            return (
+                              <span 
+                                key={item} 
+                                className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
+                              >
+                                {item} {current}/{amount}
+                              </span>
+                            );
+                          })}
                         </div>
+                        {unlocked && !available && (
+                          <p className="text-red-400 text-xs mt-2">❌ 材料が不足しています</p>
+                        )}
                       </div>
                     </div>
                     <ActionButton
