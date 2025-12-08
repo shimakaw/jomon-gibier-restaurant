@@ -113,12 +113,13 @@ function HuntingContent() {
       removeInventory('meat', 1);
     }
     
-    // Calculate success based on probability with safety timeout
-    const huntTimer = setTimeout(() => {
+    // Calculate success based on probability
+    setTimeout(() => {
       try {
         executeHunt(animal, mode, withBait);
       } catch (error) {
         console.error('Hunt execution error:', error);
+        setHunting(null);
         setResult({
           success: false,
           rewards: {},
@@ -129,20 +130,6 @@ function HuntingContent() {
         });
       }
     }, 2000);
-    
-    // Safety timeout - if result not set after 5 seconds, show error
-    setTimeout(() => {
-      if (hunting && !result) {
-        setResult({
-          success: false,
-          rewards: {},
-          chances: calculateTrapChance(animal, mode, withBait),
-          mode,
-          xpGains: { trapSkill: 0, trackingSkill: 0, workerSkill: 0 },
-          error: true
-        });
-      }
-    }, 5000);
   };
 
   const executeHunt = (animal, mode, withBait) => {
@@ -193,6 +180,8 @@ function HuntingContent() {
       }
     }
 
+    // Always clear hunting state and set result
+    setHunting(null);
     setResult({ success, rewards, chances, mode, xpGains });
   };
 
