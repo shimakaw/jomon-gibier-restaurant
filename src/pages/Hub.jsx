@@ -19,17 +19,17 @@ function HubContent() {
   const handleEndDay = () => {
     let message = '';
     if (!gameState.ateToday) {
-      message = '何も食べずに一日を終えたため、翌日の体力の上限が下がってしまった。';
+      message = '何も食べずに一日を終えた。体力の上限が下がってしまった…';
     } else {
-      message = 'きちんと食べたので、翌日も元気に動けそうだ。';
+      message = 'きちんと食べたので、明日も元気に動けそうだ。';
     }
     setDayEndMessage(message);
     setShowDayEnd(true);
     
     setTimeout(() => {
       endDay();
-      setShowDayEnd(false);
-    }, 3000);
+      setTimeout(() => setShowDayEnd(false), 500);
+    }, 2500);
   };
 
   return (

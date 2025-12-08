@@ -277,18 +277,23 @@ export function GameProvider({ children }) {
 
   const endDay = () => {
     setGameState(s => {
-      const newMaxStamina = s.ateToday ? s.maxStamina : Math.max(40, s.maxStamina - 10);
+      // Apply penalty to maxStamina only if didn't eat
+      let newMaxStamina = s.maxStamina;
+      if (!s.ateToday) {
+        newMaxStamina = Math.max(40, s.maxStamina - 10);
+      }
+      
       const seasons = ['spring', 'summer', 'autumn', 'winter'];
-      const seasonIndex = Math.floor(s.dayCount / 30) % 4;
+      const seasonIndex = Math.floor((s.dayCount || 0) / 30) % 4;
       
       return {
         ...s,
-        dayCount: s.dayCount + 1,
+        dayCount: (s.dayCount || 0) + 1,
         day: s.day + 1,
         season: seasons[seasonIndex],
         actionsToday: 0,
-        currentStamina: newMaxStamina,
         maxStamina: newMaxStamina,
+        currentStamina: newMaxStamina, // ALWAYS restore to full
         ateToday: false
       };
     });
