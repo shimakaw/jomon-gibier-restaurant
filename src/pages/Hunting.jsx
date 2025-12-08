@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
+import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -42,7 +43,7 @@ const ANIMALS = [
 ];
 
 function HuntingContent() {
-  const { gameState, addInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, SEASONS } = useGame();
+  const { gameState, addInventory, incrementHunts, unlockDeerPart, incrementTrapsPlaced, increaseTrapWorkerSkill, consumeStamina, SEASONS } = useGame();
   const [hunting, setHunting] = useState(null);
   const [huntMode, setHuntMode] = useState(null); // 'manual' or 'worker'
   const [result, setResult] = useState(null);
@@ -84,11 +85,14 @@ function HuntingContent() {
   };
 
   const startHunt = (animal, mode) => {
+    if (gameState.currentStamina < 15) return;
+    
     setHunting(animal);
     setHuntMode(mode);
     setResult(null);
     
-    // Increment traps placed
+    // Consume stamina and increment traps placed
+    consumeStamina(15);
     incrementTrapsPlaced();
     
     // Calculate success based on probability

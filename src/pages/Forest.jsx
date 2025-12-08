@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
+import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,7 +17,7 @@ const GATHERING_SPOTS = [
 ];
 
 function ForestContent() {
-  const { addInventory, gameState, SEASONS, incrementForestVisits } = useGame();
+  const { addInventory, gameState, SEASONS, incrementForestVisits, consumeStamina } = useGame();
   const [gathering, setGathering] = useState(null);
   const [results, setResults] = useState([]);
   const [showGuide, setShowGuide] = useState(false);
@@ -82,6 +83,7 @@ function ForestContent() {
 
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
+        <StaminaBar />
         <ResourceBar />
 
         <motion.div

@@ -1,16 +1,36 @@
 import React from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
+import StaminaBar from '@/components/game/StaminaBar';
 import NavigationHub from '@/components/game/NavigationHub';
 import ActionButton from '@/components/game/ActionButton';
 import HintSystem from '@/components/game/HintSystem';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
 function HubContent() {
-  const { gameState, advanceDay, SEASONS } = useGame();
+  const { gameState, advanceDay, endDay, SEASONS } = useGame();
+  const [showDayEnd, setShowDayEnd] = useState(false);
+  const [dayEndMessage, setDayEndMessage] = useState('');
   const season = SEASONS[gameState.season];
+
+  const handleEndDay = () => {
+    let message = '';
+    if (!gameState.ateToday) {
+      message = '何も食べずに一日を終えたため、翌日の体力の上限が下がってしまった。';
+    } else {
+      message = 'きちんと食べたので、翌日も元気に動けそうだ。';
+    }
+    setDayEndMessage(message);
+    setShowDayEnd(true);
+    
+    setTimeout(() => {
+      endDay();
+      setShowDayEnd(false);
+    }, 3000);
+  };
 
   return (
     <div className="min-h-screen relative overflow-hidden p-4">

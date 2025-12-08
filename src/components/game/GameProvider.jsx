@@ -72,6 +72,13 @@ export function GameProvider({ children }) {
     trapWorkerSkill: 0,
     potteryLevel: 0,
     hasButcheringSkill: false,
+    currentStamina: 100,
+    maxStamina: 100,
+    cookingSkill: 0,
+    dayCount: 1,
+    actionsToday: 0,
+    ateToday: false,
+    restaurantUnlocked: false,
     unlockedTechs: [],
     unlockedDeerParts: [],
     unlockedRecipes: [],
@@ -233,6 +240,63 @@ export function GameProvider({ children }) {
     });
   };
 
+  const consumeStamina = (amount) => {
+    setGameState(s => ({
+      ...s,
+      currentStamina: Math.max(0, s.currentStamina - amount),
+      actionsToday: s.actionsToday + 1
+    }));
+  };
+
+  const increaseCookingSkill = (amount) => {
+    setGameState(s => ({ ...s, cookingSkill: s.cookingSkill + amount }));
+  };
+
+  const eatFood = (recovery) => {
+    setGameState(s => ({
+      ...s,
+      currentStamina: Math.min(s.maxStamina, s.currentStamina + recovery),
+      ateToday: true
+    }));
+  };
+
+  const endDay = () => {
+    setGameState(s => {
+      const newMaxStamina = s.ateToday ? s.maxStamina : Math.max(40, s.maxStamina - 10);
+      const seasons = ['spring', 'summer', 'autumn', 'winter'];
+      const seasonIndex = Math.floor(s.dayCount / 30) % 4;
+      
+      return {
+        ...s,
+        dayCount: s.dayCount + 1,
+        day: s.day + 1,
+        season: seasons[seasonIndex],
+        actionsToday: 0,
+        currentStamina: newMaxStamina,
+        maxStamina: newMaxStamina,
+        ateToday: false
+      };
+    });
+  };
+
+  const checkRestaurantUnlock = () => {
+    setGameState(s => {
+      if (s.restaurantUnlocked) return s;
+      
+      const hasFire = s.unlockedTechs.includes('fire');
+      const canUnlock = hasFire &&
+                       s.hasButcheringSkill &&
+                       s.potteryLevel >= 3 &&
+                       s.cookingSkill >= 10 &&
+                       s.dayCount >= 3;
+      
+      if (canUnlock) {
+        return { ...s, restaurantUnlocked: true };
+      }
+      return s;
+    });
+  };
+
   const resetGame = () => {
     localStorage.removeItem('jomonGameState');
     setGameState({
@@ -249,6 +313,13 @@ export function GameProvider({ children }) {
       trapWorkerSkill: 0,
       potteryLevel: 0,
       hasButcheringSkill: false,
+      currentStamina: 100,
+      maxStamina: 100,
+      cookingSkill: 0,
+      dayCount: 1,
+      actionsToday: 0,
+      ateToday: false,
+      restaurantUnlocked: false,
       unlockedTechs: [],
       unlockedDeerParts: [],
       unlockedRecipes: [],
@@ -288,6 +359,11 @@ export function GameProvider({ children }) {
       increaseTrapWorkerSkill,
       increasePotteryLevel,
       checkButcheringSkill,
+      consumeStamina,
+      increaseCookingSkill,
+      eatFood,
+      endDay,
+      checkRestaurantUnlock,
       resetGame,
       TECHNOLOGIES,
       DEER_PARTS,

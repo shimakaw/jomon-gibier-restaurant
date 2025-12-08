@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
+import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,7 +30,7 @@ const CRAFTING_RECIPES = {
 };
 
 function CraftingContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted, increasePotteryLevel } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted, increasePotteryLevel, consumeStamina } = useGame();
   const [crafting, setCrafting] = useState(null);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('tools');
@@ -46,9 +47,10 @@ function CraftingContent() {
   };
 
   const craft = (recipe) => {
-    if (!canCraft(recipe)) return;
+    if (!canCraft(recipe) || gameState.currentStamina < 8) return;
     
     setCrafting(recipe.id);
+    consumeStamina(8);
     Object.entries(recipe.cost).forEach(([item, amount]) => removeInventory(item, amount));
 
     setTimeout(() => {
@@ -95,6 +97,7 @@ function CraftingContent() {
     <div className="min-h-screen bg-gradient-to-b from-stone-800 via-stone-900 to-stone-900 p-4">
       <div className="max-w-lg mx-auto space-y-4">
         <BackButton />
+        <StaminaBar />
         <ResourceBar />
 
         <motion.div

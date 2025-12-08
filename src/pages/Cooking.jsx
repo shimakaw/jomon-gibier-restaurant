@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
+import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function CookingContent() {
-  const { gameState, RECIPES, addInventory, removeInventory, hasInventory, unlockRecipe, SEASONS } = useGame();
+  const { gameState, RECIPES, addInventory, removeInventory, hasInventory, unlockRecipe, consumeStamina, increaseCookingSkill, eatFood, checkRestaurantUnlock, SEASONS } = useGame();
   const [cooking, setCooking] = useState(null);
   const [result, setResult] = useState(null);
+  const [eating, setEating] = useState(null);
+  const [showRestaurantUnlock, setShowRestaurantUnlock] = useState(false);
   const season = SEASONS[gameState.season];
 
   const hasFire = gameState.unlockedTechs.includes('fire');
@@ -64,9 +67,10 @@ function CookingContent() {
   };
 
   const cook = (recipe) => {
-    if (!canCook(recipe)) return;
+    if (!canCook(recipe) || gameState.currentStamina < 5) return;
     
     setCooking(recipe.id);
+    consumeStamina(5);
     
     // Remove ingredients
     Object.entries(recipe.ingredients).forEach(([item, amount]) => removeInventory(item, amount));
@@ -80,9 +84,46 @@ function CookingContent() {
         unlockRecipe(recipe.id);
       }
 
-      setResult({ recipe, isNew: !gameState.unlockedRecipes.includes(recipe.id) });
+      // Increase cooking skill based on recipe complexity
+      let skillGain = 0.5; // default for roastedMeat
+      if (recipe.id === 'skewer' || recipe.id === 'liverDish') skillGain = 1;
+      if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') skillGain = 1.5;
+      if (recipe.id === 'smokedMeat' || recipe.id === 'fermentedDish') skillGain = 2;
+      
+      increaseCookingSkill(skillGain);
+      
+      // Check restaurant unlock
+      const wasUnlocked = gameState.restaurantUnlocked;
+      checkRestaurantUnlock();
+      
+      setTimeout(() => {
+        if (!wasUnlocked && gameState.restaurantUnlocked) {
+          setShowRestaurantUnlock(true);
+        }
+      }, 500);
+
+      setResult({ recipe, isNew: !gameState.unlockedRecipes.includes(recipe.id), skillGain });
       setCooking(null);
     }, 2000);
+  };
+
+  const handleEat = (recipe) => {
+    if ((gameState.inventory[recipe.id] || 0) < 1) return;
+    
+    setEating(recipe.id);
+    removeInventory(recipe.id, 1);
+    
+    // Calculate recovery
+    let baseRecovery = 25; // roastedMeat
+    if (recipe.id === 'skewer' || recipe.id === 'liverDish') baseRecovery = 30;
+    if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') baseRecovery = 40;
+    if (recipe.id === 'smokedMeat') baseRecovery = 45;
+    if (recipe.id === 'fermentedDish') baseRecovery = 50;
+    
+    const recovery = baseRecovery + Math.floor(gameState.cookingSkill);
+    eatFood(recovery);
+    
+    setTimeout(() => setEating(null), 1500);
   };
 
   const recipes = Object.values(RECIPES);
@@ -101,6 +142,7 @@ function CookingContent() {
 
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
+        <StaminaBar />
         <ResourceBar />
 
         <motion.div
@@ -226,13 +268,36 @@ function CookingContent() {
           className="bg-stone-800/40 rounded-2xl p-4 border border-stone-700/30"
         >
           <h3 className="text-stone-300 font-medium mb-3">完成した料理</h3>
-          <div className="flex flex-wrap gap-2">
-            {recipes.filter(r => (gameState.inventory[r.id] || 0) > 0).map(recipe => (
-              <div key={recipe.id} className="flex items-center gap-2 bg-stone-700/50 px-3 py-2 rounded-xl">
-                <span className="text-xl">{recipe.icon}</span>
-                <span className="text-stone-300 text-sm">{gameState.inventory[recipe.id]}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 gap-2">
+            {recipes.filter(r => (gameState.inventory[r.id] || 0) > 0).map(recipe => {
+              let baseRecovery = 25;
+              if (recipe.id === 'skewer' || recipe.id === 'liverDish') baseRecovery = 30;
+              if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') baseRecovery = 40;
+              if (recipe.id === 'smokedMeat') baseRecovery = 45;
+              if (recipe.id === 'fermentedDish') baseRecovery = 50;
+              const recovery = baseRecovery + Math.floor(gameState.cookingSkill);
+              
+              return (
+                <div key={recipe.id} className="flex items-center justify-between bg-stone-700/50 px-3 py-2 rounded-xl">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">{recipe.icon}</span>
+                    <div>
+                      <span className="text-stone-300 text-sm font-medium">{recipe.name}</span>
+                      <p className="text-green-400 text-xs">体力 +{recovery}</p>
+                    </div>
+                    <span className="text-stone-400 text-sm">x{gameState.inventory[recipe.id]}</span>
+                  </div>
+                  <ActionButton
+                    onClick={() => handleEat(recipe)}
+                    disabled={eating !== null}
+                    variant="success"
+                    size="sm"
+                  >
+                    {eating === recipe.id ? '...' : '食べる'}
+                  </ActionButton>
+                </div>
+              );
+            })}
             {!recipes.some(r => (gameState.inventory[r.id] || 0) > 0) && (
               <p className="text-stone-500 text-sm">まだ料理がありません</p>
             )}
@@ -262,11 +327,54 @@ function CookingContent() {
                 {result.isNew && (
                   <p className="text-amber-400 mt-2">🆕 新レシピ習得！</p>
                 )}
+                <p className="text-green-400 mt-2 text-sm">
+                  料理スキル +{result.skillGain.toFixed(1)}
+                </p>
                 <p className="text-stone-400 mt-2 text-sm">
                   提供できます • ⭐ 満足度 {result.recipe.satisfaction}
                 </p>
+                {gameState.cookingSkill >= 5 && (
+                  <p className="text-amber-300 text-xs mt-3">
+                    💡 料理の経験が増えるほど、体力の回復量が上がる
+                  </p>
+                )}
                 <p className="text-orange-400/50 text-sm mt-4">タップして続ける</p>
               </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Restaurant unlock notification */}
+        <AnimatePresence>
+          {showRestaurantUnlock && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
+              onClick={() => setShowRestaurantUnlock(false)}
+            >
+              <motion.div
+                initial={{ scale: 0.8, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                className="bg-gradient-to-br from-amber-900 to-orange-900 rounded-3xl p-8 max-w-md w-full border-2 border-amber-600/50 text-center"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2, type: 'spring' }}
+                  className="text-7xl mb-4"
+                >
+                  🏪
+                </motion.div>
+                <h3 className="text-2xl font-bold text-amber-100 mb-4">小さな縄文ジビエの店を開く準備ができた。</h3>
+                <p className="text-stone-200 text-sm leading-relaxed mb-4">
+                  火を扱い、解体を覚え、土器で煮込みも作れるようになった。<br/>
+                  毎日の食事に困らないだけの腕前がついた今なら、<br/>
+                  村の仲間に料理をふるまってもいいかもしれない。
+                </p>
+                <p className="text-stone-500 text-xs mt-6">タップして続ける</p>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
