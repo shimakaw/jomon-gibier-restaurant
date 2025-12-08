@@ -325,38 +325,56 @@ function CookingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
+              onClick={() => setResult(null)}
             >
-              <div className="bg-gradient-to-br from-orange-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-orange-700/50 text-center">
-                <motion.span 
-                  className="text-7xl block"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring' }}
-                >
-                  {result.recipe.icon}
-                </motion.span>
-                <h3 className="text-xl font-bold text-orange-100 mt-4">{result.recipe.name}</h3>
-                {result.isNew && (
-                  <p className="text-amber-400 mt-2">🆕 新レシピ習得！</p>
-                )}
-                <p className="text-green-400 mt-2 text-sm">
-                  料理スキル +{result.skillGain.toFixed(1)}
-                </p>
-                <p className="text-stone-400 mt-2 text-sm">
-                  提供できます • ⭐ 満足度 {result.recipe.satisfaction}
-                </p>
-                {gameState.cookingSkill >= 5 && (
-                  <p className="text-amber-300 text-xs mt-3">
-                    💡 料理の経験が増えるほど、体力の回復量が上がる
-                  </p>
-                )}
-                <div className="mt-6 flex justify-center">
-                  <ActionButton onClick={() => setResult(null)} variant="primary" size="lg" className="min-w-[200px]">
-                    続ける
-                  </ActionButton>
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-orange-900 to-stone-800 rounded-3xl w-full max-w-md border-2 border-orange-700/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
+              >
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.span 
+                    className="text-6xl block"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: 'spring' }}
+                  >
+                    {result.recipe.icon}
+                  </motion.span>
+                  <h3 className="text-xl font-bold text-orange-100 mt-4">{result.recipe.name}</h3>
                 </div>
-              </div>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 text-center" style={{ minHeight: 0 }}>
+                  {result.isNew && (
+                    <p className="text-amber-400 mb-2">🆕 新レシピ習得！</p>
+                  )}
+                  <p className="text-green-400 mb-2 text-sm">
+                    料理スキル +{result.skillGain.toFixed(1)}
+                  </p>
+                  <p className="text-stone-400 mb-2 text-sm">
+                    提供できます • ⭐ 満足度 {result.recipe.satisfaction}
+                  </p>
+                  {gameState.cookingSkill >= 5 && (
+                    <p className="text-amber-300 text-xs">
+                      💡 料理の経験が増えるほど、体力の回復量が上がる
+                    </p>
+                  )}
+                </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-orange-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={() => setResult(null)} variant="primary" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -368,32 +386,45 @@ function CookingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 px-4"
               onClick={() => setShowRestaurantUnlock(false)}
             >
               <motion.div
                 initial={{ scale: 0.8, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
-                className="bg-gradient-to-br from-amber-900 to-orange-900 rounded-3xl p-8 max-w-md w-full border-2 border-amber-600/50 text-center"
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-amber-900 to-orange-900 rounded-3xl w-full max-w-md border-2 border-amber-600/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: 'spring' }}
-                  className="text-7xl mb-4"
-                >
-                  🏪
-                </motion.div>
-                <h3 className="text-2xl font-bold text-amber-100 mb-4">小さな縄文ジビエの店を開く準備ができた。</h3>
-                <p className="text-stone-200 text-sm leading-relaxed mb-4">
-                  火を扱い、解体を覚え、土器で煮込みも作れるようになった。<br/>
-                  毎日の食事に困らないだけの腕前がついた今なら、<br/>
-                  村の仲間に料理をふるまってもいいかもしれない。
-                </p>
-                <div className="mt-6 flex justify-center">
-                  <ActionButton onClick={() => setShowRestaurantUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
-                    続ける
-                  </ActionButton>
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.2, type: 'spring' }}
+                    className="text-6xl mb-3"
+                  >
+                    🏪
+                  </motion.div>
+                  <h3 className="text-xl font-bold text-amber-100 mb-3">小さな縄文ジビエの店を開く準備ができた。</h3>
+                </div>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 text-center" style={{ minHeight: 0 }}>
+                  <p className="text-stone-200 text-sm leading-relaxed">
+                    火を扱い、解体を覚え、土器で煮込みも作れるようになった。<br/>
+                    毎日の食事に困らないだけの腕前がついた今なら、<br/>
+                    村の仲間に料理をふるまってもいいかもしれない。
+                  </p>
+                </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-amber-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={() => setShowRestaurantUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
                 </div>
               </motion.div>
             </motion.div>

@@ -430,10 +430,35 @@ function HuntingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4 pb-safe"
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4"
+              onClick={closeResult}
             >
-              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-amber-700/50">
-                {result && (
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl w-full max-w-md border-2 border-amber-700/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
+              >
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.span 
+                    className="text-6xl block"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                  >
+                    {result.success ? '🪤' : (result.error ? '⚠️' : '🍂')}
+                  </motion.span>
+                  <h3 className="text-xl font-bold text-amber-100 mt-4">
+                    {result.success 
+                      ? (result.mode === 'manual' ? '罠に動物がかかった！' : 'バイトの狩人が獲物を捕獲！') 
+                      : (result.error ? '罠の結果を取得できませんでした' : '今日は罠に何もかからなかった')}
+                  </h3>
+                </div>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 pb-4" style={{ minHeight: 0 }}>
+                  {result && (
                   <div className="text-center">
                     {result.success ? (
                       <>
@@ -562,14 +587,19 @@ function HuntingContent() {
                         <p className="text-stone-500 text-xs mt-2">💡 スキルを上げ、装備を整え、餌を使うと成功率が上がります</p>
                       </>
                     )}
-                    <div className="mt-6 flex justify-center">
-                      <ActionButton onClick={closeResult} variant="primary" size="lg" className="min-w-[200px]">
-                        続ける
-                      </ActionButton>
-                    </div>
                   </div>
                 )}
-              </div>
+                </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-amber-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={closeResult} variant="primary" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

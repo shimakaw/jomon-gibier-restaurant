@@ -209,29 +209,42 @@ function CraftingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4"
               onClick={() => setShowPotteryUnlock(false)}
             >
               <motion.div
                 initial={{ scale: 0.8, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
-                className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full border-2 border-amber-600/50 text-center"
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl w-full max-w-md border-2 border-amber-600/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: 'spring' }}
-                  className="text-6xl mb-4"
-                >
-                  🏺
-                </motion.div>
-                <h3 className="text-2xl font-bold text-amber-100 mb-3">技術の向上！</h3>
-                <p className="text-amber-200 text-lg mb-2">土器の技術が上がり、</p>
-                <p className="text-stone-300 text-sm">煮込み料理ができるようになった。</p>
-                <div className="mt-6 flex justify-center">
-                  <ActionButton onClick={() => setShowPotteryUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
-                    続ける
-                  </ActionButton>
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.2, type: 'spring' }}
+                    className="text-6xl mb-3"
+                  >
+                    🏺
+                  </motion.div>
+                  <h3 className="text-2xl font-bold text-amber-100 mb-3">技術の向上！</h3>
+                </div>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 text-center" style={{ minHeight: 0 }}>
+                  <p className="text-amber-200 text-lg mb-2">土器の技術が上がり、</p>
+                  <p className="text-stone-300 text-sm">煮込み料理ができるようになった。</p>
+                </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-amber-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={() => setShowPotteryUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
                 </div>
               </motion.div>
             </motion.div>
@@ -245,29 +258,47 @@ function CraftingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
+              onClick={() => setResult(null)}
             >
-              <div className="bg-gradient-to-br from-stone-700 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-stone-600/50 text-center">
-                <motion.span 
-                  className="text-7xl block"
-                  initial={{ scale: 0, rotate: -180 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring' }}
-                >
-                  {result.icon}
-                </motion.span>
-                <h3 className="text-xl font-bold text-stone-100 mt-4">完成: {result.name}</h3>
-                <div className="mt-3 space-y-1">
-                  {Object.entries(result.yields).map(([item, amount]) => (
-                    <p key={item} className="text-green-400">+{amount} {item}</p>
-                  ))}
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-stone-700 to-stone-800 rounded-3xl w-full max-w-md border-2 border-stone-600/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
+              >
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.span 
+                    className="text-6xl block"
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring' }}
+                  >
+                    {result.icon}
+                  </motion.span>
+                  <h3 className="text-xl font-bold text-stone-100 mt-4">完成: {result.name}</h3>
                 </div>
-                <div className="mt-6 flex justify-center">
-                  <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
-                    続ける
-                  </ActionButton>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 text-center" style={{ minHeight: 0 }}>
+                  <div className="space-y-1">
+                    {Object.entries(result.yields).map(([item, amount]) => (
+                      <p key={item} className="text-green-400">+{amount} {item}</p>
+                    ))}
+                  </div>
                 </div>
-              </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-stone-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

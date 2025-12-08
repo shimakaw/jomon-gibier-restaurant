@@ -249,43 +249,61 @@ function ForestContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
+              onClick={() => setResult(null)}
             >
-              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-green-700/50 text-center">
-                <motion.span 
-                  className="text-6xl block"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                >
-                  ✨
-                </motion.span>
-                <h3 className="text-xl font-bold text-green-100 mt-4">採取完了！</h3>
-                {Object.keys(result).length > 0 ? (
-                  <div className="mt-4 space-y-2">
-                    {Object.entries(result).map(([item, amount]) => {
-                      const plant = PLANT_CATALOG[item];
-                      const displayName = plant ? plant.name : item;
-                      const displayIcon = plant ? plant.icon : '📦';
-                      return (
-                        <div key={item} className="flex justify-between items-center bg-green-950/50 rounded-xl p-2">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xl">{displayIcon}</span>
-                            <span className="text-green-200">{displayName}</span>
-                          </div>
-                          <span className="text-green-400 font-bold">+{amount}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <p className="text-stone-400 mt-4">何も見つかりませんでした...</p>
-                )}
-                <div className="mt-6 flex justify-center">
-                  <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
-                    続ける
-                  </ActionButton>
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl w-full max-w-md border-2 border-green-700/50 flex flex-col"
+                style={{ maxHeight: '70vh' }}
+              >
+                {/* Header */}
+                <div className="flex-shrink-0 text-center pt-6 px-6">
+                  <motion.span 
+                    className="text-6xl block"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                  >
+                    ✨
+                  </motion.span>
+                  <h3 className="text-xl font-bold text-green-100 mt-4">採取完了！</h3>
                 </div>
-              </div>
+
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto px-6 pb-4" style={{ minHeight: 0 }}>
+                  {Object.keys(result).length > 0 ? (
+                    <div className="space-y-2">
+                      {Object.entries(result).map(([item, amount]) => {
+                        const plant = PLANT_CATALOG[item];
+                        const displayName = plant ? plant.name : item;
+                        const displayIcon = plant ? plant.icon : '📦';
+                        return (
+                          <div key={item} className="flex justify-between items-center bg-green-950/50 rounded-xl p-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xl">{displayIcon}</span>
+                              <span className="text-green-200">{displayName}</span>
+                            </div>
+                            <span className="text-green-400 font-bold">+{amount}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="text-stone-400 text-center">何も見つかりませんでした...</p>
+                  )}
+                </div>
+
+                {/* Fixed button at bottom */}
+                <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-green-700/30">
+                  <div className="flex justify-center">
+                    <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
+                      続ける
+                    </ActionButton>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
