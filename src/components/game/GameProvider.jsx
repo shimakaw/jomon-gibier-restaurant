@@ -9,11 +9,11 @@ export const TECHNOLOGIES = {
   smallHunting: { id: 'smallHunting', name: 'Small Game Hunting', icon: '🐇', requires: ['trap'], description: 'Hunt rabbits and birds' },
   stoneAxe: { id: 'stoneAxe', name: 'Stone Axe', icon: '🪓', requires: ['rope'], description: 'Craft axes for chopping and hunting' },
   stoneKnife: { id: 'stoneKnife', name: 'Stone Knife', icon: '🔪', requires: ['stoneAxe'], description: 'Sharp blades for butchering' },
-  bigHunting: { id: 'bigHunting', name: 'Deer Hunting', icon: '🦌', requires: ['stoneAxe', 'smallHunting'], description: 'Hunt large game like deer' },
+  bigHunting: { id: 'bigHunting', name: 'Deer Hunting', icon: '🦌', requires: ['stoneAxe', 'smallHunting'], description: 'Hunt large game like deer', yuraNote: 'クルンが喜ぶよ！' },
   pottery: { id: 'pottery', name: 'Pottery', icon: '🏺', requires: ['fire'], description: 'Create clay vessels for cooking' },
   boiling: { id: 'boiling', name: 'Boiling', icon: '♨️', requires: ['pottery'], description: 'Cook soups and stews' },
-  boneBroth: { id: 'boneBroth', name: 'Bone Broth', icon: '🍲', requires: ['boiling', 'stoneKnife'], description: 'Extract nutrients from bones' },
-  preservation: { id: 'preservation', name: 'Preservation', icon: '🧂', requires: ['fire'], description: 'Smoke and dry meat for storage' },
+  boneBroth: { id: 'boneBroth', name: 'Bone Broth', icon: '🍲', requires: ['boiling', 'stoneKnife'], description: 'Extract nutrients from bones', yuraNote: '骨を使うんだよ' },
+  preservation: { id: 'preservation', name: 'Preservation', icon: '🧂', requires: ['fire'], description: 'Smoke and dry meat for storage', yuraNote: 'お肉が長く持つよ' },
   fermentation: { id: 'fermentation', name: 'Fermentation', icon: '🫙', requires: ['pottery', 'preservation'], description: 'Ferment foods for unique flavors' }
 };
 
@@ -36,9 +36,10 @@ export const RECIPES = {
   roastedMeat: { id: 'roastedMeat', name: 'Roasted Meat', icon: '🍖', requires: ['fire'], ingredients: { rawMeat: 1 }, satisfaction: 10, price: 5 },
   skewer: { id: 'skewer', name: 'Meat Skewer', icon: '🥩', requires: ['fire', 'stoneKnife'], ingredients: { rawMeat: 2 }, satisfaction: 15, price: 8 },
   stew: { id: 'stew', name: 'Jomon Stew', icon: '🥘', requires: ['boiling'], ingredients: { rawMeat: 2, sansai: 2, mushrooms: 1 }, satisfaction: 25, price: 15 },
-  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3, herbs: 1 }, satisfaction: 30, price: 20 },
+  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3, herbs: 1 }, satisfaction: 30, price: 20, yuraHint: 'bones' },
   liverDish: { id: 'liverDish', name: 'Grilled Liver', icon: '🫀', requires: ['fire', 'stoneKnife'], ingredients: { liver: 1 }, satisfaction: 20, price: 12 },
-  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { rawMeat: 3, fat: 1 }, satisfaction: 35, price: 25 },
+  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { rawMeat: 3, fat: 1 }, satisfaction: 35, price: 25, yuraHint: 'preservation' },
+  driedMeat: { id: 'driedMeat', name: '干し肉', icon: '🥩', requires: ['preservation'], ingredients: { rawMeat: 2 }, satisfaction: 30, price: 22, yuraHint: 'deerMeat' },
   fermentedDish: { id: 'fermentedDish', name: 'Fermented Delicacy', icon: '🫕', requires: ['fermentation'], ingredients: { rawMeat: 2, berries: 1, herbs: 1 }, satisfaction: 40, price: 30 }
 };
 
