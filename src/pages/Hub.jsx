@@ -13,15 +13,28 @@ function HubContent() {
   const season = SEASONS[gameState.season];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-900 via-stone-800 to-stone-900 p-4">
+    <div className="min-h-screen relative overflow-hidden p-4">
+      {/* Background */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80" 
+          alt="Forest background"
+          className="w-full h-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/60 to-stone-900/80" />
+      </div>
+      
       <HintSystem />
-      <div className="max-w-lg mx-auto space-y-6">
+      <div className="max-w-lg mx-auto space-y-6 relative z-10">
         <ResourceBar />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-amber-900/40 to-stone-800/40 rounded-3xl p-6 border border-amber-800/30 shadow-2xl"
+          className="bg-gradient-to-br from-amber-900/80 to-stone-800/80 backdrop-blur-md rounded-3xl p-6 border-2 border-amber-700/50 shadow-2xl"
+          style={{
+            boxShadow: 'inset 0 -4px 8px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.6)'
+          }}
         >
           <div className="text-center mb-6">
             <h1 className="text-2xl font-bold text-amber-100 mb-1">集落</h1>

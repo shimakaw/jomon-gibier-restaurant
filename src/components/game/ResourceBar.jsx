@@ -17,10 +17,16 @@ export default function ResourceBar() {
     <motion.div 
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="bg-gradient-to-r from-amber-900/90 to-stone-800/90 backdrop-blur-sm rounded-2xl p-3 shadow-lg border border-amber-700/30"
+      className="bg-gradient-to-r from-amber-900/90 to-stone-800/90 backdrop-blur-sm rounded-2xl p-3 shadow-2xl border-2 border-amber-600/40"
+      style={{
+        boxShadow: 'inset 0 -2px 4px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.5)'
+      }}
     >
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-amber-800/60 border-2 border-amber-600/50 flex items-center justify-center shadow-inner">
+            <span className="text-2xl">🧑</span>
+          </div>
           <div className="flex items-center gap-1.5 bg-amber-950/50 px-3 py-1.5 rounded-xl">
             <span className="text-lg">{season.icon}</span>
             <span className="text-amber-100 font-medium text-sm">{gameState.day}日目</span>
