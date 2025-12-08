@@ -59,8 +59,17 @@ function CookingContent() {
     const unlockStatus = getRecipeUnlockStatus(recipe);
     if (!unlockStatus.unlocked) return false;
     
-    // Check ingredients
-    return Object.entries(recipe.ingredients).every(([item, amount]) => hasInventory(item, amount));
+    // Map old ingredient names to new inventory structure
+    const ingredientMap = {
+      meat: 'rawMeat',
+      vegetables: 'wildPlants'
+    };
+    
+    // Check ingredients with mapping
+    return Object.entries(recipe.ingredients).every(([item, amount]) => {
+      const mappedIng = ingredientMap[item] || item;
+      return hasInventory(mappedIng, amount);
+    });
   };
 
   const isUnlocked = (recipe) => {
@@ -73,8 +82,17 @@ function CookingContent() {
     setCooking(recipe.id);
     consumeStamina(5);
     
-    // Remove ingredients
-    Object.entries(recipe.ingredients).forEach(([item, amount]) => removeInventory(item, amount));
+    // Map old ingredient names to new inventory structure
+    const ingredientMap = {
+      meat: 'rawMeat',
+      vegetables: 'wildPlants'
+    };
+    
+    // Remove ingredients with mapping
+    Object.entries(recipe.ingredients).forEach(([item, amount]) => {
+      const mappedIng = ingredientMap[item] || item;
+      removeInventory(mappedIng, amount);
+    });
 
     setTimeout(() => {
       // Add cooked dish to inventory
@@ -112,17 +130,7 @@ function CookingContent() {
     if ((gameState.inventory[recipe.id] || 0) < 1) return;
     
     setEating(recipe.id);
-    removeInventory(recipe.id, 1);
-    
-    // Calculate recovery
-    let baseRecovery = 25; // roastedMeat
-    if (recipe.id === 'skewer' || recipe.id === 'liverDish') baseRecovery = 30;
-    if (recipe.id === 'stew' || recipe.id === 'boneBrothSoup') baseRecovery = 40;
-    if (recipe.id === 'smokedMeat') baseRecovery = 45;
-    if (recipe.id === 'fermentedDish') baseRecovery = 50;
-    
-    const recovery = baseRecovery + Math.floor(gameState.cookingSkill);
-    eatFood(recovery);
+    eatFood(recipe.id, true);
     
     setTimeout(() => setEating(null), 1500);
   };
@@ -225,14 +233,16 @@ function CookingContent() {
                             </div>
                             <div className="flex flex-wrap gap-1 mt-2">
                               {Object.entries(recipe.ingredients).map(([item, amount]) => {
-                                const hasEnough = hasInventory(item, amount);
-                                const current = gameState.inventory[item] || 0;
+                                const mappedIng = item === 'meat' ? 'rawMeat' : item === 'vegetables' ? 'wildPlants' : item;
+                                const displayName = item === 'meat' ? '生肉' : item === 'vegetables' ? '野草' : item;
+                                const hasEnough = hasInventory(mappedIng, amount);
+                                const current = gameState.inventory[mappedIng] || 0;
                                 return (
                                   <span 
                                     key={item} 
                                     className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
                                   >
-                                    {item} {current}/{amount}
+                                    {displayName} {current}/{amount}
                                   </span>
                                 );
                               })}
