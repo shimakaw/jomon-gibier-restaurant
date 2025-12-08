@@ -17,7 +17,7 @@ function ButcheringContent() {
       id: 'basic',
       name: '簡易解体',
       description: 'シンプルな部位取り',
-      cost: { meat: 5 },
+      cost: { rawMeat: 5 },
       yields: [
         { item: 'loin', chance: 0.3, amount: 1 },
         { item: 'shoulder', chance: 0.5, amount: 1 },
@@ -29,7 +29,7 @@ function ButcheringContent() {
       id: 'skilled',
       name: '熟練解体',
       description: '高品質な部位を多く取れる',
-      cost: { meat: 8 },
+      cost: { rawMeat: 8 },
       yields: [
         { item: 'loin', chance: 0.6, amount: 2 },
         { item: 'shoulder', chance: 0.7, amount: 2 },
@@ -45,7 +45,7 @@ function ButcheringContent() {
       id: 'master',
       name: '名人解体',
       description: 'すべての部位を取り出す',
-      cost: { meat: 10, bones: 2 },
+      cost: { rawMeat: 10, bones: 2 },
       yields: [
         { item: 'loin', chance: 0.9, amount: 3 },
         { item: 'shoulder', chance: 0.9, amount: 2 },
@@ -121,7 +121,7 @@ function ButcheringContent() {
 
           <div className="bg-stone-800/40 rounded-xl p-3 mb-4">
             <p className="text-stone-400 text-sm text-center">
-              現在: <span className="text-red-400 font-bold">{gameState.inventory.meat || 0}</span> 生肉
+              現在: <span className="text-red-400 font-bold">{gameState.inventory.rawMeat || 0}</span> 生肉
             </p>
           </div>
 

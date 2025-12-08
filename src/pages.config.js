@@ -9,6 +9,7 @@ import Restaurant from './pages/Restaurant';
 import TechTree from './pages/TechTree';
 import Workers from './pages/Workers';
 import Encyclopedia from './pages/Encyclopedia';
+import Storage from './pages/Storage';
 import __Layout from './Layout.jsx';
 
 
@@ -24,6 +25,7 @@ export const PAGES = {
     "TechTree": TechTree,
     "Workers": Workers,
     "Encyclopedia": Encyclopedia,
+    "Storage": Storage,
 }
 
 export const pagesConfig = {

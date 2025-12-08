@@ -17,8 +17,8 @@ function RestaurantContent() {
   const [serveResult, setServeResult] = useState(null);
   const season = SEASONS[gameState.season];
 
-  const availableRecipes = Object.values(RECIPES).filter(r => 
-    gameState.unlockedRecipes.includes(r.id) && (gameState.inventory[r.id] || 0) > 0
+  const availableDishes = Object.values(RECIPES).filter(r => 
+    gameState.unlockedRecipes.includes(r.id)
   );
 
   const generateCustomer = () => {
@@ -75,11 +75,11 @@ function RestaurantContent() {
     return () => clearInterval(interval);
   }, [isOpen, customers.length]);
 
-  const serveCustomer = (customer) => {
-    const hasFood = (gameState.inventory[customer.wants.id] || 0) > 0;
+  const serveCustomer = (customer, dishId) => {
+    const hasFood = (gameState.inventory[dishId] || 0) > 0;
     if (!hasFood) return;
 
-    removeInventory(customer.wants.id, 1);
+    removeInventory(dishId, 1);
     
     const baseEarnings = customer.wants.price;
     const tipAmount = customer.tip;
@@ -126,13 +126,11 @@ function RestaurantContent() {
           {!isOpen ? (
             <div className="text-center">
               <p className="text-stone-400 mb-4">
-                {availableRecipes.length > 0 
-                  ? `${availableRecipes.length}品の料理が準備できています`
-                  : '先に料理を作りましょう！'}
+                料理の在庫を確認して開店しましょう
               </p>
               <ActionButton
                 onClick={() => setIsOpen(true)}
-                disabled={availableRecipes.length === 0}
+                disabled={availableDishes.length === 0}
                 variant="primary"
                 size="lg"
                 icon="🔔"
@@ -149,8 +147,29 @@ function RestaurantContent() {
                 </ActionButton>
               </div>
 
+              {/* Available dishes */}
+              <div className="bg-stone-900/40 rounded-xl p-4 mb-6">
+                <h3 className="text-stone-400 text-sm mb-3">在庫管理</h3>
+                <div className="space-y-2">
+                  {availableDishes.map(recipe => {
+                    const stock = gameState.inventory[recipe.id] || 0;
+                    return (
+                      <div key={recipe.id} className="flex items-center justify-between bg-stone-700/50 px-3 py-2 rounded-xl">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xl">{recipe.icon}</span>
+                          <span className="text-stone-300 text-sm">{recipe.name}</span>
+                        </div>
+                        <span className={`text-sm font-medium ${stock > 0 ? 'text-green-400' : 'text-red-400'}`}>
+                          x {stock}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Waiting customers */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3">
                 <h3 className="text-stone-400 text-sm">待っているお客様 ({customers.length}/4)</h3>
                 <AnimatePresence>
                   {customers.map(customer => {
@@ -177,7 +196,7 @@ function RestaurantContent() {
                             </div>
                           </div>
                           <ActionButton
-                            onClick={() => serveCustomer(customer)}
+                            onClick={() => serveCustomer(customer, customer.wants.id)}
                             disabled={!hasFood}
                             variant={hasFood ? 'success' : 'secondary'}
                             size="sm"
@@ -200,22 +219,6 @@ function RestaurantContent() {
                 {customers.length === 0 && (
                   <p className="text-stone-500 text-center py-4">お客様を待っています...</p>
                 )}
-              </div>
-
-              {/* Available dishes */}
-              <div className="bg-stone-900/40 rounded-xl p-4">
-                <h3 className="text-stone-400 text-sm mb-2">メニュー</h3>
-                <div className="flex flex-wrap gap-2">
-                  {availableRecipes.map(recipe => (
-                    <div key={recipe.id} className="flex items-center gap-2 bg-stone-700/50 px-3 py-2 rounded-xl">
-                      <span className="text-xl">{recipe.icon}</span>
-                      <span className="text-stone-300 text-sm">{gameState.inventory[recipe.id]}</span>
-                    </div>
-                  ))}
-                  {availableRecipes.length === 0 && (
-                    <p className="text-stone-500 text-sm">料理がありません - 調理しましょう！</p>
-                  )}
-                </div>
               </div>
             </>
           )}

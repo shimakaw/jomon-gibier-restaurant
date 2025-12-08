@@ -15,7 +15,7 @@ const ANIMALS = [
     difficulty: 30,
     alertness: 0.4,
     requires: 'smallHunting',
-    rewards: { meat: 2, skin: 1 }
+    rewards: { rawMeat: 2, skin: 1 }
   },
   { 
     id: 'bird', 
@@ -24,7 +24,7 @@ const ANIMALS = [
     difficulty: 40,
     alertness: 0.5,
     requires: 'smallHunting',
-    rewards: { meat: 1 }
+    rewards: { rawMeat: 1 }
   },
   { 
     id: 'boar', 
@@ -33,7 +33,7 @@ const ANIMALS = [
     difficulty: 60,
     alertness: 0.6,
     requires: 'bigHunting',
-    rewards: { meat: 5, skin: 2, fat: 2 }
+    rewards: { rawMeat: 5, skin: 2, fat: 2 }
   },
   { 
     id: 'deer', 
@@ -42,7 +42,7 @@ const ANIMALS = [
     difficulty: 70,
     alertness: 0.7,
     requires: 'bigHunting',
-    rewards: { meat: 8, bones: 4, skin: 3, sinew: 2, fat: 2, antlers: 1 },
+    rewards: { rawMeat: 8, bones: 4, skin: 3, sinew: 2, fat: 2, antlers: 1 },
     special: true
   }
 ];
@@ -70,7 +70,7 @@ function HuntingContent() {
     const trapQuality = (gameState.inventory.trap || 0) > 0 ? 0.08 : 0;
     
     // Bait modifier
-    const baitBonus = useBait && (gameState.inventory.meat || 0) > 0 ? 0.12 : 0;
+    const baitBonus = useBait && (gameState.inventory.rawMeat || 0) > 0 ? 0.12 : 0;
     
     // Worker contribution
     const workerBonus = mode === 'worker' ? (gameState.trapWorkerSkill / 100) * 0.10 : 0;
@@ -109,8 +109,8 @@ function HuntingContent() {
     incrementTrapsPlaced();
     
     // Use bait if selected
-    if (withBait && gameState.inventory.meat > 0) {
-      removeInventory('meat', 1);
+    if (withBait && gameState.inventory.rawMeat > 0) {
+      removeInventory('rawMeat', 1);
     }
     
     // Calculate success based on probability
@@ -284,7 +284,7 @@ function HuntingContent() {
             </div>
             <button
               onClick={() => setUseBait(!useBait)}
-              disabled={(gameState.inventory.meat || 0) < 1}
+              disabled={(gameState.inventory.rawMeat || 0) < 1}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 useBait 
                   ? 'bg-green-700 text-green-100' 

@@ -50,11 +50,48 @@ export const SEASONS = {
 };
 
 const DEFAULT_INVENTORY = {
-  wood: 0, stone: 0, plantFiber: 0, clay: 0,
-  meat: 0, bones: 0, skin: 0, sinew: 0, fat: 0, antlers: 0,
-  liver: 0, heart: 0, loin: 0, shoulder: 0, leg: 0, ribs: 0, neck: 0,
-  vegetables: 0, mushrooms: 0, nuts: 0, berries: 0,
-  rope: 0, trap: 0
+  // Tools
+  rope: 0,
+  trap: 0,
+  stoneKnife: 0,
+  stoneAxe: 0,
+  pottery: 0,
+  
+  // Raw materials
+  wood: 0,
+  stone: 0,
+  plantFiber: 0,
+  clay: 0,
+  
+  // Raw food from forest
+  berries: 0,
+  nuts: 0,
+  mushrooms: 0,
+  wildPlants: 0,
+  
+  // Raw meat and animal parts
+  rawMeat: 0,
+  bones: 0,
+  skin: 0,
+  sinew: 0,
+  fat: 0,
+  antlers: 0,
+  liver: 0,
+  heart: 0,
+  loin: 0,
+  shoulder: 0,
+  leg: 0,
+  ribs: 0,
+  neck: 0,
+  
+  // Cooked food
+  roastedMeat: 0,
+  skewer: 0,
+  stew: 0,
+  boneBrothSoup: 0,
+  liverDish: 0,
+  smokedMeat: 0,
+  fermentedDish: 0
 };
 
 export function GameProvider({ children }) {
@@ -267,12 +304,24 @@ export function GameProvider({ children }) {
     setGameState(s => ({ ...s, cookingSkill: s.cookingSkill + amount }));
   };
 
-  const eatFood = (recovery) => {
-    setGameState(s => ({
-      ...s,
-      currentStamina: Math.min(s.maxStamina, s.currentStamina + recovery),
-      ateToday: true
-    }));
+  const eatFood = (itemKey, isCooked = true) => {
+    setGameState(s => {
+      if ((s.inventory[itemKey] || 0) < 1) return s;
+      
+      const baseRecovery = isCooked 
+        ? (itemKey === 'roastedMeat' ? 25 : itemKey === 'skewer' ? 25 : itemKey === 'stew' ? 40 : itemKey === 'boneBrothSoup' ? 40 : itemKey === 'liverDish' ? 30 : itemKey === 'smokedMeat' ? 35 : itemKey === 'fermentedDish' ? 40 : 20)
+        : (itemKey === 'mushrooms' ? 10 : 8);
+      
+      const skillMultiplier = isCooked ? 1 : 0.5;
+      const recovery = baseRecovery + (s.cookingSkill * skillMultiplier);
+      
+      return {
+        ...s,
+        inventory: { ...s.inventory, [itemKey]: s.inventory[itemKey] - 1 },
+        currentStamina: Math.min(s.maxStamina, s.currentStamina + recovery),
+        ateToday: true
+      };
+    });
   };
 
   const endDay = () => {
@@ -390,14 +439,15 @@ export function GameProvider({ children }) {
       increaseTrapSkill,
       increaseTrackingSkill,
       resetGame,
+      eatFood,
       TECHNOLOGIES,
       DEER_PARTS,
       RECIPES,
       SEASONS
-    }}>
+      }}>
       {children}
-    </GameContext.Provider>
-  );
+      </GameContext.Provider>
+      );
 }
 
 export const useGame = () => {

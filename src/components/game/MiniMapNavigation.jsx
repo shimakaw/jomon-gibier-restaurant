@@ -11,6 +11,7 @@ const LOCATIONS = [
   { id: 'Butchering', label: '解体', icon: '🔪', requires: 'stoneKnife' },
   { id: 'Cooking', label: '料理', icon: '🍖', requires: 'fire' },
   { id: 'Crafting', label: 'クラフト', icon: '🛠️', requires: 'rope' },
+  { id: 'Storage', label: '倉庫', icon: '📦', requires: null },
   { id: 'TechTree', label: '技術', icon: '📜', requires: null },
   { id: 'Workers', label: '仲間', icon: '👥', requires: null },
   { id: 'Encyclopedia', label: '図鑑', icon: '📖', requires: 'bigHunting' },
