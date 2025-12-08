@@ -79,6 +79,9 @@ export function GameProvider({ children }) {
     actionsToday: 0,
     ateToday: false,
     restaurantUnlocked: false,
+    trapSkill: 0,
+    trackingSkill: 0,
+    forestFamiliarity: 0,
     unlockedTechs: [],
     unlockedDeerParts: [],
     unlockedRecipes: [],
@@ -208,7 +211,11 @@ export function GameProvider({ children }) {
   };
 
   const incrementForestVisits = () => {
-    setGameState(s => ({ ...s, forestVisits: s.forestVisits + 1 }));
+    setGameState(s => ({ 
+      ...s, 
+      forestVisits: s.forestVisits + 1,
+      forestFamiliarity: Math.min(s.forestFamiliarity + 0.5, 100)
+    }));
   };
 
   const incrementTrapsPlaced = () => {
@@ -225,6 +232,14 @@ export function GameProvider({ children }) {
 
   const increaseTrapWorkerSkill = (amount) => {
     setGameState(s => ({ ...s, trapWorkerSkill: s.trapWorkerSkill + amount }));
+  };
+
+  const increaseTrapSkill = (amount) => {
+    setGameState(s => ({ ...s, trapSkill: Math.min(s.trapSkill + amount, 100) }));
+  };
+
+  const increaseTrackingSkill = (amount) => {
+    setGameState(s => ({ ...s, trackingSkill: Math.min(s.trackingSkill + amount, 100) }));
   };
 
   const increasePotteryLevel = () => {
@@ -320,6 +335,9 @@ export function GameProvider({ children }) {
       actionsToday: 0,
       ateToday: false,
       restaurantUnlocked: false,
+      trapSkill: 0,
+      trackingSkill: 0,
+      forestFamiliarity: 0,
       unlockedTechs: [],
       unlockedDeerParts: [],
       unlockedRecipes: [],
@@ -364,6 +382,8 @@ export function GameProvider({ children }) {
       eatFood,
       endDay,
       checkRestaurantUnlock,
+      increaseTrapSkill,
+      increaseTrackingSkill,
       resetGame,
       TECHNOLOGIES,
       DEER_PARTS,
