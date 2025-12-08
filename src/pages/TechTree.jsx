@@ -3,6 +3,7 @@ import { GameProvider, useGame } from '@/components/game/GameProvider';
 import ResourceBar from '@/components/game/ResourceBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
+import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const TECH_COSTS = {

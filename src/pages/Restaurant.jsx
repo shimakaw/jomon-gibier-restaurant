@@ -4,6 +4,7 @@ import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
+import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CUSTOMER_NAMES = ['Tatsu', 'Hana', 'Yuki', 'Sora', 'Kaze', 'Mizu', 'Tsuki', 'Hoshi', 'Kawa', 'Mori'];
@@ -259,6 +260,8 @@ function RestaurantContent() {
           )}
         </AnimatePresence>
       </div>
+
+      <MiniMapNavigation currentPage="Restaurant" />
     </div>
   );
 }

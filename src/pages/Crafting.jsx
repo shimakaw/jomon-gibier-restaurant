@@ -4,6 +4,7 @@ import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
+import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CRAFTING_RECIPES = {
@@ -94,7 +95,7 @@ function CraftingContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-800 via-stone-900 to-stone-900 p-4">
+    <div className="min-h-screen bg-gradient-to-b from-stone-800 via-stone-900 to-stone-900 p-4 pb-24">
       <div className="max-w-lg mx-auto space-y-4">
         <BackButton />
         <StaminaBar />
@@ -240,6 +241,8 @@ function CraftingContent() {
           )}
         </AnimatePresence>
       </div>
+
+      <MiniMapNavigation currentPage="Crafting" />
     </div>
   );
 }

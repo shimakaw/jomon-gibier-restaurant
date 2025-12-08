@@ -5,6 +5,7 @@ import StaminaBar from '@/components/game/StaminaBar';
 import NavigationHub from '@/components/game/NavigationHub';
 import ActionButton from '@/components/game/ActionButton';
 import HintSystem from '@/components/game/HintSystem';
+import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -33,7 +34,7 @@ function HubContent() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden p-4">
+    <div className="min-h-screen relative overflow-hidden p-4 pb-24">
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -162,6 +163,8 @@ function HubContent() {
           )}
         </AnimatePresence>
       </div>
+
+      <MiniMapNavigation currentPage="Hub" />
     </div>
   );
 }

@@ -230,6 +230,8 @@ function EncyclopediaContent() {
           )}
         </AnimatePresence>
       </div>
+
+      <MiniMapNavigation currentPage="Encyclopedia" />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import ResourceBar from '@/components/game/ResourceBar';
 import StaminaBar from '@/components/game/StaminaBar';
 import BackButton from '@/components/game/BackButton';
 import ActionButton from '@/components/game/ActionButton';
+import MiniMapNavigation from '@/components/game/MiniMapNavigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const ANIMALS = [
@@ -179,7 +180,7 @@ function HuntingContent() {
   const canAutoHunt = gameState.trapWorkerSkill >= 50;
 
   return (
-    <div className="min-h-screen relative overflow-hidden p-4">
+    <div className="min-h-screen relative overflow-hidden p-4 pb-24">
       {/* Hunting Ground Background */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -536,6 +537,8 @@ function HuntingContent() {
           )}
         </AnimatePresence>
       </div>
+
+      <MiniMapNavigation currentPage="Hunting" />
     </div>
   );
 }
