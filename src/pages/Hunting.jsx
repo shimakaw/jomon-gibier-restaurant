@@ -166,15 +166,28 @@ function HuntingContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-950 via-stone-900 to-stone-900 p-4">
-      <div className="max-w-lg mx-auto space-y-4">
+    <div className="min-h-screen relative overflow-hidden p-4">
+      {/* Hunting Ground Background */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&q=80" 
+          alt="Mountain hunting ground"
+          className="w-full h-full object-cover opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-red-950/60 via-amber-950/70 to-stone-900/80" />
+      </div>
+
+      <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
         <ResourceBar />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-amber-900/40 to-stone-800/40 rounded-3xl p-6 border border-amber-800/30"
+          className="bg-gradient-to-br from-amber-900/85 to-stone-800/85 backdrop-blur-md rounded-3xl p-6 border-2 border-amber-700/50 shadow-2xl"
+          style={{
+            boxShadow: 'inset 0 -4px 8px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.6)'
+          }}
         >
           <div className="text-center mb-6">
             <span className="text-5xl">🏹</span>

@@ -53,20 +53,33 @@ function ForestContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-950 via-stone-900 to-stone-900 p-4">
-      <div className="max-w-lg mx-auto space-y-4">
+    <div className="min-h-screen relative overflow-hidden p-4">
+      {/* Forest Background */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1600&q=80" 
+          alt="Deep forest"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/60 via-green-900/70 to-stone-900/80" />
+      </div>
+
+      <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
         <ResourceBar />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-green-900/40 to-stone-800/40 rounded-3xl p-6 border border-green-800/30"
+          className="bg-gradient-to-br from-green-900/85 to-stone-800/85 backdrop-blur-md rounded-3xl p-6 border-2 border-green-700/50 shadow-2xl"
+          style={{
+            boxShadow: 'inset 0 -4px 8px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.6)'
+          }}
         >
           <div className="text-center mb-6">
-            <span className="text-5xl">🌲</span>
-            <h1 className="text-2xl font-bold text-green-100 mt-2">森で採取</h1>
-            <p className="text-green-300/60 text-sm">木・石・粘土・草・キノコ・果実を採取できます</p>
+            <span className="text-5xl drop-shadow-lg">🌲</span>
+            <h1 className="text-2xl font-bold text-green-100 mt-2 drop-shadow-lg">森で採取</h1>
+            <p className="text-green-300/80 text-sm drop-shadow">木・石・粘土・草・キノコ・果実を採取できます</p>
           </div>
 
           {/* Resource Guide Panel */}
