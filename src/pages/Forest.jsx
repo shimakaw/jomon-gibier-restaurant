@@ -6,13 +6,13 @@ import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const GATHERING_SPOTS = [
-  { id: 'trees', name: '木', icon: '🌳', resources: [{ item: 'wood', min: 1, max: 3 }], action: '伐採' },
-  { id: 'rocks', name: '石', icon: '🪨', resources: [{ item: 'stone', min: 1, max: 2 }], action: '採掘' },
-  { id: 'plants', name: '草', icon: '🌿', resources: [{ item: 'plantFiber', min: 2, max: 5 }], action: '採取' },
-  { id: 'riverbank', name: '川辺', icon: '🏞️', resources: [{ item: 'clay', min: 1, max: 3 }], action: '掘る' },
-  { id: 'bushes', name: '果実', icon: '🫐', resources: [{ item: 'berries', min: 2, max: 6 }], action: '摘む' },
-  { id: 'forest', name: '林床', icon: '🍄', resources: [{ item: 'mushrooms', min: 1, max: 4 }, { item: 'nuts', min: 1, max: 3 }], action: '拾う' },
-  { id: 'garden', name: '野草', icon: '🥬', resources: [{ item: 'vegetables', min: 2, max: 4 }], action: '収穫' }
+  { id: 'trees', name: '木', icon: '🌳', resources: [{ item: 'wood', min: 1, max: 3 }], action: '伐採', position: { top: '20%', left: '15%' } },
+  { id: 'rocks', name: '石', icon: '🪨', resources: [{ item: 'stone', min: 1, max: 2 }], action: '採掘', position: { top: '70%', left: '25%' } },
+  { id: 'plants', name: '草', icon: '🌿', resources: [{ item: 'plantFiber', min: 2, max: 5 }], action: '採取', position: { top: '45%', left: '70%' } },
+  { id: 'riverbank', name: '川辺', icon: '🏞️', resources: [{ item: 'clay', min: 1, max: 3 }], action: '掘る', position: { top: '75%', left: '65%' } },
+  { id: 'bushes', name: '果実', icon: '🫐', resources: [{ item: 'berries', min: 2, max: 6 }], action: '摘む', position: { top: '15%', left: '75%' } },
+  { id: 'forest', name: '林床', icon: '🍄', resources: [{ item: 'mushrooms', min: 1, max: 4 }, { item: 'nuts', min: 1, max: 3 }], action: '拾う', position: { top: '50%', left: '20%' } },
+  { id: 'garden', name: '野草', icon: '🥬', resources: [{ item: 'vegetables', min: 2, max: 4 }], action: '収穫', position: { top: '30%', left: '45%' } }
 ];
 
 function ForestContent() {
@@ -20,6 +20,7 @@ function ForestContent() {
   const [gathering, setGathering] = useState(null);
   const [results, setResults] = useState([]);
   const [showGuide, setShowGuide] = useState(false);
+  const [floatingTexts, setFloatingTexts] = useState([]);
   const season = SEASONS[gameState.season];
 
   const resourceGuide = [
@@ -34,7 +35,6 @@ function ForestContent() {
 
   const handleGather = (spot) => {
     setGathering(spot.id);
-    setResults([]);
 
     setTimeout(() => {
       const gathered = [];
@@ -45,11 +45,18 @@ function ForestContent() {
           amount = Math.floor(amount * 1.5);
         }
         addInventory(r.item, amount);
-        gathered.push({ item: r.item, amount });
+        gathered.push({ item: r.item, amount, icon: spot.icon });
       });
-      setResults(gathered);
+      
+      // Add floating text
+      const textId = Date.now();
+      setFloatingTexts(prev => [...prev, { id: textId, spot, gathered }]);
+      setTimeout(() => {
+        setFloatingTexts(prev => prev.filter(t => t.id !== textId));
+      }, 2000);
+      
       setGathering(null);
-    }, 1500);
+    }, 800);
   };
 
   return (
@@ -136,6 +143,73 @@ function ForestContent() {
             </AnimatePresence>
           </div>
 
+          {/* Interactive Resource Map */}
+          <div className="relative w-full h-80 bg-gradient-to-b from-green-800/20 to-green-950/30 rounded-2xl border-2 border-green-700/40 overflow-hidden mb-4"
+            style={{
+              backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(34, 197, 94, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(22, 163, 74, 0.1) 0%, transparent 50%)',
+              boxShadow: 'inset 0 4px 12px rgba(0,0,0,0.4)'
+            }}
+          >
+            <div className="absolute inset-0 flex items-center justify-center text-green-700/20 text-xs">
+              森のマップ - 資源をタップして採取
+            </div>
+            {GATHERING_SPOTS.map((spot) => (
+              <motion.button
+                key={spot.id}
+                onClick={() => handleGather(spot)}
+                disabled={gathering !== null}
+                whileHover={{ scale: gathering ? 1 : 1.15 }}
+                whileTap={{ scale: gathering ? 1 : 0.9 }}
+                className="absolute transform -translate-x-1/2 -translate-y-1/2 disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{ top: spot.position.top, left: spot.position.left }}
+              >
+                <motion.div
+                  animate={{ 
+                    y: gathering === spot.id ? [0, -3, 0] : [0, -5, 0],
+                  }}
+                  transition={{ 
+                    duration: gathering === spot.id ? 0.4 : 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="relative"
+                >
+                  <div className="absolute -inset-2 bg-green-400/20 rounded-full blur-xl" />
+                  <div className="relative bg-green-900/70 backdrop-blur-sm rounded-full p-2.5 border-2 border-green-500/50 shadow-xl">
+                    <span className="text-2xl drop-shadow-lg filter brightness-110">{spot.icon}</span>
+                  </div>
+                </motion.div>
+              </motion.button>
+            ))}
+
+            {/* Floating text animations */}
+            <AnimatePresence>
+              {floatingTexts.map((text) => (
+                <motion.div
+                  key={text.id}
+                  initial={{ y: 0, opacity: 1, scale: 0.8 }}
+                  animate={{ y: -60, opacity: 0, scale: 1.2 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 2, ease: "easeOut" }}
+                  className="absolute pointer-events-none"
+                  style={{ 
+                    top: text.spot.position.top, 
+                    left: text.spot.position.left,
+                    transform: 'translate(-50%, -50%)'
+                  }}
+                >
+                  <div className="bg-green-900/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border-2 border-green-400/50 shadow-2xl">
+                    {text.gathered.map((g, i) => (
+                      <p key={i} className="text-green-100 font-bold text-sm whitespace-nowrap">
+                        {g.item} +{g.amount}
+                      </p>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             {GATHERING_SPOTS.map((spot, i) => (
               <motion.div
@@ -166,31 +240,7 @@ function ForestContent() {
           </div>
         </motion.div>
 
-        {/* Results popup */}
-        <AnimatePresence>
-          {results.length > 0 && (
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-              onClick={() => setResults([])}
-            >
-              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50">
-                <h3 className="text-xl font-bold text-green-100 text-center mb-4">採取完了！</h3>
-                <div className="space-y-2">
-                  {results.map((r, i) => (
-                    <div key={i} className="flex items-center justify-between bg-green-950/50 rounded-xl p-3">
-                      <span className="text-green-200 capitalize">{r.item}</span>
-                      <span className="text-green-400 font-bold">+{r.amount}</span>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-green-400/50 text-sm text-center mt-4">タップして続ける</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
       </div>
     </div>
   );
