@@ -59,16 +59,9 @@ function CookingContent() {
     const unlockStatus = getRecipeUnlockStatus(recipe);
     if (!unlockStatus.unlocked) return false;
     
-    // Map old ingredient names to new inventory structure
-    const ingredientMap = {
-      meat: 'rawMeat',
-      vegetables: 'wildPlants'
-    };
-    
-    // Check ingredients with mapping
+    // Check ingredients
     return Object.entries(recipe.ingredients).every(([item, amount]) => {
-      const mappedIng = ingredientMap[item] || item;
-      return hasInventory(mappedIng, amount);
+      return hasInventory(item, amount);
     });
   };
 
@@ -82,16 +75,9 @@ function CookingContent() {
     setCooking(recipe.id);
     consumeStamina(5);
     
-    // Map old ingredient names to new inventory structure
-    const ingredientMap = {
-      meat: 'rawMeat',
-      vegetables: 'wildPlants'
-    };
-    
-    // Remove ingredients with mapping
+    // Remove ingredients
     Object.entries(recipe.ingredients).forEach(([item, amount]) => {
-      const mappedIng = ingredientMap[item] || item;
-      removeInventory(mappedIng, amount);
+      removeInventory(item, amount);
     });
 
     setTimeout(() => {
@@ -233,16 +219,14 @@ function CookingContent() {
                             </div>
                             <div className="flex flex-wrap gap-1 mt-2">
                               {Object.entries(recipe.ingredients).map(([item, amount]) => {
-                                const mappedIng = item === 'meat' ? 'rawMeat' : item === 'vegetables' ? 'wildPlants' : item;
-                                const displayName = item === 'meat' ? '生肉' : item === 'vegetables' ? '野草' : item;
-                                const hasEnough = hasInventory(mappedIng, amount);
-                                const current = gameState.inventory[mappedIng] || 0;
+                                const hasEnough = hasInventory(item, amount);
+                                const current = gameState.inventory[item] || 0;
                                 return (
                                   <span 
                                     key={item} 
                                     className={`text-xs px-2 py-0.5 rounded ${hasEnough ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
                                   >
-                                    {displayName} {current}/{amount}
+                                    {item} {current}/{amount}
                                   </span>
                                 );
                               })}

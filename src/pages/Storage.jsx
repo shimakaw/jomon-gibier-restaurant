@@ -33,10 +33,11 @@ const INVENTORY_CATEGORIES = {
     label: '森の恵み',
     icon: '🌲',
     items: {
-      berries: { name: 'ベリー', icon: '🫐', edible: true },
-      nuts: { name: '木の実', icon: '🌰', edible: true },
+      acorns: { name: 'どんぐり', icon: '🌰', edible: false },
       mushrooms: { name: 'キノコ', icon: '🍄', edible: true },
-      wildPlants: { name: '野草', icon: '🌾', edible: true }
+      sansai: { name: '山菜', icon: '🌿', edible: true },
+      berries: { name: '木の実', icon: '🫐', edible: true },
+      herbs: { name: '草・薬草', icon: '🌾', edible: false }
     }
   },
   meat: {

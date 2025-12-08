@@ -33,20 +33,91 @@ export const DEER_PARTS = {
 };
 
 export const RECIPES = {
-  roastedMeat: { id: 'roastedMeat', name: 'Roasted Meat', icon: '🍖', requires: ['fire'], ingredients: { meat: 1 }, satisfaction: 10, price: 5 },
-  skewer: { id: 'skewer', name: 'Meat Skewer', icon: '🥩', requires: ['fire', 'stoneKnife'], ingredients: { meat: 2 }, satisfaction: 15, price: 8 },
-  stew: { id: 'stew', name: 'Jomon Stew', icon: '🥘', requires: ['boiling'], ingredients: { meat: 2, vegetables: 2 }, satisfaction: 25, price: 15 },
-  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3 }, satisfaction: 30, price: 20 },
+  roastedMeat: { id: 'roastedMeat', name: 'Roasted Meat', icon: '🍖', requires: ['fire'], ingredients: { rawMeat: 1 }, satisfaction: 10, price: 5 },
+  skewer: { id: 'skewer', name: 'Meat Skewer', icon: '🥩', requires: ['fire', 'stoneKnife'], ingredients: { rawMeat: 2 }, satisfaction: 15, price: 8 },
+  stew: { id: 'stew', name: 'Jomon Stew', icon: '🥘', requires: ['boiling'], ingredients: { rawMeat: 2, sansai: 2, mushrooms: 1 }, satisfaction: 25, price: 15 },
+  boneBrothSoup: { id: 'boneBrothSoup', name: 'Bone Broth', icon: '🍲', requires: ['boneBroth'], ingredients: { bones: 3, herbs: 1 }, satisfaction: 30, price: 20 },
   liverDish: { id: 'liverDish', name: 'Grilled Liver', icon: '🫀', requires: ['fire', 'stoneKnife'], ingredients: { liver: 1 }, satisfaction: 20, price: 12 },
-  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { meat: 3, fat: 1 }, satisfaction: 35, price: 25 },
-  fermentedDish: { id: 'fermentedDish', name: 'Fermented Delicacy', icon: '🫕', requires: ['fermentation'], ingredients: { meat: 2, vegetables: 1 }, satisfaction: 40, price: 30 }
+  smokedMeat: { id: 'smokedMeat', name: 'Smoked Venison', icon: '🥓', requires: ['preservation'], ingredients: { rawMeat: 3, fat: 1 }, satisfaction: 35, price: 25 },
+  fermentedDish: { id: 'fermentedDish', name: 'Fermented Delicacy', icon: '🫕', requires: ['fermentation'], ingredients: { rawMeat: 2, berries: 1, herbs: 1 }, satisfaction: 40, price: 30 }
 };
 
 export const SEASONS = {
-  spring: { name: 'Spring', icon: '🌸', bonus: 'vegetables', flavorNote: 'Fresh, tender flavors' },
-  summer: { name: 'Summer', icon: '☀️', bonus: 'hunting', flavorNote: 'Rich, full-bodied taste' },
-  autumn: { name: 'Autumn', icon: '🍂', bonus: 'mushrooms', flavorNote: 'Deep, earthy notes' },
-  winter: { name: 'Winter', icon: '❄️', bonus: 'fat', flavorNote: 'Fatty, warming dishes' }
+  spring: { 
+    name: '春', 
+    icon: '🌸', 
+    label: '春（山菜の季節）',
+    hint: '若い山菜や草が多く見つかる季節だ。',
+    bonus: 'vegetables', 
+    flavorNote: 'Fresh, tender flavors' 
+  },
+  summer: { 
+    name: '夏', 
+    icon: '☀️', 
+    label: '夏（木の実と果実の季節）',
+    hint: '木の実や果実が実り始めている。',
+    bonus: 'hunting', 
+    flavorNote: 'Rich, full-bodied taste' 
+  },
+  autumn: { 
+    name: '秋', 
+    icon: '🍂', 
+    label: '秋（どんぐりとキノコの季節）',
+    hint: 'どんぐりとキノコが豊富な季節だ。',
+    bonus: 'mushrooms', 
+    flavorNote: 'Deep, earthy notes' 
+  },
+  winter: { 
+    name: '冬', 
+    icon: '❄️', 
+    label: '冬（食料の少ない季節）',
+    hint: '森の食料は少なく、貴重だ。',
+    bonus: 'fat', 
+    flavorNote: 'Fatty, warming dishes' 
+  }
+};
+
+export const PLANT_CATALOG = {
+  acorns: {
+    name: "どんぐり",
+    icon: "🌰",
+    season: ["autumn"],
+    canEatRaw: false,
+    baseRecovery: 0,
+    imageUrl: null
+  },
+  mushrooms: {
+    name: "キノコ",
+    icon: "🍄",
+    season: ["autumn", "spring", "winter"],
+    canEatRaw: true,
+    baseRecovery: 10,
+    imageUrl: null
+  },
+  sansai: {
+    name: "山菜",
+    icon: "🌿",
+    season: ["spring"],
+    canEatRaw: true,
+    baseRecovery: 8,
+    imageUrl: null
+  },
+  berries: {
+    name: "木の実",
+    icon: "🫐",
+    season: ["summer", "autumn"],
+    canEatRaw: true,
+    baseRecovery: 8,
+    imageUrl: null
+  },
+  herbs: {
+    name: "草・薬草",
+    icon: "🌾",
+    season: ["spring", "summer", "autumn"],
+    canEatRaw: false,
+    baseRecovery: 2,
+    imageUrl: null
+  }
 };
 
 const DEFAULT_INVENTORY = {
@@ -63,11 +134,12 @@ const DEFAULT_INVENTORY = {
   plantFiber: 0,
   clay: 0,
   
-  // Raw food from forest
-  berries: 0,
-  nuts: 0,
+  // Raw food from forest (seasonal foraged items)
+  acorns: 0,
   mushrooms: 0,
-  wildPlants: 0,
+  sansai: 0,
+  berries: 0,
+  herbs: 0,
   
   // Raw meat and animal parts
   rawMeat: 0,
@@ -326,24 +398,64 @@ export function GameProvider({ children }) {
 
   const endDay = () => {
     setGameState(s => {
-      // Apply penalty to maxStamina only if didn't eat
+      const newDayCount = (s.dayCount || 0) + 1;
+      
+      // Calculate season based on dayCount (starting from April 1)
+      const dayOfYear = ((newDayCount - 1) % 360) + 1;
+      let currentSeason = 'spring';
+      if (dayOfYear >= 1 && dayOfYear <= 90) currentSeason = 'spring';
+      else if (dayOfYear >= 91 && dayOfYear <= 180) currentSeason = 'summer';
+      else if (dayOfYear >= 181 && dayOfYear <= 270) currentSeason = 'autumn';
+      else currentSeason = 'winter';
+      
+      // Automatic daily food consumption
+      let requiredFoodUnits = 2;
+      let newInventory = { ...s.inventory };
+      let foodConsumed = 0;
+      
+      // Try to consume raw food in order: berries → sansai → mushrooms → herbs
+      const consumptionOrder = ['berries', 'sansai', 'mushrooms', 'herbs'];
+      for (const foodType of consumptionOrder) {
+        while (requiredFoodUnits > 0 && (newInventory[foodType] || 0) > 0) {
+          newInventory[foodType]--;
+          requiredFoodUnits--;
+          foodConsumed++;
+        }
+        if (requiredFoodUnits <= 0) break;
+      }
+      
+      // If still not enough, try to consume 1 cooked dish
+      if (requiredFoodUnits > 0) {
+        const cookedDishes = ['roastedMeat', 'skewer', 'stew', 'boneBrothSoup', 'liverDish', 'smokedMeat', 'fermentedDish'];
+        for (const dish of cookedDishes) {
+          if ((newInventory[dish] || 0) > 0) {
+            newInventory[dish]--;
+            requiredFoodUnits = 0;
+            foodConsumed++;
+            break;
+          }
+        }
+      }
+      
+      // Determine if ate enough today
+      const ateEnough = requiredFoodUnits <= 0;
+      
+      // Apply penalty to maxStamina only if didn't eat enough
       let newMaxStamina = s.maxStamina;
-      if (!s.ateToday) {
+      if (!ateEnough) {
         newMaxStamina = Math.max(40, s.maxStamina - 10);
       }
       
-      const seasons = ['spring', 'summer', 'autumn', 'winter'];
-      const seasonIndex = Math.floor((s.dayCount || 0) / 30) % 4;
-      
       return {
         ...s,
-        dayCount: (s.dayCount || 0) + 1,
+        dayCount: newDayCount,
         day: s.day + 1,
-        season: seasons[seasonIndex],
+        season: currentSeason,
+        inventory: newInventory,
         actionsToday: 0,
         maxStamina: newMaxStamina,
-        currentStamina: newMaxStamina, // ALWAYS restore to full
-        ateToday: false
+        currentStamina: newMaxStamina,
+        ateToday: ateEnough
       };
     });
   };
@@ -443,7 +555,8 @@ export function GameProvider({ children }) {
       TECHNOLOGIES,
       DEER_PARTS,
       RECIPES,
-      SEASONS
+      SEASONS,
+      PLANT_CATALOG
       }}>
       {children}
       </GameContext.Provider>
