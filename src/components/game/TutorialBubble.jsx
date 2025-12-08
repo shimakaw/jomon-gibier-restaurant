@@ -84,36 +84,42 @@ export default function TutorialBubble({ step, onNext, show = true }) {
           initial={{ scale: 0.8, y: 20 }}
           animate={{ scale: 1, y: 0 }}
           exit={{ scale: 0.8, y: 20 }}
-          className="bg-gradient-to-br from-amber-800 to-amber-900 rounded-3xl p-8 max-w-md w-full mx-auto border-4 border-amber-600/50 shadow-2xl relative"
+          className="bg-gradient-to-br from-amber-800 to-amber-900 rounded-3xl w-full max-w-md border-4 border-amber-600/50 shadow-2xl flex flex-col"
+          style={{ maxHeight: '70vh' }}
         >
-          {/* Character portraits */}
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <motion.div
-              initial={{ x: -20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="bg-amber-950/50 rounded-full p-3 border-2 border-amber-500/50"
-            >
-              <span className="text-4xl">{content.icon}</span>
-            </motion.div>
-            {content.showDog && (
+          {/* Character portraits - fixed */}
+          <div className="flex-shrink-0 pt-6 px-6">
+            <div className="flex items-center justify-center gap-3 mb-4">
               <motion.div
-                initial={{ x: 20, opacity: 0 }}
+                initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="bg-amber-950/50 rounded-full p-2 border-2 border-amber-500/50"
+                transition={{ delay: 0.3 }}
+                className="bg-amber-950/50 rounded-full p-3 border-2 border-amber-500/50"
               >
-                <span className="text-2xl">🐕</span>
+                <span className="text-4xl">{content.icon}</span>
               </motion.div>
-            )}
+              {content.showDog && (
+                <motion.div
+                  initial={{ x: 20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  className="bg-amber-950/50 rounded-full p-2 border-2 border-amber-500/50"
+                >
+                  <span className="text-2xl">🐕</span>
+                </motion.div>
+              )}
+            </div>
+            <div className="text-center mb-3">
+              <div className="bg-amber-950/40 rounded-2xl px-4 py-2 inline-block">
+                <p className="text-amber-300 text-sm font-medium">ユラ{content.showDog && ' & クルン'}</p>
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-amber-100 mb-3 text-center">{content.title}</h3>
           </div>
 
-          <div className="text-center">
-            <div className="bg-amber-950/40 rounded-2xl px-4 py-2 mb-3 inline-block">
-              <p className="text-amber-300 text-sm font-medium">ユラ{content.showDog && ' & クルン'}</p>
-            </div>
-            <h3 className="text-xl font-bold text-amber-100 mb-4">{content.title}</h3>
-            <p className="text-amber-100 text-base leading-relaxed whitespace-pre-line mb-4">
+          {/* Scrollable content */}
+          <div className="flex-1 overflow-y-auto px-6" style={{ minHeight: 0 }}>
+            <p className="text-amber-100 text-base leading-relaxed whitespace-pre-line mb-4 text-center">
               {content.message}
             </p>
             
@@ -131,7 +137,10 @@ export default function TutorialBubble({ step, onNext, show = true }) {
                 </p>
               </motion.div>
             )}
+          </div>
 
+          {/* Fixed button at bottom */}
+          <div className="flex-shrink-0 px-6 pb-6 pt-4 border-t border-amber-700/30">
             <div className="flex justify-center">
               <ActionButton onClick={onNext} variant="primary" size="lg" className="min-w-[200px]">
                 わかった！
