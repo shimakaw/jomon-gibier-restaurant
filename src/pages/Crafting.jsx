@@ -29,7 +29,7 @@ const CRAFTING_RECIPES = {
 };
 
 function CraftingContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, addReputation, increaseTrapLevel, incrementToolsCrafted } = useGame();
   const [crafting, setCrafting] = useState(null);
   const [result, setResult] = useState(null);
   const [activeTab, setActiveTab] = useState('tools');
@@ -58,6 +58,11 @@ function CraftingContent() {
           addInventory(item, amount);
         }
       });
+      
+      // Track hunting tool crafting
+      if (['rope', 'trap', 'stoneAxe', 'stoneKnife'].includes(recipe.id)) {
+        incrementToolsCrafted();
+      }
       
       // Increase trapLevel when crafting traps
       if (recipe.id === 'trap') {

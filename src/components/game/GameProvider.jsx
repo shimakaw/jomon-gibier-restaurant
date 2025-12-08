@@ -65,6 +65,11 @@ export function GameProvider({ children }) {
     reputation: 0,
     trapLevel: 0,
     huntingSkill: 0,
+    forestVisits: 0,
+    trapsPlaced: 0,
+    animalsButchered: 0,
+    toolsCrafted: 0,
+    trapWorkerSkill: 0,
     unlockedTechs: [],
     unlockedDeerParts: [],
     unlockedRecipes: [],
@@ -193,6 +198,26 @@ export function GameProvider({ children }) {
     setGameState(s => ({ ...s, huntingSkill: Math.min(s.huntingSkill + 1, 10) }));
   };
 
+  const incrementForestVisits = () => {
+    setGameState(s => ({ ...s, forestVisits: s.forestVisits + 1 }));
+  };
+
+  const incrementTrapsPlaced = () => {
+    setGameState(s => ({ ...s, trapsPlaced: s.trapsPlaced + 1 }));
+  };
+
+  const incrementAnimalsButchered = () => {
+    setGameState(s => ({ ...s, animalsButchered: s.animalsButchered + 1 }));
+  };
+
+  const incrementToolsCrafted = () => {
+    setGameState(s => ({ ...s, toolsCrafted: s.toolsCrafted + 1 }));
+  };
+
+  const increaseTrapWorkerSkill = (amount) => {
+    setGameState(s => ({ ...s, trapWorkerSkill: s.trapWorkerSkill + amount }));
+  };
+
   const resetGame = () => {
     localStorage.removeItem('jomonGameState');
     setGameState({
@@ -202,6 +227,11 @@ export function GameProvider({ children }) {
       reputation: 0,
       trapLevel: 0,
       huntingSkill: 0,
+      forestVisits: 0,
+      trapsPlaced: 0,
+      animalsButchered: 0,
+      toolsCrafted: 0,
+      trapWorkerSkill: 0,
       unlockedTechs: [],
       unlockedDeerParts: [],
       unlockedRecipes: [],
@@ -234,6 +264,11 @@ export function GameProvider({ children }) {
       incrementHunts,
       increaseTrapLevel,
       increaseHuntingSkill,
+      incrementForestVisits,
+      incrementTrapsPlaced,
+      incrementAnimalsButchered,
+      incrementToolsCrafted,
+      increaseTrapWorkerSkill,
       resetGame,
       TECHNOLOGIES,
       DEER_PARTS,

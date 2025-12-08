@@ -16,12 +16,21 @@ const GATHERING_SPOTS = [
 ];
 
 function ForestContent() {
-  const { addInventory, gameState, SEASONS } = useGame();
+  const { addInventory, gameState, SEASONS, incrementForestVisits } = useGame();
   const [gathering, setGathering] = useState(null);
   const [results, setResults] = useState([]);
   const [showGuide, setShowGuide] = useState(false);
   const [floatingTexts, setFloatingTexts] = useState([]);
+  const [visited, setVisited] = useState(false);
   const season = SEASONS[gameState.season];
+
+  // Increment forest visits on first render
+  React.useEffect(() => {
+    if (!visited) {
+      incrementForestVisits();
+      setVisited(true);
+    }
+  }, [visited, incrementForestVisits]);
 
   const resourceGuide = [
     { resource: '木', icon: '🪵', uses: ['罠の材料', '石斧の材料', '燃料'] },
