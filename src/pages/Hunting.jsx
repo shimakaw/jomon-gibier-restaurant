@@ -169,6 +169,7 @@ function HuntingContent() {
 
       <div className="max-w-lg mx-auto space-y-4 relative z-10">
         <BackButton />
+        <StaminaBar />
         <ResourceBar />
 
         <motion.div
@@ -364,16 +365,14 @@ function HuntingContent() {
 
                         {/* Show probability breakdown */}
                         <div className="bg-stone-900/50 rounded-xl p-3 mt-4 mb-4">
-                          <p className="text-stone-400 text-xs mb-2">
-                            罠レベル +{Math.round(result.chances.trapBonus * 100)}% / {' '}
-                            {result.mode === 'manual' 
-                              ? `狩りの経験 +${Math.round(result.chances.playerBonus * 100)}%` 
-                              : `狩人 +${Math.round(result.chances.workerBonus * 100)}%`}
-                          </p>
-                          <div className="flex justify-between font-bold">
-                            <span className="text-stone-300">成功確率</span>
-                            <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
-                          </div>
+                         <p className="text-stone-400 text-xs mb-2">
+                           罠の腕前 +{Math.round(result.chances.skillBonus * 100)}% {' '}
+                           {result.mode === 'worker' && `/ 狩人 +${Math.round(result.chances.workerBonus * 100)}%`}
+                         </p>
+                         <div className="flex justify-between font-bold">
+                           <span className="text-stone-300">成功確率</span>
+                           <span className="text-amber-400">{Math.round(result.chances.totalChance * 100)}%</span>
+                         </div>
                         </div>
 
                         <div className="mt-4 space-y-2">

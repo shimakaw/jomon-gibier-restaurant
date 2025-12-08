@@ -44,7 +44,10 @@ function ForestContent() {
   ];
 
   const handleGather = (spot) => {
+    if (gathering || gameState.currentStamina < 10) return;
+    
     setGathering(spot.id);
+    consumeStamina(10);
 
     setTimeout(() => {
       const gathered = [];
