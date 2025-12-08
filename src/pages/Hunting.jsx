@@ -397,7 +397,7 @@ function HuntingContent() {
                           <p className="text-stone-400 text-sm mt-2">足跡やフンを観察したことで、少しだけ勘が良くなった。</p>
                         )}
                         
-                        {/* Show probability breakdown */}
+                        {/* Show probability breakdown for failure */}
                         <div className="bg-stone-900/50 rounded-xl p-3 mt-4 mb-4">
                           <p className="text-stone-400 text-xs mb-2">
                             罠の腕前 +{Math.round(result.chances.skillBonus * 100)}% {' '}

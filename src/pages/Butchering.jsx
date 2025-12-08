@@ -6,7 +6,7 @@ import ActionButton from '@/components/game/ActionButton';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function ButcheringContent() {
-  const { gameState, addInventory, removeInventory, hasInventory, unlockDeerPart } = useGame();
+  const { gameState, addInventory, removeInventory, hasInventory, unlockDeerPart, incrementAnimalsButchered } = useGame();
   const [processing, setProcessing] = useState(null);
   const [result, setResult] = useState(null);
 
@@ -84,6 +84,10 @@ function ButcheringContent() {
           }
         }
       });
+      
+      // Track butchering experience
+      incrementAnimalsButchered();
+      
       setResult(results);
       setProcessing(null);
     }, 2000);
