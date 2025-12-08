@@ -204,7 +204,11 @@ function CraftingContent() {
                 <h3 className="text-2xl font-bold text-amber-100 mb-3">技術の向上！</h3>
                 <p className="text-amber-200 text-lg mb-2">土器の技術が上がり、</p>
                 <p className="text-stone-300 text-sm">煮込み料理ができるようになった。</p>
-                <p className="text-stone-500 text-xs mt-6">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setShowPotteryUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </motion.div>
             </motion.div>
           )}
@@ -217,10 +221,9 @@ function CraftingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-              onClick={() => setResult(null)}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-stone-700 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-stone-600/50 text-center">
+              <div className="bg-gradient-to-br from-stone-700 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-stone-600/50 text-center">
                 <motion.span 
                   className="text-7xl block"
                   initial={{ scale: 0, rotate: -180 }}
@@ -235,7 +238,11 @@ function CraftingContent() {
                     <p key={item} className="text-green-400">+{amount} {item}</p>
                   ))}
                 </div>
-                <p className="text-stone-500 text-sm mt-4">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </div>
             </motion.div>
           )}

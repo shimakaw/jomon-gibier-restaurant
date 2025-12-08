@@ -194,9 +194,9 @@ function ForestContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50">
+              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-green-700/50">
                 <div className="text-center">
                   <motion.span 
                     className="text-6xl block"
@@ -228,10 +228,9 @@ function ForestContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-              onClick={() => setResult(null)}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-green-700/50 text-center">
+              <div className="bg-gradient-to-br from-green-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-green-700/50 text-center">
                 <motion.span 
                   className="text-6xl block"
                   initial={{ scale: 0 }}
@@ -260,7 +259,11 @@ function ForestContent() {
                 ) : (
                   <p className="text-stone-400 mt-4">何も見つかりませんでした...</p>
                 )}
-                <p className="text-green-400/50 text-sm mt-4">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setResult(null)} variant="success" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </div>
             </motion.div>
           )}

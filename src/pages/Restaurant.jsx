@@ -231,10 +231,9 @@ function RestaurantContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-              onClick={() => setServeResult(null)}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50 text-center">
+              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-amber-700/50 text-center">
                 <span className="text-6xl block">{serveResult.customer.icon}</span>
                 <h3 className="text-xl font-bold text-amber-100 mt-4">お客様が満足しました！</h3>
                 <p className="text-stone-400">{serveResult.customer.name}さんは{serveResult.customer.wants.name}を喜んでいます</p>
@@ -257,7 +256,11 @@ function RestaurantContent() {
                     <span className="text-amber-400">🐚 {serveResult.total}</span>
                   </div>
                 </div>
-                <p className="text-amber-400/50 text-sm mt-4">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setServeResult(null)} variant="success" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </div>
             </motion.div>
           )}

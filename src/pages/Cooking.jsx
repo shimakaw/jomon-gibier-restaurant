@@ -306,10 +306,9 @@ function CookingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
-              onClick={() => setResult(null)}
+              className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-orange-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-orange-700/50 text-center">
+              <div className="bg-gradient-to-br from-orange-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-orange-700/50 text-center">
                 <motion.span 
                   className="text-7xl block"
                   initial={{ scale: 0 }}
@@ -333,7 +332,11 @@ function CookingContent() {
                     💡 料理の経験が増えるほど、体力の回復量が上がる
                   </p>
                 )}
-                <p className="text-orange-400/50 text-sm mt-4">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setResult(null)} variant="primary" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </div>
             </motion.div>
           )}
@@ -368,7 +371,11 @@ function CookingContent() {
                   毎日の食事に困らないだけの腕前がついた今なら、<br/>
                   村の仲間に料理をふるまってもいいかもしれない。
                 </p>
-                <p className="text-stone-500 text-xs mt-6">タップして続ける</p>
+                <div className="mt-6 flex justify-center">
+                  <ActionButton onClick={() => setShowRestaurantUnlock(false)} variant="primary" size="lg" className="min-w-[200px]">
+                    続ける
+                  </ActionButton>
+                </div>
               </motion.div>
             </motion.div>
           )}

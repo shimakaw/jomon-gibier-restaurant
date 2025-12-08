@@ -378,9 +378,9 @@ function HuntingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50">
+              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-amber-700/50">
                 <div className="text-center">
                   <motion.span 
                     className="text-6xl block"
@@ -412,9 +412,9 @@ function HuntingContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4 pb-safe"
             >
-              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-6 max-w-sm w-full border border-amber-700/50">
+              <div className="bg-gradient-to-br from-amber-900 to-stone-800 rounded-3xl p-8 max-w-sm w-full mx-auto border border-amber-700/50">
                 {result && (
                   <div className="text-center">
                     {result.success ? (
@@ -544,9 +544,11 @@ function HuntingContent() {
                         <p className="text-stone-500 text-xs mt-2">💡 スキルを上げ、装備を整え、餌を使うと成功率が上がります</p>
                       </>
                     )}
-                    <ActionButton onClick={closeResult} variant="secondary" className="w-full mt-6">
-                      続ける
-                    </ActionButton>
+                    <div className="mt-6 flex justify-center">
+                      <ActionButton onClick={closeResult} variant="primary" size="lg" className="min-w-[200px]">
+                        続ける
+                      </ActionButton>
+                    </div>
                   </div>
                 )}
               </div>
