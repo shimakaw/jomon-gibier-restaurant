@@ -60,6 +60,15 @@ export default function NavigationHub({ compact = false }) {
     <div className="grid grid-cols-3 sm:grid-cols-3 gap-3">
       {navItems.map((item, i) => {
         const unlocked = isUnlocked(item);
+        
+        // Hide advanced features during tutorial
+        if (shouldHideAdvanced && (item.page === 'Workers' || item.page === 'Restaurant' || item.page === 'Encyclopedia')) {
+          return null;
+        }
+
+        // Highlight Forest on tutorial step 0
+        const shouldHighlight = gameState.tutorial.step === 0 && item.page === 'Forest';
+
         return (
           <motion.div
             key={item.page}
@@ -69,7 +78,7 @@ export default function NavigationHub({ compact = false }) {
           >
             {unlocked ? (
               <Link to={createPageUrl(item.page)}>
-                <div className={`bg-gradient-to-br ${item.color} p-4 rounded-2xl shadow-xl hover:scale-105 hover:shadow-2xl transition-all cursor-pointer border border-white/10`}>
+                <div className={`bg-gradient-to-br ${item.color} p-4 rounded-2xl shadow-xl hover:scale-105 hover:shadow-2xl transition-all cursor-pointer border ${shouldHighlight ? 'border-amber-400 border-4 animate-pulse' : 'border-white/10'}`}>
                   <div className="flex flex-col items-center gap-2">
                     <span className="text-3xl drop-shadow-lg">{item.icon}</span>
                     <span className="text-white font-semibold text-sm tracking-wide">{item.label}</span>
