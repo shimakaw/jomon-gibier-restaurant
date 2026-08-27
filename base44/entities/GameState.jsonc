@@ -1,0 +1,107 @@
+{
+  "name": "GameState",
+  "type": "object",
+  "properties": {
+    "day": {
+      "type": "number",
+      "default": 1,
+      "description": "Current game day"
+    },
+    "season": {
+      "type": "string",
+      "enum": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "default": "spring"
+    },
+    "money": {
+      "type": "number",
+      "default": 0,
+      "description": "Currency (shells)"
+    },
+    "reputation": {
+      "type": "number",
+      "default": 0
+    },
+    "trapLevel": {
+      "type": "number",
+      "default": 0,
+      "description": "Trap mastery level"
+    },
+    "huntingSkill": {
+      "type": "number",
+      "default": 0,
+      "description": "Player hunting skill level"
+    },
+    "unlockedTechs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "unlockedDeerParts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "unlockedRecipes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "inventory": {
+      "type": "object",
+      "description": "Resource counts"
+    },
+    "workers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "number"
+          },
+          "exp": {
+            "type": "number"
+          }
+        }
+      },
+      "default": []
+    },
+    "restaurantMenu": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "customersServed": {
+      "type": "number",
+      "default": 0
+    },
+    "totalHunts": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "day"
+  ]
+}
