@@ -1,0 +1,2371 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Jomon GIBIER Restaurant 単体版</title>
+<style>
+:root{
+  --bg:#f4ead8; --panel:#fffaf0; --panel2:#f8efdc; --ink:#33241a; --sub:#7a6250;
+  --line:#e0cdb0; --clay:#b4552d; --clay2:#8f3f1e; --moss:#5c7a3a; --moss2:#43602a;
+  --river:#3e7d8c; --gold:#c9971c; --danger:#b03a2e; --ok:#4c7a34;
+  --shadow:0 2px 10px rgba(80,50,20,.14); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1d1611; --panel:#2a2019; --panel2:#332820; --ink:#f2e6d5; --sub:#c4ab90;
+    --line:#4d3b2c; --clay:#d97a4a; --clay2:#e89a6c; --moss:#93b568; --moss2:#a9c985;
+    --river:#6fb3c2; --gold:#e3b94e; --danger:#e07a6a; --ok:#9cc47c;
+    --shadow:0 2px 10px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.35}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;
+  background:var(--clay);color:#fff8ee;font-weight:700;box-shadow:var(--shadow)}
+button:active{transform:translateY(1px)}
+button:disabled{background:#b9a68d;color:#f5eedd;cursor:not-allowed;box-shadow:none}
+button.sub{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+button.moss{background:var(--moss)}
+button.river{background:var(--river)}
+button.small{min-height:40px;padding:7px 12px;font-size:.9rem}
+select,textarea,input[type=text]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--panel);padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:88px}
+a{color:var(--river)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 48px}
+
+/* ===== status bar ===== */
+.statusbar{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:2px solid var(--line);
+  box-shadow:var(--shadow)}
+.statusbar .inner{max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.stat{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.stat small{color:var(--sub);font-weight:600}
+.season-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
+.season-春{background:#d97b9b}.season-夏{background:#4c8a4f}.season-秋{background:#c46a24}.season-冬{background:#5b7d9e}
+.coin{width:20px;height:20px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 35%,#ffe9b0,#e8c25a 55%,#b98a1e);
+  border:2px solid #a87d18;position:relative}
+.coin::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(120,85,10,.65)}
+.repbar{width:74px;height:9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.repbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--clay));border-radius:99px;transition:width .5s}
+
+/* ===== hero scene ===== */
+.hero{margin-top:14px;border-radius:20px;overflow:hidden;border:2px solid var(--line);box-shadow:var(--shadow);position:relative}
+.hero svg{display:block;width:100%;height:auto}
+.hero .caption{background:#3a2a1c;color:#fdf3e2;text-align:center;
+  padding:8px 14px;font-size:.92rem;font-weight:700}
+.hero[data-season="春"]{--sky:#bfe3ef;--hill:#8fbf7a;--tree:#5d9c52;--ground:#a8c686;--roof:#a9763f}
+.hero[data-season="夏"]{--sky:#9fd8f2;--hill:#5da35e;--tree:#2f7d3e;--ground:#79b96a;--roof:#96662f}
+.hero[data-season="秋"]{--sky:#f2d9ae;--hill:#c98d4b;--tree:#c4622a;--ground:#d9a75e;--roof:#8a5a2b}
+.hero[data-season="冬"]{--sky:#cfdde8;--hill:#e8eef2;--tree:#6d8577;--ground:#f2f5f7;--roof:#7d6248}
+.sky{fill:var(--sky)}.hill{fill:var(--hill)}.tree{fill:var(--tree)}.ground{fill:var(--ground)}.roof{fill:var(--roof)}
+.snowdots{opacity:0}.hero[data-season="冬"] .snowdots{opacity:1}
+.blossom{opacity:0}.hero[data-season="春"] .blossom{opacity:1}
+.leaves{opacity:0}.hero[data-season="秋"] .leaves{opacity:1}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.cloud{animation:drift 9s ease-in-out infinite alternate}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(6px) scale(.8)}35%{opacity:.85}100%{opacity:0;transform:translateY(-34px) scale(1.25)}}
+.smoke{animation:smokeUp 3.4s ease-out infinite}
+.smoke.s2{animation-delay:1.1s}.smoke.s3{animation-delay:2.2s}
+@keyframes flow{to{stroke-dashoffset:-46}}
+.riverline{stroke-dasharray:14 9;animation:flow 2.6s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.deer{animation:bob 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+.floatcoin{animation:floaty 3.8s ease-in-out infinite;transform-origin:center}
+.floatcoin.f2{animation-delay:1.2s}.floatcoin.f3{animation-delay:2.1s}
+@keyframes fall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.falldot{animation:fall 4.5s linear infinite}
+.falldot.d2{animation-delay:1.4s}.falldot.d3{animation-delay:2.6s}.falldot.d4{animation-delay:.7s}
+@keyframes flame{0%,100%{transform:scale(1)}50%{transform:scale(1.18,.88)}}
+.flame{animation:flame .9s ease-in-out infinite;transform-origin:400px 352px}
+@keyframes headTurn{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-4deg)}}
+.deerhead{animation:headTurn 4.6s ease-in-out infinite;transform-origin:664px 292px}
+@keyframes tailWag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(16deg)}}
+.dogtail{animation:tailWag .7s ease-in-out infinite;transform-origin:176px 330px}
+@keyframes bowSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-1.6deg)}}
+.bowarm{animation:bowSway 3.8s ease-in-out infinite;transform-origin:118px 300px}
+@keyframes stir{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg)}}
+.stirarm{animation:stir 2.8s ease-in-out infinite;transform-origin:452px 318px}
+.hero .lbl{font:700 12px "Hiragino Sans","Yu Gothic",sans-serif;fill:#fdf3e2}
+.restore{margin-top:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:4px 16px 12px;box-shadow:var(--shadow)}
+.restore summary{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.02rem}
+.restore .grid{margin-top:4px}
+.restore h3{margin:0 0 4px;font-size:1rem}
+.restore p{margin:4px 0;font-size:.93rem}
+.restore .caveat{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+/* ===== layout / cards ===== */
+.event-banner{margin-top:14px;background:linear-gradient(120deg,var(--panel),var(--panel2));
+  border:2px solid var(--gold);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
+.event-banner b{color:var(--clay2)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.step{flex:1 1 130px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;
+  padding:8px 12px;font-size:.92rem;font-weight:700;text-align:center}
+.step.done{border-color:var(--moss);color:var(--moss2)}
+.step.now{border-color:var(--clay);background:var(--panel2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.tabs button{flex:1 1 100px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.tabs button[aria-selected="true"]{background:var(--clay);color:#fff8ee;border-color:var(--clay)}
+section.tabpage{display:none}
+section.tabpage.active{display:block}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:1.25rem}
+.card h3{margin:0 0 4px;font-size:1.08rem}
+.card p{margin:6px 0}
+.muted{color:var(--sub);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.grid .item{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.grid .item.locked{opacity:.72}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.8rem;font-weight:700;
+  background:var(--panel);border:1.5px solid var(--line);margin:2px 3px 2px 0}
+.tag.gold{border-color:var(--gold);color:var(--clay2)}
+.tag.moss{border-color:var(--moss);color:var(--moss2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.grow{flex:1 1 auto}
+.needs{font-size:.92rem;margin:6px 0}
+.needs .lack{color:var(--danger);font-weight:700}
+.price{font-weight:800;color:var(--clay2)}
+.expbar{height:8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.expbar i{display:block;height:100%;background:var(--moss)}
+.result{margin-top:14px;border:2px solid var(--moss);background:var(--panel);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow)}
+.result:empty{display:none}
+.result h3{margin:0 0 4px}
+.loot{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.loot span{background:var(--panel2);border:1.5px solid var(--gold);border-radius:99px;padding:3px 12px;font-weight:700}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.loot span{animation:pop .45s ease both}
+.loot span:nth-child(2){animation-delay:.08s}.loot span:nth-child(3){animation-delay:.16s}
+.loot span:nth-child(4){animation-delay:.24s}.loot span:nth-child(5){animation-delay:.32s}
+
+/* dish art */
+.dish-art{width:88px;height:70px;margin:14px auto 8px;position:relative;
+  border-radius:8px 8px 46px 46px/8px 8px 58px 58px;
+  background:
+    repeating-linear-gradient(48deg,rgba(90,45,20,.28) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-48deg,rgba(90,45,20,.20) 0 2px,transparent 2px 7px),
+    linear-gradient(#c47a4a,#9c552f 70%,#7d3f1e);
+  border:2px solid #6e3418;border-top:7px solid #5f2c14;
+  box-shadow:inset 0 10px 12px rgba(255,220,180,.35),var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.45rem;font-weight:700;color:#fff3df;
+  text-shadow:0 1px 3px rgba(60,25,5,.8)}
+.dish-art .steam{position:absolute;top:-14px;left:50%;width:6px;height:16px;margin-left:-3px;border-radius:99px;
+  background:linear-gradient(to top,transparent,var(--sub));opacity:.55;animation:smokeUp 2.6s ease-out infinite}
+.part-art{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.25rem;font-weight:700;color:#fff8ee;flex:none}
+.count-big{font-size:1.5rem;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.loglist{margin:0;padding-left:1.2em}
+.loglist li{margin:5px 0}
+.knowledge{border-left:5px solid var(--gold)}
+details{margin-top:10px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:#3a2a1c;color:#fdf3e2;padding:12px 20px;border-radius:14px;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.35s;z-index:60;
+  max-width:min(92vw,520px);text-align:center;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-back{position:fixed;inset:0;background:rgba(30,20,12,.55);z-index:50;display:none;
+  align-items:center;justify-content:center;padding:18px}
+.modal-back.show{display:flex}
+.modal{background:var(--panel);border-radius:18px;padding:22px;max-width:480px;width:100%;
+  box-shadow:0 12px 40px rgba(0,0,0,.4);max-height:86vh;overflow:auto}
+.modal h2{margin-top:0}
+.nextday{width:100%;font-size:1.12rem;padding:16px;margin-top:16px}
+.howto li{margin:7px 0}
+footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
+
+/* ===== story / quest ===== */
+.quest-strip{margin-top:12px;background:var(--panel);border:2px solid var(--moss);border-radius:var(--radius);
+  padding:12px 16px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.quest-strip.ready{border-color:var(--gold);background:linear-gradient(120deg,var(--panel),var(--panel2))}
+.quest-strip .qtitle{font-weight:800}
+.story-path{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.path-node{flex:1 1 76px;max-width:120px;text-align:center;padding:8px 4px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--panel2);font-size:.78rem;font-weight:700;color:var(--sub)}
+.path-node .dot{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto 4px;
+  border-radius:50%;background:var(--panel);border:2px solid var(--line);font-size:.95rem;color:var(--ink);
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.path-node.done{color:var(--moss2);border-color:var(--moss)}
+.path-node.done .dot{background:var(--moss);border-color:var(--moss);color:#fff8ee}
+.path-node.now{color:var(--clay2);border-color:var(--clay);background:var(--panel)}
+.path-node.now .dot{border-color:var(--clay);color:var(--clay2);animation:bob 2.2s ease-in-out infinite}
+.scene{border-radius:16px;padding:20px 18px;color:#fdf3e2;position:relative;overflow:hidden;margin-top:12px}
+.scene .big-kanji{position:absolute;right:6px;top:-26px;font-size:7.5rem;line-height:1;opacity:.22;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;pointer-events:none}
+.scene h3{margin:4px 0 2px;font-size:1.45rem;color:#fdf3e2;position:relative}
+.scene p{margin:2px 0;position:relative}
+.scene .tag{background:rgba(43,28,18,.45);border-color:rgba(253,243,226,.55);color:#fdf3e2}
+.dialogue{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.line{display:flex;gap:10px;align-items:flex-start;max-width:92%}
+.line.me{align-self:flex-end;flex-direction:row-reverse}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff8ee;font-weight:700;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;border:2px solid var(--line)}
+.bubble{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:9px 13px}
+.line.me .bubble{background:var(--panel);border-color:var(--clay)}
+.bubble .who{font-size:.8rem;font-weight:800;color:var(--sub)}
+.objective{margin-top:16px;border:2px dashed var(--gold);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.objective h3{margin:0 0 4px}
+.qbar{height:14px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--gold));border-radius:99px;transition:width .5s}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.choice-grid button{height:auto;text-align:left;padding:14px 16px;line-height:1.55}
+.choice-grid button small{display:block;font-weight:600;opacity:.92;margin-top:3px}
+.memory-item{border-bottom:1px solid var(--line);padding:10px 0}
+.memory-item:last-child{border-bottom:0}
+.side-done{opacity:.72}
+
+
+/* ===== regional learning ===== */
+.region-hero{background:linear-gradient(135deg,var(--panel),var(--panel2));border:2px solid var(--river)}
+.kenbun-badge{display:inline-flex;align-items:center;gap:6px;background:var(--river);color:#fff8ee;
+  border-radius:99px;padding:4px 14px;font-weight:800}
+.region-progress{height:14px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.region-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--river),var(--moss),var(--gold));transition:width .5s}
+.timeline-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.timeline-name{font-weight:800;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;padding-top:8px}
+.timeline-blocks{display:flex;flex-wrap:wrap;gap:6px}
+.period-block{flex:1 1 118px;border-radius:12px;padding:8px 10px;color:#fff8ee;font-size:.86rem;line-height:1.45}
+.period-block b{display:block;font-size:.95rem}
+.period-jomon{background:#8a5a33}.period-yayoi{background:#5c7a3a}.period-other{background:#3e7d8c}
+.period-late{background:#7a5a8c}.period-gusuku{background:#b4552d}.period-none{background:var(--panel2);color:var(--sub);
+  border:1.5px dashed var(--line)}
+.region-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.region-chips button{flex:1 1 118px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.region-chips button[aria-pressed="true"]{background:var(--river);color:#fff8ee;border-color:var(--river)}
+.region-chips button small{display:block;font-weight:600;font-size:.78rem;opacity:.9}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.filter-chips button{min-height:40px;padding:6px 14px;background:var(--panel);color:var(--ink);
+  border:1.5px solid var(--line);box-shadow:none;font-size:.9rem}
+.filter-chips button[aria-pressed="true"]{background:var(--moss);color:#fff8ee;border-color:var(--moss)}
+.region-head{border-radius:16px;padding:18px;color:#fdf3e2;position:relative;overflow:hidden;margin-top:12px}
+.region-head .big-kanji{position:absolute;right:8px;top:-24px;font-size:6.5rem;line-height:1;opacity:.22;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;pointer-events:none}
+.region-head h3{margin:2px 0 4px;font-size:1.5rem;color:#fdf3e2;position:relative}
+.region-head p{position:relative;margin:4px 0}
+.region-head .tag{background:rgba(43,28,18,.45);border-color:rgba(253,243,226,.55);color:#fdf3e2}
+.learn-card{border-top:5px solid var(--river)}
+.learn-card .maniak{background:var(--panel);border:1.5px dashed var(--gold);border-radius:12px;padding:9px 12px;margin-top:10px}
+.learn-card .maniak b{color:var(--clay2)}
+.learn-card .caveat{color:var(--sub);font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.source-link{font-size:.88rem}
+.quiz-box{border:2px dashed var(--gold);border-radius:14px;padding:14px 16px;background:var(--panel);margin-top:14px}
+.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.quiz-options button{height:auto;text-align:left;line-height:1.5}
+.compare-row{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.compare-row:last-child{border-bottom:0}
+.compare-row b{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.traveler{border:2px solid var(--gold);background:linear-gradient(120deg,var(--panel),var(--panel2))}
+@media (max-width:560px){
+  .timeline-row{grid-template-columns:1fr;gap:4px}
+  .compare-row{grid-template-columns:1fr;gap:2px}
+  .period-block{flex-basis:calc(50% - 6px)}
+}
+
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .stat{font-size:.88rem}
+  .repbar{width:52px}
+  .hero .caption{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<div class="statusbar" role="region" aria-label="村のようす">
+  <div class="inner" id="statusInner"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero" id="hero" data-season="春" role="img"
+       aria-label="博物館の復元模型をもとに描いた縄文の村。土葺き・茅葺き・樹皮葺きの竪穴式住居と高床の蔵、炉で煮炊きする縄文の深鉢と火焔型土器、焼石の蒸し穴、木の弓と石の矢じりで狙う狩人と小さな猟犬、森の縁のシカ、枝葉で隠した陥し穴、栗やクルミの落葉広葉樹の森と川が描かれています。">
+    <svg viewBox="0 0 800 454" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="cord" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+          <path d="M0 4.5 H9" stroke="#6e3418" stroke-width="2" stroke-dasharray="4 3" opacity=".55"/>
+        </pattern>
+        <pattern id="thatchP" width="7" height="26" patternUnits="userSpaceOnUse">
+          <path d="M2 0 V26 M5 0 V26" stroke="#7d5a28" stroke-width="1.6" opacity=".5"/>
+        </pattern>
+      </defs>
+      <rect class="sky" x="0" y="0" width="800" height="454"/>
+      <rect x="0" y="0" width="800" height="240" fill="url(#skyG)"/>
+      <circle cx="716" cy="54" r="27" fill="#f6c453" opacity=".9"/>
+      <g class="cloud" fill="#ffffff" opacity=".85">
+        <ellipse cx="138" cy="50" rx="50" ry="15"/><ellipse cx="174" cy="40" rx="34" ry="13"/>
+      </g>
+      <g class="cloud" fill="#ffffff" opacity=".65" style="animation-delay:-4s">
+        <ellipse cx="452" cy="38" rx="42" ry="13"/><ellipse cx="482" cy="30" rx="28" ry="11"/>
+      </g>
+      <!-- deciduous broadleaf forest: chestnut / oak / walnut / horse-chestnut -->
+      <path class="hill" d="M0 218 Q150 128 320 186 T640 168 T800 196 V430 H0 Z" opacity=".55"/>
+      <g stroke="#5d4226" stroke-width="7" stroke-linecap="round">
+        <path d="M52 252 V196 M118 258 V206 M676 254 V198 M742 260 V210 M612 246 V204"/>
+      </g>
+      <g class="tree">
+        <circle cx="52" cy="176" r="42"/><circle cx="92" cy="194" r="30"/><circle cx="118" cy="188" r="34"/>
+        <circle cx="676" cy="178" r="40"/><circle cx="716" cy="196" r="30"/><circle cx="744" cy="192" r="32"/>
+        <circle cx="612" cy="186" r="28"/><circle cx="24" cy="202" r="28"/>
+      </g>
+      <g fill="#000" opacity=".12">
+        <circle cx="66" cy="190" r="26"/><circle cx="690" cy="192" r="24"/><circle cx="126" cy="200" r="20"/>
+      </g>
+      <g fill="#e9d9a8" opacity=".85">
+        <circle cx="44" cy="164" r="3"/><circle cx="78" cy="182" r="3"/><circle cx="660" cy="166" r="3"/>
+        <circle cx="700" cy="184" r="3"/><circle cx="110" cy="176" r="3"/><circle cx="736" cy="180" r="3"/>
+      </g>
+      <rect class="ground" x="0" y="252" width="800" height="202"/>
+      <ellipse cx="400" cy="306" rx="330" ry="58" fill="#c9a86f" opacity=".55"/>
+      <ellipse cx="400" cy="306" rx="250" ry="42" fill="#b8935a" opacity=".4"/>
+
+      <!-- 土葺き earth-covered pit house (left) -->
+      <g>
+        <path d="M118 292 Q128 226 196 214 Q264 226 274 292 Z" fill="#8a6b48"/>
+        <path d="M118 292 Q128 226 196 214 Q264 226 274 292" fill="none" stroke="#6d5233" stroke-width="5"/>
+        <g stroke="#5c7a3a" stroke-width="3" stroke-linecap="round">
+          <path d="M158 232 q-3 -12 -9 -16 M168 228 q0 -13 5 -19 M226 230 q3 -12 10 -16 M214 226 q-1 -13 -7 -18"/>
+        </g>
+        <path d="M180 292 v-34 q16 -13 32 0 v34 Z" fill="#3a2817"/>
+        <g><rect x="158" y="188" width="76" height="19" rx="9" fill="rgba(43,28,18,.78)"/>
+        <text class="lbl" x="196" y="202" text-anchor="middle">土葺き</text></g>
+      </g>
+
+      <!-- 茅葺き thatched pit house (centre, main) -->
+      <g>
+        <circle class="smoke" cx="404" cy="150" r="8" fill="#fff" opacity=".75"/>
+        <circle class="smoke s2" cx="412" cy="146" r="11" fill="#fff" opacity=".6"/>
+        <circle class="smoke s3" cx="396" cy="152" r="6" fill="#fff" opacity=".75"/>
+        <path d="M292 296 L400 158 L508 296 Z" fill="#b98d4e"/>
+        <path d="M292 296 L400 158 L508 296 Z" fill="url(#thatchP)"/>
+        <path d="M400 158 L508 296 L458 296 L400 202 Z" fill="#000" opacity=".13"/>
+        <path d="M292 296 L400 158 L508 296" fill="none" stroke="#7d5a28" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M352 296 v-44 q48 -34 96 0 v44 Z" fill="#4a3320" opacity=".28"/>
+        <path d="M378 296 v-40 q22 -17 44 0 v40 Z" fill="#332211"/>
+        <g stroke="#8a6a35" stroke-width="4" stroke-linecap="round">
+          <path d="M330 262 L356 214 M470 262 L444 214"/>
+        </g>
+        <g><rect x="312" y="196" width="76" height="19" rx="9" fill="rgba(43,28,18,.78)"/>
+        <text class="lbl" x="350" y="210" text-anchor="middle">茅葺き</text></g>
+      </g>
+
+      <!-- 樹皮葺き bark-covered pit house (right) -->
+      <g>
+        <path d="M540 294 L606 196 L672 294 Z" fill="#9a7a58"/>
+        <g stroke="#6d5233" stroke-width="3">
+          <path d="M572 294 L606 196 M606 294 V196 M640 294 L606 196"/>
+          <path d="M558 266 H654 M576 238 H636 M592 216 H620"/>
+        </g>
+        <path d="M540 294 L606 196 L672 294" fill="none" stroke="#5d4226" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M592 294 v-30 q14 -11 28 0 v30 Z" fill="#3a2817"/>
+        <g><rect x="568" y="170" width="76" height="19" rx="9" fill="rgba(43,28,18,.78)"/>
+        <text class="lbl" x="606" y="184" text-anchor="middle">樹皮葺き</text></g>
+      </g>
+
+      <!-- raised-floor storehouse -->
+      <g>
+        <g stroke="#6d4a2a" stroke-width="7" stroke-linecap="round">
+          <path d="M700 300 V252 M736 300 V252 M718 304 V256"/>
+        </g>
+        <rect x="688" y="226" width="62" height="30" fill="#a8845c"/>
+        <g stroke="#7d5f3a" stroke-width="2.5"><path d="M688 236 H750 M688 246 H750"/></g>
+        <path d="M680 228 L719 196 L758 228 Z" fill="#b98d4e"/>
+        <path d="M680 228 L719 196 L758 228 Z" fill="url(#thatchP)"/>
+        <g><rect x="682" y="170" width="76" height="19" rx="9" fill="rgba(43,28,18,.78)"/>
+        <text class="lbl" x="720" y="184" text-anchor="middle">高床の蔵</text></g>
+      </g>
+
+      <!-- hunter with wooden bow + small long-muzzled dog (Hyogo diorama) -->
+      <g>
+        <ellipse cx="112" cy="376" rx="52" ry="8" fill="#000" opacity=".15"/>
+        <path d="M96 376 L104 330 M126 376 L120 332" stroke="#8a5a3a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M88 338 Q92 298 112 292 Q132 298 136 338 L124 344 H100 Z" fill="#c9b18a"/>
+        <g stroke="#a68d5f" stroke-width="2"><path d="M92 312 H132 M90 324 H134 M94 300 H130"/></g>
+        <path d="M92 338 H132" stroke="#7a5230" stroke-width="5"/>
+        <circle cx="112" cy="280" r="14" fill="#c98d5f"/>
+        <path d="M98 276 Q100 260 114 261 Q128 263 126 278 Q118 268 106 270 Q99 272 98 276Z" fill="#2e2118"/>
+        <circle cx="97" cy="284" r="4.5" fill="none" stroke="#e8dcc2" stroke-width="2.5"/>
+        <path d="M112 296 q3 8 0 13" fill="none" stroke="#3f7a5a" stroke-width="4" stroke-linecap="round"/>
+        <g class="bowarm">
+          <path d="M126 304 L158 296" stroke="#c98d5f" stroke-width="9" stroke-linecap="round"/>
+          <path d="M104 306 L140 318" stroke="#c98d5f" stroke-width="9" stroke-linecap="round"/>
+          <path d="M164 252 Q186 296 164 342" fill="none" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/>
+          <path d="M164 252 L140 318 L164 342" fill="none" stroke="#e8dcc2" stroke-width="2"/>
+          <path d="M140 318 L196 306" stroke="#a8763e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M196 306 l14 -3 -8 9 Z" fill="#3a3a3a"/>
+        </g>
+        <!-- dog -->
+        <ellipse cx="196" cy="362" rx="30" ry="15" fill="#7d6a55"/><ellipse cx="214" cy="366" rx="12" ry="9" fill="#e8dcc2"/>
+        <path d="M218 354 L240 344 L246 352 L226 364 Z" fill="#7d6a55"/>
+        <ellipse cx="244" cy="348" rx="13" ry="6.5" fill="#8d7a62" transform="rotate(18 244 348)"/>
+        <path d="M232 340 l-3 -12 10 7 Z" fill="#8a5f3a"/>
+        <circle cx="247" cy="346" r="2" fill="#241a10"/>
+        <path class="dogtail" d="M170 352 Q156 340 152 328" fill="none" stroke="#8a5f3a" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#8a5f3a" stroke-width="6" stroke-linecap="round"><path d="M182 372 V386 M206 372 V386"/></g>
+      </g>
+
+      <!-- central hearth: cord-marked deep bowl boiling -->
+      <g>
+        <ellipse cx="400" cy="378" rx="86" ry="13" fill="#000" opacity=".16"/>
+        <g fill="#8d8578"><circle cx="344" cy="370" r="10"/><circle cx="366" cy="378" r="9"/><circle cx="434" cy="378" r="9"/><circle cx="456" cy="370" r="10"/></g>
+        <path class="flame" d="M400 330 Q380 356 390 372 Q400 382 410 372 Q420 356 400 330Z" fill="#e8842c"/>
+        <path class="flame" d="M400 348 Q390 362 395 371 Q400 377 405 371 Q410 362 400 348Z" fill="#f6c453"/>
+        <g stroke="#6d4a2a" stroke-width="7" stroke-linecap="round"><path d="M362 380 L438 368 M362 368 L438 380"/></g>
+        <circle class="smoke" cx="400" cy="316" r="7" fill="#fff" opacity=".8"/>
+        <circle class="smoke s2" cx="408" cy="314" r="9" fill="#fff" opacity=".65"/>
+        <path d="M366 322 h68 l-7 38 q-27 14 -54 0 Z" fill="#a85a33"/>
+        <path d="M366 322 h68 l-7 38 q-27 14 -54 0 Z" fill="url(#cord)"/>
+        <ellipse cx="400" cy="322" rx="34" ry="7" fill="#7d3f1e"/>
+        <ellipse cx="400" cy="321" rx="28" ry="5" fill="#d9a75e"/>
+        <g class="stirarm"><path d="M414 326 L444 306" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round"/></g>
+        <text class="lbl" x="400" y="402" text-anchor="middle"><tspan fill="#4a3320">縄文の深鉢で煮炊き</tspan></text>
+      </g>
+
+      <!-- cook in angin, ear ornament + magatama -->
+      <g>
+        <path d="M452 378 L458 336 M478 378 L472 338" stroke="#8a5a3a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M444 344 Q448 306 465 301 Q482 306 486 344 L476 350 H454 Z" fill="#d3bd97"/>
+        <g stroke="#b09a6e" stroke-width="2"><path d="M448 320 H482 M446 332 H484"/></g>
+        <path d="M446 344 H484" stroke="#7a5230" stroke-width="5"/>
+        <circle cx="465" cy="289" r="13" fill="#c98d5f"/>
+        <path d="M452 285 Q454 270 467 271 Q479 273 478 287 Q470 278 459 280 Q453 282 452 285Z" fill="#2e2118"/>
+        <circle cx="479" cy="293" r="4" fill="none" stroke="#e8dcc2" stroke-width="2.5"/>
+        <path d="M465 304 q4 8 0 13 q-5 -4 -2 -10 q1 -4 4 -3Z" fill="#3f7a5a"/>
+        <path d="M452 314 L430 326" stroke="#c98d5f" stroke-width="8" stroke-linecap="round"/>
+      </g>
+
+      <!-- flame-style pottery: special vessel, 4 flame projections, spiral lines, no cord-marking -->
+      <g>
+        <ellipse cx="528" cy="380" rx="34" ry="7" fill="#000" opacity=".15"/>
+        <path d="M506 378 q-4 -34 6 -48 h32 q10 14 6 48 q-22 9 -44 0Z" fill="#9c552f"/>
+        <g fill="none" stroke="#6e3418" stroke-width="3">
+          <path d="M508 350 q10 -8 20 0 q10 8 20 0 M508 363 q10 -8 20 0 q10 8 20 0 M512 338 q8 -6 16 0 q8 6 16 0"/>
+        </g>
+        <g fill="#a85a33" stroke="#6e3418" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M508 332 q-8 -22 4 -34 q4 14 8 20 q-4 10 -12 14Z"/>
+          <path d="M522 330 q-3 -26 8 -38 q5 16 4 26 q-4 9 -12 12Z"/>
+          <path d="M538 330 q4 -24 16 -32 q1 16 -4 24 q-6 7 -12 8Z"/>
+          <path d="M512 334 q-14 -12 -12 -26 q10 8 14 14 q2 8 -2 12Z"/>
+        </g>
+        <text class="lbl" x="528" y="402" text-anchor="middle"><tspan fill="#4a3320">火焔型土器</tspan></text>
+      </g>
+
+      <!-- stone-steaming pit -->
+      <g>
+        <ellipse cx="306" cy="382" rx="42" ry="11" fill="#6d5233"/>
+        <g fill="#9a938a"><circle cx="282" cy="378" r="9"/><circle cx="300" cy="374" r="10"/><circle cx="320" cy="376" r="9"/><circle cx="334" cy="381" r="8"/><circle cx="292" cy="385" r="8"/><circle cx="314" cy="386" r="8"/></g>
+        <g stroke="#5d574e" stroke-width="1.8"><path d="M296 370 l7 7 M318 371 l-6 8 M284 375 l6 5"/></g>
+        <circle class="smoke" cx="306" cy="358" r="6" fill="#fff" opacity=".7"/>
+        <text class="lbl" x="306" y="406" text-anchor="middle"><tspan fill="#4a3320">焼石の蒸し穴</tspan></text>
+      </g>
+
+      <!-- sika deer at forest edge -->
+      <g class="deer">
+        <ellipse cx="676" cy="386" rx="54" ry="8" fill="#000" opacity=".15"/>
+        <g stroke="#96663a" stroke-width="8" stroke-linecap="round"><path d="M640 352 V384 M656 354 V384 M694 354 V384 M708 350 V384"/></g>
+        <ellipse cx="674" cy="338" rx="46" ry="25" fill="#a8764e"/>
+        <ellipse cx="674" cy="346" rx="38" ry="16" fill="#c09a6e" opacity=".7"/>
+        <g fill="#f2e4c8"><circle cx="652" cy="330" r="3.4"/><circle cx="672" cy="340" r="3"/><circle cx="690" cy="328" r="3.2"/><circle cx="662" cy="348" r="2.6"/><circle cx="698" cy="344" r="2.6"/></g>
+        <path d="M636 330 q-12 4 -14 14 q10 2 16 -4Z" fill="#f2e4c8"/>
+        <g class="deerhead">
+          <path d="M706 326 L730 292 L744 300 L724 338 Z" fill="#a8764e"/>
+          <ellipse cx="742" cy="294" rx="17" ry="10" fill="#b98a5e" transform="rotate(28 742 294)"/>
+          <ellipse cx="754" cy="302" rx="6" ry="4.5" fill="#5d4226" transform="rotate(28 754 302)"/>
+          <circle cx="740" cy="290" r="2.6" fill="#241a10"/>
+          <path d="M728 284 l-12 -8 3 14 Z M738 280 l-4 -14 11 9 Z" fill="#c09a6e"/>
+          <g fill="none" stroke="#7a5a38" stroke-width="4" stroke-linecap="round">
+            <path d="M732 282 q-10 -26 -28 -36 M732 282 q0 -30 12 -44"/>
+            <path d="M716 258 q-14 -2 -22 -12 M740 250 q12 -8 24 -7"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- covered pit trap at forest edge -->
+      <g>
+        <ellipse cx="586" cy="392" rx="40" ry="9" fill="#5d4226"/>
+        <g stroke="#7a5a38" stroke-width="4" stroke-linecap="round">
+          <path d="M556 390 L616 386 M562 396 L610 384 M570 384 L602 396"/>
+        </g>
+        <g fill="#5c7a3a"><ellipse cx="572" cy="388" rx="12" ry="5"/><ellipse cx="600" cy="390" rx="13" ry="5"/><ellipse cx="586" cy="384" rx="11" ry="4.5"/></g>
+        <text class="lbl" x="586" y="416" text-anchor="middle"><tspan fill="#4a3320">陥し穴（枝葉で隠す）</tspan></text>
+      </g>
+
+      <!-- river -->
+      <path d="M0 432 Q220 416 440 430 T800 426 V454 H0 Z" fill="#7db8c9" opacity=".92"/>
+      <path class="riverline" d="M8 440 Q230 428 450 438 T792 434" fill="none" stroke="#eaf7fb" stroke-width="3.5" stroke-linecap="round"/>
+
+      <g class="blossom" fill="#f6c6d8">
+        <circle class="falldot" cx="240" cy="120" r="5"/><circle class="falldot d2" cx="330" cy="96" r="4"/>
+        <circle class="falldot d3" cx="540" cy="110" r="5"/><circle class="falldot d4" cx="430" cy="86" r="4"/>
+      </g>
+      <g class="leaves" fill="#d97a2e">
+        <ellipse class="falldot" cx="250" cy="118" rx="7" ry="4"/><ellipse class="falldot d2" cx="520" cy="100" rx="7" ry="4"/>
+        <ellipse class="falldot d3" cx="400" cy="90" rx="6" ry="3.5"/><ellipse class="falldot d4" cx="620" cy="130" rx="7" ry="4"/>
+      </g>
+      <g class="snowdots" fill="#ffffff">
+        <circle class="falldot" cx="180" cy="90" r="4"/><circle class="falldot d2" cx="320" cy="70" r="3.4"/>
+        <circle class="falldot d3" cx="470" cy="96" r="4"/><circle class="falldot d4" cx="600" cy="76" r="3.4"/>
+        <circle class="falldot d2" cx="720" cy="110" r="4"/><circle class="falldot d3" cx="90" cy="130" r="3.4"/>
+      </g>
+    </svg>
+    <div class="caption" id="heroCaption">博物館の復元模型をもとに描いた縄文の村</div>
+  </div>
+
+  <details class="restore">
+    <summary>復元の根拠 ― 博物館の展示から描いています</summary>
+    <p class="muted">上の絵は、想像の「茅葺き小屋と炎の土器」ではなく、博物館や遺跡で実際に展示されている復元住居・復元模型・ジオラマを組み合わせて描いています。季節で空と森の色、舞うものが変わります。</p>
+    <div class="grid">
+      <div class="item"><h3>住居 ― 屋根は3種類</h3>
+        <p>三内丸山遺跡（青森）では竪穴建物15棟が復元され、屋根は<strong>土葺き・茅葺き・樹皮葺きが各5棟</strong>ずつ作り分けられています。家は直径約4mほどで床を掘り下げ、中央に炉があります。食料を湿気や獣から守る<strong>高床の蔵</strong>も並べました。多摩の「縄文の村」では、6,500年前・5,000年前・4,500年前の家が実寸で復元されています。</p>
+        <p><a href="https://sannaimaruyama.pref.aomori.jp/" target="_blank" rel="noopener">三内丸山遺跡 公式サイト</a>／<a href="https://www.tef.or.jp/5614ac90e92e2258b8d7456e295bbf80.pdf" target="_blank" rel="noopener">東京都立埋蔵文化財調査センター「縄文の村」</a></p></div>
+      <div class="item"><h3>土器 ― ふだんは深鉢、火焔型は特別</h3>
+        <p>煮炊きの基本は縄の文様がついた赤茶色の<strong>深鉢</strong>で、炉で煮るのが中心でした。あわせて、熱した石で蒸す<strong>焼石の蒸し穴</strong>も描いています。<strong>火焔型土器</strong>は約5,000年前の深鉢で、炎のような4つの突起と渦・S字の隆起線を持ち、縄文がありません。内側に焦げが残り実際に煮炊きに使われましたが、数が少なく飾りが豪華なため、この店では祭りや特別な日の器として扱います。</p>
+        <p><a href="https://www.city.tokamachi.lg.jp/kanko_bunka_sports/rekishi_bunka/shiteibunkazai/3574.html" target="_blank" rel="noopener">十日町市 笹山遺跡出土深鉢形土器（国宝）</a></p></div>
+      <div class="item"><h3>狩り ― 木の弓・石の矢じり・猟犬・陥し穴</h3>
+        <p>兵庫県立考古博物館のジオラマでは、親子が<strong>犬と一緒に</strong>シカを狙います。弓は遺跡に生えるイヌガヤ、矢は若いカシの軸に小さなサヌカイトの<strong>石鏃（せきぞく）</strong>。縄文の犬は今より小さく、鼻先が長い姿です。森の縁には、底に杭を立て枝葉で隠した<strong>陥し穴</strong>を列にして仕掛けました。</p>
+        <p><a href="https://www.hyogo-koukohaku.jp/modules/guidance/index.php?action=PageView&amp;parent_category_id=3&amp;language=ja&amp;number=10" target="_blank" rel="noopener">兵庫県立考古博物館 縄文の狩り</a></p></div>
+      <div class="item"><h3>衣服と森 ― アンギンと落葉広葉樹</h3>
+        <p>服はカラムシなどの植物繊維を編んだ<strong>アンギン（編布）</strong>の、袖のない簡単な形に、耳飾りと勾玉を添えました。森は針葉樹ではなく、栗・コナラ・クルミ・トチノキなどの<strong>落葉広葉樹</strong>です。春は山菜、夏は川魚、秋は木の実とサケ、冬は蓄えとシカ・イノシシの狩りが中心になります。</p>
+        <p><a href="https://online.bunka.go.jp/heritages/detail/37491" target="_blank" rel="noopener">文化遺産オンライン 縄文時代衣服（復元）</a>／<a href="https://www.rekihaku.ac.jp/exhibitions/room1/" target="_blank" rel="noopener">国立歴史民俗博物館 第1展示室</a></p></div>
+    </div>
+    <p class="caveat"><b>復元で、確定ではないところ：</b>住居は穴と柱の跡しか残らないため、屋根の形と葺き材は博物館の推定です。衣服も完全な形は残っておらず、袖や丈、色は決まっていません。よく知られた復元衣服の赤い文様は、復元した人が付け加えたものです。だからこの絵でも、服に派手な赤い柄は入れていません。地域や時代によって暮らしは違うので、ここでは北・東の落葉広葉樹の村を一つの姿として描いています。</p>
+  </details>
+
+  <div class="event-banner" id="eventBanner" aria-live="polite"></div>
+  <div class="steps" id="steps"></div>
+  <div class="quest-strip" id="questStrip" aria-live="polite"></div>
+  <div class="result" id="resultBox" aria-live="polite"></div>
+
+  <nav class="tabs" role="tablist" aria-label="画面の切り替え">
+    <button role="tab" data-tab="today" aria-selected="true">今日のお店</button>
+    <button role="tab" data-tab="story" aria-selected="false">物語・クエスト</button>
+    <button role="tab" data-tab="stock" aria-selected="false">在庫とメニュー</button>
+    <button role="tab" data-tab="book" aria-selected="false">レシピ図鑑・学び</button>
+    <button role="tab" data-tab="region" aria-selected="false">地域の学び</button>
+    <button role="tab" data-tab="team" aria-selected="false">仲間と技術</button>
+    <button role="tab" data-tab="record" aria-selected="false">記録と設定</button>
+  </nav>
+
+  <section class="tabpage active" id="tab-today">
+    <div class="card">
+      <h2>1. 狩りと採集に出る</h2>
+      <p class="muted" id="huntInfo"></p>
+      <div class="grid" id="huntGrid"></div>
+    </div>
+    <div class="card">
+      <h2>2. 料理する</h2>
+      <p class="muted">作った料理はその日のうちに出すのが基本です。干し肉や燻製などの保存食は、翌日以降も残ります。冬に備えて秋に仕込んでおくと安心です。</p>
+      <div class="grid" id="cookGrid"></div>
+    </div>
+    <div class="card">
+      <h2>3. お客さんに料理を出す</h2>
+      <p class="muted">注文どおりの料理を出すと貝貨と評判が上がります。別の料理を出すと、貝貨は少しだけもらえますが評判が下がります。</p>
+      <div class="grid" id="customerGrid"></div>
+    </div>
+    <button class="nextday" id="nextDayBtn">夜になったら ― 次の日へ進む</button>
+  </section>
+
+
+  <section class="tabpage" id="tab-story">
+    <div class="card">
+      <h2>物語 ― 村の名店への道</h2>
+      <p class="muted">開店したばかりのお店が、村のみんなに愛される名店になるまでの物語です。章ごとに村の人と話し、目標を果たして次へ進みましょう。目標は、いつもの狩り・料理・接客で進みます。</p>
+      <div class="story-path" id="storyPath"></div>
+      <div id="storyMain"></div>
+    </div>
+    <div class="card">
+      <h2>村の人からの依頼</h2>
+      <p class="muted">今日だけの頼みごとです。料理や食材を渡すと、貝貨と評判がもらえます。次の日になると、新しい依頼に替わります。</p>
+      <div class="grid" id="sideQuestGrid"></div>
+    </div>
+    <div class="card">
+      <h2>村の記憶</h2>
+      <p class="muted">これまでに歩んだ章と、そのときの選択が残ります。</p>
+      <div id="storyMemory"></div>
+    </div>
+  </section>
+
+  <section class="tabpage" id="tab-stock">
+    <div class="card">
+      <h2>在庫（食材と部位）</h2>
+      <p class="muted">角や皮は料理には使えませんが、村の人と交換して貝貨にできます。「交易」の技術を覚えると、遠くの村とも取引できて高く売れます。</p>
+      <div class="grid" id="stockGrid"></div>
+    </div>
+    <div class="card">
+      <h2>作り置きの料理</h2>
+      <div class="grid" id="dishGrid"></div>
+    </div>
+    <div class="card">
+      <h2>今日のメニュー（最大5品）</h2>
+      <p class="muted">メニューに入れた料理は、お客さんが注文しやすくなります。季節や在庫に合わせて選びましょう。</p>
+      <div class="grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="tabpage" id="tab-book">
+    <div class="card">
+      <h2>レシピ図鑑</h2>
+      <p class="muted" id="recipeProgress"></p>
+      <div class="grid" id="recipeGrid"></div>
+    </div>
+    <div class="card">
+      <h2>縄文の学び</h2>
+      <p class="muted">お店を営むうちに、縄文の暮らしの知恵が少しずつ集まります。</p>
+      <div class="grid" id="knowledgeGrid"></div>
+      <p style="margin-top:14px"><button class="river" data-goto-tab="region">地域の学びへ ― 北海道に弥生時代がない話から</button></p>
+    </div>
+  </section>
+
+
+  <section class="tabpage" id="tab-region">
+    <div class="card region-hero">
+      <h2>地域の学び ― 「弥生時代」は日本に一つじゃない</h2>
+      <p>北海道には弥生時代がありません。稲作は津軽海峡を渡らず、縄文のあとは<strong>続縄文文化</strong>、そして<strong>擦文文化</strong>へ進みました。沖縄・奄美にも本土と同じ弥生時代はなく、<strong>貝塚時代</strong>から<strong>グスク時代</strong>へ進みます。九州で始まった稲作が東へ広がる速さも、地域ごとにまるで違いました。</p>
+      <p>ここでは7つの地域を北から南へたどり、時代の名前・土器・食べもの・住まい・遺跡・博物館のマニアックな知識を、カードでどんどん吸収できます。狩り・採集、注文どおりの接客、依頼や物語を果たすと<strong>見聞（けんぶん）</strong>が貯まり、見聞を使って地域のカードを順に開けます。地域を全部開けると報酬と「地域の試し」（クイズ）が待っています。</p>
+      <div id="regionSummary"></div>
+    </div>
+
+    <div class="card traveler">
+      <h2>今日の旅人の話</h2>
+      <div id="travelerBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>列島の時代くらべ</h2>
+      <p class="muted">地域ごとに、時代の名前と進み方が違います。下の帯は模式図で、長さは年代の長さに比例していません。縄文時代のおおよその年代も資料によって幅があり、地域ごとの終わり方も違います。</p>
+      <div id="regionTimeline"></div>
+    </div>
+
+    <div class="card">
+      <h2>地域を選んで吸収する</h2>
+      <p class="muted">気になる地域からで大丈夫です。カードは上から順に開きます。テーマで絞ったり、言葉で探したりもできます。</p>
+      <div class="region-chips" id="regionChips" role="group" aria-label="地域を選ぶ"></div>
+      <div class="row" style="margin-top:14px">
+        <label for="regionSearch"><b>言葉で探す</b></label>
+        <input type="text" id="regionSearch" placeholder="例：土偶、貝塚、稲、博物館" aria-label="地域の知識を言葉で探す">
+      </div>
+      <div class="filter-chips" id="regionFilters" role="group" aria-label="テーマで絞る"></div>
+      <div id="regionDetail"></div>
+    </div>
+
+    <div class="card">
+      <h2>稲作はいつ、どこへ届いたか</h2>
+      <p class="muted">水田稲作の広がりは一斉ではありませんでした。とくに九州での始まりの年代は、昔の教科書の「紀元前300年ごろ」から、放射性炭素年代測定（AMS）で「紀元前10世紀ごろ」へ早まったという説が出て、今も議論が続いています。ここでは「紀元前1000〜800年ごろ（長い年代観・議論中）」として扱い、単年の断定はしません。</p>
+      <div id="riceCompare"></div>
+      <p class="source-link">出典：<a href="https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352" target="_blank" rel="noopener">藤尾慎一郎（国立歴史民俗博物館）2021年、穀物栽培の広がりに関する論文</a></p>
+    </div>
+
+    <div class="card">
+      <h2>思い込みをほどく</h2>
+      <p class="muted">縄文・弥生について、よくある思い込みと、資料から言えることを並べました。</p>
+      <div id="misconceptions"></div>
+    </div>
+  </section>
+
+  <section class="tabpage" id="tab-team">
+    <div class="card">
+      <h2>働く仲間</h2>
+      <p class="muted">仲間は毎日少しずつ経験を積み、レベルが上がると得意な仕事が上手くなります。1日の終わりに、レベルに応じた貝貨をお礼として渡します。</p>
+      <div class="grid" id="workerGrid"></div>
+    </div>
+    <div class="card">
+      <h2>仲間を迎える</h2>
+      <p class="muted">村の広場に、仕事を探している人が来ています。貝貨を渡して仲間に誘えます（最大6人）。</p>
+      <div class="grid" id="candidateGrid"></div>
+    </div>
+    <div class="card">
+      <h2>技術を覚える</h2>
+      <p class="muted">貝貨と腕前・評判がそろうと、新しい技術を覚えられます。技術が増えると、獲れるものや作れる料理が広がります。</p>
+      <div class="grid" id="techGrid"></div>
+    </div>
+  </section>
+
+  <section class="tabpage" id="tab-record">
+    <div class="card">
+      <h2>お店の記録</h2>
+      <div id="recordStats"></div>
+      <h3 style="margin-top:18px">最近の出来事</h3>
+      <ul class="loglist" id="logList"></ul>
+    </div>
+    <div class="card">
+      <h2>遊び方</h2>
+      <ol class="howto">
+        <li><b>狩りと採集</b>で、シカの部位や魚・木の実などを手に入れます。罠の腕前・狩りの腕前が上がると、獲れるものが増えます。</li>
+        <li><b>料理</b>で、部位に合ったレシピの料理を作ります。レシピごとに必要な部位が違います。</li>
+        <li><b>お客さん</b>の注文どおりに料理を出すと、貝貨と評判が上がります。評判が上がると来るお客さんが増えます。</li>
+        <li><b>貝貨</b>で仲間を迎えたり、技術を覚えたりできます。土器・保存技術・交易などを覚えると、料理の幅が広がります。</li>
+        <li><b>四季</b>は7日ごとに移り変わります。春は山菜、夏は魚、秋は木の実ときのこが豊富です。冬は獲物が少ないので、秋のうちに干し肉などの保存食を仕込んでおきましょう。</li>
+        <li><b>物語・クエスト</b>では、章ごとの目標（注文どおりに出す、採集する、技術を覚えるなど）を果たすと物語が進み、報酬がもらえます。村の人からの依頼は日替わりです。</li>
+        <li>祭りや悪天候、珍しい客などの<b>出来事</b>が起こる日もあります。上の知らせを見て、その日の作戦を決めましょう。</li>
+        <li><b>地域の学び</b>では、北海道・東北・関東・中部・近畿・九州・沖縄の違いをカードで吸収できます。北海道に弥生時代がないこと、沖縄が貝塚時代からグスク時代へ進むことなど、地域ごとの時代・土器・食べもの・遺跡・博物館が集まります。狩りや注文どおりの接客などで貯まる<b>見聞</b>を使って開け、地域を全部開けるとクイズ「地域の試し」に挑めます。</li>
+      </ol>
+      <p class="muted">このゲームは1つのHTMLファイルだけで動きます。サーバーもログインも要りません。</p>
+    </div>
+    <div class="card">
+      <h2>記録の保存とバックアップ</h2>
+      <p>学習記録（ゲームの進み具合）は<b>このブラウザー内に保存</b>されます。端末やブラウザーを変えると、自動では引き継がれません。大事な記録は、ときどきJSONで書き出して保管してください。別の端末では、そのJSONを読み込むと続きから遊べます。</p>
+      <div class="row">
+        <button id="exportBtn">JSONで書き出す</button>
+        <button class="sub" id="copyBtn">JSONをコピーする</button>
+      </div>
+      <h3 style="margin-top:20px">JSONを読み込む</h3>
+      <p class="muted">ファイルを選ぶか、下の欄にJSONを貼り付けて「読み込む」を押してください。今の記録は上書きされます。</p>
+      <div class="row">
+        <input type="file" id="importFile" accept=".json,application/json" aria-label="JSONファイルを選ぶ">
+      </div>
+      <p><textarea id="importText" placeholder="ここにJSONを貼り付け" aria-label="JSONを貼り付ける欄"></textarea></p>
+      <div class="row">
+        <button class="moss" id="importBtn">貼り付けたJSONを読み込む</button>
+        <button class="sub" id="resetBtn">最初からやり直す</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Jomon GIBIER Restaurant 単体版 ― 縄文の村で、狩って、煮て、もてなす。</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="row" style="margin-top:18px">
+      <button id="modalOk" class="grow">進む</button>
+      <button id="modalCancel" class="sub grow">やめる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= data ================= */
+var SEASONS=["春","夏","秋","冬"];
+var SEASON_DAYS=7;
+var PARTS={
+  momo:{name:"シカのモモ",kanji:"腿",color:"#b4552d",desc:"焼肉や干し肉に。量が取れる基本の部位。",sell:6},
+  loin:{name:"シカのロース",kanji:"背",color:"#c46a24",desc:"やわらかくて人気。串焼きや燻製に。",sell:8},
+  liver:{name:"シカのレバー",kanji:"肝",color:"#8f3f1e",desc:"滋養があると喜ばれる。焼いて出す。",sell:7},
+  shank:{name:"シカのスネ",kanji:"脛",color:"#96662f",desc:"固いが、土器でじっくり煮込むと絶品。",sell:5},
+  rib:{name:"シカの肋（あばら）",kanji:"肋",color:"#a85a33",desc:"骨からよい出汁が出る。スープ向き。",sell:6},
+  horn:{name:"シカの角",kanji:"角",color:"#7a6250",desc:"道具や飾りになる。交換して貝貨にできる。",sell:14},
+  hide:{name:"シカの皮",kanji:"皮",color:"#8a6a45",desc:"衣や袋になる。交換して貝貨にできる。",sell:11},
+  boar:{name:"イノシシ肉",kanji:"猪",color:"#6d4a2f",desc:"脂がのって濃厚。鍋にすると大人気。",sell:10},
+  rabbit:{name:"ウサギ肉",kanji:"兎",color:"#9c7a56",desc:"あっさりした味。子どもたちに人気。",sell:7},
+  fish:{name:"川魚",kanji:"魚",color:"#3e7d8c",desc:"川で獲れる。焼くと香ばしい。",sell:5},
+  shellfish:{name:"貝",kanji:"貝",color:"#5b7d9e",desc:"貝塚に積もるほど集まる。汁物に。",sell:4},
+  nuts:{name:"木の実",kanji:"実",color:"#7a5a24",desc:"どんぐりやクルミ。すりつぶして餅に。",sell:4},
+  greens:{name:"山菜",kanji:"菜",color:"#5c7a3a",desc:"春の恵み。さっと和えて出す。",sell:4},
+  mushroom:{name:"きのこ",kanji:"茸",color:"#a0522d",desc:"秋の山の幸。汁物にすると香りが立つ。",sell:5}
+};
+var RECIPES=[
+ {id:"yakinku",name:"シカの焼肉",kanji:"焼",needs:{momo:1},price:13,rep:1,desc:"焼石の蒸し穴で蒸し焼きにする、村の定番。最初の一品。"},
+ {id:"kushiyaki",name:"ロースの串焼き",kanji:"串",needs:{loin:1},price:17,rep:1,desc:"木の串に刺して炉端であぶる。香ばしさが自慢。"},
+ {id:"liverYaki",name:"レバー焼き",kanji:"肝",needs:{liver:1},price:15,rep:1,desc:"元気が出ると、狩人たちに人気。"},
+ {id:"sansai",name:"山菜の和え物",kanji:"菜",needs:{greens:1},price:11,rep:1,desc:"春の山菜をさっと和える。季節の味。",needPart:"greens"},
+ {id:"yakizakana",name:"川魚の塩なし焼き",kanji:"魚",needs:{fish:1},price:16,rep:1,desc:"川魚を丸ごと焼く。夏に注文が増える。",needPart:"fish"},
+ {id:"nikomi",name:"スネの煮込み",kanji:"煮",needs:{shank:1},price:24,rep:2,desc:"縄文の深鉢でじっくり煮込む。固いスネもやわらかくなる。",needTech:"doki"},
+ {id:"soup",name:"肋のスープ",kanji:"汁",needs:{rib:1},price:26,rep:2,desc:"骨の出汁がしみる、深鉢で煮るならではの一品。",needTech:"doki",needPart:"rib"},
+ {id:"kaijiru",name:"貝汁",kanji:"貝",needs:{shellfish:2},price:20,rep:2,desc:"貝の旨みが溶け出した汁。貝塚の恵み。",needTech:"doki",needPart:"shellfish"},
+ {id:"kinokoJiru",name:"きのこ汁",kanji:"茸",needs:{mushroom:1},price:20,rep:2,desc:"秋のきのこの香りが立つ汁物。",needTech:"doki",needPart:"mushroom"},
+ {id:"nutMochi",name:"木の実餅",kanji:"餅",needs:{nuts:2},price:18,rep:2,desc:"木の実をすりつぶして焼いた、甘い餅。",needPart:"nuts"},
+ {id:"hoshi",name:"干し肉",kanji:"干",needs:{momo:1},price:19,rep:1,desc:"日と風で干した保存食。冬の味方。",needTech:"hozon",preserved:true},
+ {id:"kunsei",name:"燻製ロース",kanji:"燻",needs:{loin:1},price:32,rep:2,desc:"煙でいぶした保存食。日持ちして高く売れる。",needTech:"hozon",preserved:true},
+ {id:"boarNabe",name:"イノシシ鍋",kanji:"鍋",needs:{boar:1},price:38,rep:3,desc:"脂ののったイノシシを深鉢で鍋に。秋から冬のごちそう。",needTech:"doki",needPart:"boar"},
+ {id:"rabbitYaki",name:"ウサギの焼き物",kanji:"兎",needs:{rabbit:1},price:21,rep:2,desc:"あっさり焼き上げ、子どもたちに人気。",needPart:"rabbit"},
+ {id:"matsuri",name:"祭りの盛り合わせ",kanji:"祭",needs:{momo:1,loin:1,liver:1},price:60,rep:4,desc:"三つの部位を、炎のような突起の火焔型土器に盛る祭りの特別料理。ふだん使いではない器です。",needTech:"koeki",needRep:25}
+];
+var TECHS=[
+ {id:"trapKai",name:"罠の改良",cost:40,desc:"落とし穴とくくり罠を工夫する。罠の獲物が増え、角や皮もきれいに取れる。",reqText:"罠の腕前 Lv2",check:function(s){return s.trapLevel>=2}},
+ {id:"sekki",name:"石器の改良",cost:55,desc:"黒曜石の矢じりと石のナイフを研ぐ。狩りの獲物が増え、肋も取れるようになる。",reqText:"狩りの腕前 Lv2",check:function(s){return s.huntLevel>=2}},
+ {id:"doki",name:"土器づくり",cost:50,desc:"粘土を焼いて土器を作る。煮込みやスープ、鍋ができるようになる。",reqText:"なし",check:function(){return true}},
+ {id:"kawa",name:"川漁と貝採り",cost:45,desc:"川で魚を獲り、干潟で貝を採る。採集で魚と貝が手に入る。",reqText:"なし",check:function(){return true}},
+ {id:"hozon",name:"保存技術",cost:70,desc:"干す・燻す技術。干し肉と燻製が作れ、夏に生肉が傷みにくくなる。",reqText:"土器づくり",check:function(s){return hasTech(s,"doki")}},
+ {id:"chozo",name:"貯蔵穴",cost:55,desc:"地面に穴を掘って食料を蓄える。生肉が傷まず、冬の蓄えが安心になる。",reqText:"なし",check:function(){return true}},
+ {id:"koeki",name:"交易",cost:85,desc:"遠くの村と交易する。角や皮が高く売れ、祭りの盛り合わせも出せる。",reqText:"評判 20",check:function(s){return s.reputation>=20}},
+ {id:"hi",name:"火の管理",cost:95,desc:"火加減を自在に操る。すべての料理の値段が15%上がる。",reqText:"評判 35",check:function(s){return s.reputation>=35}}
+];
+var KNOWLEDGE=[
+ {id:"tateana",title:"竪穴式住居",body:"地面を掘り下げ、柱を立てて屋根をかけた家で、中央に炉があります。三内丸山遺跡の復元では、屋根は土葺き・茅葺き・樹皮葺きの3種類が作り分けられています。ただし残るのは穴と柱の跡だけなので、屋根の形は復元の推定です。"},
+ {id:"wanakari",title:"罠猟",body:"森の縁に陥し穴を列にして掘り、底に杭を立てて枝葉で隠す狩りです。深さ1.5mほどで、シカやイノシシ、カモシカを狙いました。あわせて、木の弓と小さな石の矢じり、小さく鼻先の長い猟犬も使われました。"},
+ {id:"doki",title:"土器",body:"煮炊きの基本は縄の文様がついた深鉢で、炉で煮るのが中心でした。火焔型土器は炎のような突起と渦の隆起線を持ち縄文がありません。内側の焦げから実際に煮炊きに使われたと分かりますが、数が少なく特別な器だったと考えられます。"},
+ {id:"sekki",title:"石器と黒曜石",body:"弓矢の先につける小さな石鏃、獲物をさばく石匙、皮をなめす掻器などが道具の中心でした。石の材料は土地ごとに違い、黒曜石やサヌカイトなど、遠くから運ばれた石も使われました。"},
+ {id:"kaizuka",title:"貝塚",body:"食べた貝の殻などが積もった場所。当時の食事や暮らしを知る手がかりで、貝貨の貝も海や川の恵みです。"},
+ {id:"koeki",title:"交易",body:"黒曜石やヒスイ、貝など、土地ごとに違うものを遠くの村と交換しました。貝貨は、その交換を助けるお金です。"},
+ {id:"hozon",title:"保存食",body:"干す・燻す・土に埋めるなどして、獲物の少ない冬に備えました。計画的に蓄える暮らしの知恵です。"},
+ {id:"kisetsu",title:"季節の暮らし",body:"春は山菜、夏は川や海の魚、秋は栗・どんぐり・クルミと川をのぼるサケ、冬は蓄えた木の実と、脂ののったシカやイノシシの狩り。森は栗やコナラ、トチノキなどの落葉広葉樹が中心でした。"},
+ {id:"motenashi",title:"もてなしと祭り",body:"獲物がたくさん獲れた日は、村のみんなで分け合って祭りをしました。料理を囲むことが、人と人を結びました。"}
+];
+var WORKER_TYPES={
+  trap:{name:"罠師",desc:"罠の獲物が増える"},
+  hunt:{name:"狩人",desc:"弓の狩りの獲物が増える"},
+  cook:{name:"料理人",desc:"料理が余分にできることがある"},
+  serve:{name:"接客",desc:"評判と心付けが増える"}
+};
+var WORKER_NAMES=["アカネ","ソラ","ハル","ユキ","モリ","カワ","ツキ","ホシ","ウミ","ヤマ","ナツ","フユ","アキ","カゼ","ヒカリ","タネ"];
+var CUSTOMER_TYPES=[
+ {name:"村の長老",say:"今日も楽しみに来たぞ。"},
+ {name:"狩人の家族",say:"おなかを空かせて来ました。"},
+ {name:"交易の旅人",say:"遠くの村から来ました。名物をお願いします。"},
+ {name:"子どもたち",say:"いい匂いがする。早く食べたいな。"},
+ {name:"木こりの夫婦",say:"仕事帰りに寄りました。"},
+ {name:"土器作りの職人",say:"自分の土器の料理が食べたいな。"},
+ {name:"近くの村の若者",say:"評判を聞いて来ました。"},
+ {name:"巫女さん",say:"祭りの前に、力をつけたいのです。"}
+];
+var EVENTS=[
+ {id:"none",weight:46,title:"穏やかな日",body:"風も穏やかで、村はいつもどおり。狩りにも接客にもよい日です。"},
+ {id:"matsuri",weight:11,title:"村の祭りの日",body:"今日は祭り。お客さんが多く、料理の値段も上がります。盛り合わせがあれば大人気です。"},
+ {id:"storm",weight:10,title:"悪天候",body:"雨風が強い日。狩りは難しく、お客さんも少なめです。保存食や在庫でしのぎましょう。"},
+ {id:"rare",weight:9,title:"珍しい客",body:"遠くの大きな村から、名のある客が来るそうです。注文どおり出せば、大きな心付けが期待できます。"},
+ {id:"bigcatch",weight:9,title:"豊漁・豊猟",body:"川も山も恵みが多い日。狩りと採集の獲物が増えます。"},
+ {id:"poor",weight:8,title:"不漁・不猟",body:"獲物が少ない日です。在庫と保存食を上手に使いましょう。"},
+ {id:"deer",weight:7,title:"シカの大群",body:"シカの群れが近くを通っています。罠と弓の狩りで、シカの部位が多く獲れます。"}
+];
+
+/* ================= story / quest data ================= */
+var CHAPTERS=[
+ {title:"開店の日",season:"春",place:"竪穴式住居の店先",kanji:"開",color:"#b4552d",
+  lines:[["村の長老","長","#7a5230","竪穴の隅で店を開くとは、面白いことを始めたのう。まずは村の者の腹を、注文どおりに満たしてみせい。"],
+         ["ハル","ハ","#5c7a3a","店主、火は入りました。狩りに出て、料理を作って、お客さんの注文どおりに出しましょう。"],
+         ["あなた（店主）","店","#b4552d","任せて。シカの部位に合った料理で、みんなを笑顔にしてみせる。"]],
+  obj:{kind:"matchServe",target:3,label:"注文どおりの料理を3人に出す"},
+  hint:"「今日のお店」で狩り→料理→接客の順に進めましょう。注文と違う料理では数えられません。",
+  reward:{shells:35,rep:3,items:{momo:1,loin:1}},
+  choices:[{label:"長老に深く挨拶する",desc:"村への礼を尽くす。評判 +3",bonus:{rep:3}},
+           {label:"火を大きく焚く",desc:"いい匂いで客を呼ぶ。貝貨 +12枚",bonus:{shells:12}}],
+  outro:"長老がうなずいた。「うむ、この店は村の誇りになるかもしれん」。"},
+ {title:"川と山の恵み",season:"春",place:"川辺と山の小道",kanji:"恵",color:"#3e7d8c",
+  lines:[["ハル","ハ","#5c7a3a","肉だけじゃ、味が単調です。川と山には、季節の恵みがたくさんありますよ。"],
+         ["子どもたち","子","#c46a24","山菜の和え物、食べたいな。木の実も拾ってきて。"],
+         ["あなた（店主）","店","#b4552d","よし、採集に出よう。季節ごとに獲れるものが変わるのも、縄文の暮らしだね。"]],
+  obj:{kind:"gather",target:3,label:"川と山で採集を3回する"},
+  hint:"「今日のお店」の「川と山で集める」を選びましょう。春は山菜、夏は魚、秋は木の実ときのこが豊富です。",
+  reward:{shells:30,rep:3,items:{shank:1,liver:1}},
+  choices:[{label:"川辺を丁寧に歩く",desc:"貝貨 +12枚",bonus:{shells:12}},
+           {label:"子どもたちと分け合う",desc:"評判 +3",bonus:{rep:3}}],
+  outro:"集めた恵みで食卓が色づき、子どもたちの笑い声が店に響いた。"},
+ {title:"土器の煙",season:"夏",place:"土器作りの作業場",kanji:"土",color:"#a85a33",
+  lines:[["土器作りの職人","職","#96662f","焼くだけの料理には限界がある。土器があれば、固いスネも骨の出汁も、全部ごちそうになる。"],
+         ["あなた（店主）","店","#b4552d","粘土をこねて焼くんだね。煮込みやスープが作れるようになれば、冬も安心だ。"],
+         ["ハル","ハ","#5c7a3a","貝貨を貯めて、技術「土器づくり」を覚えましょう。"]],
+  obj:{kind:"tech",tech:"doki",target:1,label:"技術「土器づくり」を覚える"},
+  hint:"「仲間と技術」タブで、貝貨50枚を使って覚えられます。すでに覚えていれば、そのまま達成です。",
+  reward:{shells:40,rep:3,items:{shank:2}},
+  choices:[{label:"職人の手つきを盗む",desc:"貝貨 +14枚",bonus:{shells:14}},
+           {label:"村の炉を貸してもらう",desc:"評判 +3",bonus:{rep:3}}],
+  outro:"土器から湯気が立ちのぼり、村中に煮込みの香りが広がった。"},
+ {title:"煮込みの香り",season:"夏",place:"夕方の店内",kanji:"煮",color:"#8f3f1e",
+  lines:[["狩人の家族","狩","#6d4a2f","土器の料理が評判だって聞いて来ました。体にしみる一杯をお願いします。"],
+         ["あなた（店主）","店","#b4552d","スネの煮込みに肋のスープ、貝汁にきのこ汁。火加減が勝負だね。"],
+         ["ハル","ハ","#5c7a3a","煮炊きの料理を3品作りましょう。作り置きはその日のうちに出すのが基本です。"]],
+  obj:{kind:"cookAny",ids:["nikomi","soup","kaijiru","kinokoJiru","boarNabe"],target:3,label:"煮込み・スープ・汁物・鍋を合計3品作る"},
+  hint:"スネや肋などの食材が必要です。狩りで集めてから「料理する」で作りましょう。",
+  reward:{shells:55,rep:4,items:{momo:1,loin:1}},
+  choices:[{label:"味見を村に振る舞う",desc:"評判 +3",bonus:{rep:3}},
+           {label:"火加減を研究する",desc:"貝貨 +16枚",bonus:{shells:16}}],
+  outro:"「この一杯で、明日も狩りに出られる」。狩人の言葉が何よりの報酬だった。"},
+ {title:"仲間の輪",season:"秋",place:"村の広場",kanji:"輪",color:"#5c7a3a",
+  lines:[["ハル","ハ","#5c7a3a","店主、お客さんが増えてきました。私ひとりでは手が回りません。"],
+         ["村の長老","長","#7a5230","人を頼るのも腕のうちじゃ。罠師、狩人、料理人、接客。得意な者を迎えい。"],
+         ["あなた（店主）","店","#b4552d","仲間が増えれば、狩りも料理も接客も上手くなる。一緒に店を育てよう。"]],
+  obj:{kind:"workers",target:3,label:"仲間を3人以上にする"},
+  hint:"「仲間と技術」タブの「仲間を迎える」で誘えます。1日の終わりに、レベルに応じたお礼の貝貨を渡します。",
+  reward:{shells:50,rep:4,items:{momo:2}},
+  choices:[{label:"広場で腕前を披露する",desc:"貝貨 +16枚",bonus:{shells:16}},
+           {label:"みんなで食事を囲む",desc:"評判 +3",bonus:{rep:3}}],
+  outro:"笑い声の増えた店内。仲間の輪が、店の力になっていく。"},
+ {title:"秋の蓄え",season:"秋",place:"風の通る干し場",kanji:"蓄",color:"#c46a24",
+  lines:[["巫女さん","巫","#5b7d9e","冬は獲物が少なくなります。今のうちに、干して、燻して、蓄えておくのです。"],
+         ["あなた（店主）","店","#b4552d","保存技術を覚えて、干し肉と燻製を仕込もう。冬のお客さんを待たせないために。"],
+         ["ハル","ハ","#5c7a3a","保存食は翌日以降も残ります。秋に仕込むのが縄文の知恵ですね。"]],
+  obj:{kind:"cookAny",ids:["hoshi","kunsei"],target:3,label:"干し肉・燻製ロースを合計3品作る"},
+  hint:"技術「保存技術」（土器づくりが条件、貝貨70枚）が必要です。モモで干し肉、ロースで燻製が作れます。",
+  reward:{shells:70,rep:4,items:{momo:2,loin:1}},
+  choices:[{label:"干し場を広げる",desc:"貝貨 +18枚",bonus:{shells:18}},
+           {label:"蓄えの知恵を教わる",desc:"評判 +3",bonus:{rep:3}}],
+  outro:"干し場に並ぶ保存食を見て、村の人たちが安心した顔をした。"},
+ {title:"交易の旅人",season:"秋",place:"村はずれの道",kanji:"交",color:"#7a5a24",
+  lines:[["交易の旅人","旅","#3e7d8c","遠くの村から来ました。シカの角や皮は、道具や飾りとして高く取引できますよ。"],
+         ["あなた（店主）","店","#b4552d","料理に使えない部位も、交換すれば貝貨になる。交易を覚えれば、もっと高く売れるね。"],
+         ["ハル","ハ","#5c7a3a","「在庫とメニュー」で食材を交換できます。角や皮が狙い目です。"]],
+  obj:{kind:"sell",target:4,label:"食材・部位を交換して貝貨にする（4回）"},
+  hint:"罠の腕前が上がると角や皮が獲れます。余った食材の交換でも数えられます。",
+  reward:{shells:65,rep:4,items:{loin:2}},
+  choices:[{label:"旅人の話を聞き込む",desc:"評判 +3",bonus:{rep:3}},
+           {label:"値段の交渉をする",desc:"貝貨 +20枚",bonus:{shells:20}}],
+  outro:"旅人は貝貨を数えながら言った。「この村の名は、遠くまで届いていますよ」。"},
+ {title:"祭りの前夜",season:"冬",place:"祭りの広場",kanji:"祭",color:"#b03a2e",
+  lines:[["巫女さん","巫","#5b7d9e","祭りが近づいています。村のみんなが、あなたの料理を楽しみにしていますよ。"],
+         ["村の長老","長","#7a5230","評判とは、一日でできるものではない。注文どおりに、丁寧に出し続けることじゃ。"],
+         ["あなた（店主）","店","#b4552d","評判35を目指そう。祭りの盛り合わせも、交易と評判がそろえば出せる。"]],
+  obj:{kind:"rep",target:35,label:"評判を35以上にする"},
+  hint:"注文どおりの料理を出すと評判が上がります。依頼を果たすことでも上がります。",
+  reward:{shells:80,rep:5,items:{momo:2,loin:2}},
+  choices:[{label:"祭りの準備を手伝う",desc:"評判 +4",bonus:{rep:4}},
+           {label:"特別メニューを練る",desc:"貝貨 +22枚",bonus:{shells:22}}],
+  outro:"祭りの夜、店の前に列ができた。長老の笑顔が、火明かりに揺れていた。"},
+ {title:"冬を越える",season:"冬",place:"雪の店先",kanji:"冬",color:"#5b7d9e",
+  lines:[["ハル","ハ","#5c7a3a","雪で獲物が少ない季節です。でも、蓄えた保存食と煮込みがあれば大丈夫。"],
+         ["子どもたち","子","#c46a24","温かい汁物、ください。おなかがぺこぺこだよ。"],
+         ["あなた（店主）","店","#b4552d","冬こそ店の腕の見せどころ。注文どおりに、温かい料理を届けよう。"]],
+  obj:{kind:"matchServe",target:8,label:"注文どおりの料理を8人に出す"},
+  hint:"冬は保存食や煮込みの値段が上がります。秋の蓄えが活きる季節です（季節が違っても進められます）。",
+  reward:{shells:100,rep:5,items:{momo:2,shank:2}},
+  choices:[{label:"雪かきを手伝う",desc:"評判 +4",bonus:{rep:4}},
+           {label:"炉の火を守る",desc:"貝貨 +24枚",bonus:{shells:24}}],
+  outro:"雪の夜も店の明かりは消えなかった。村の冬を、料理が温め続けた。"},
+ {title:"村の名店",season:"春",place:"花の咲く店先",kanji:"名",color:"#c9971c",
+  lines:[["村の長老","長","#7a5230","開店の日から、よくここまで来た。遠くの村からも、客が訪ねてくるようになったのう。"],
+         ["ハル","ハ","#5c7a3a","店主、あと少しです。評判60で、この村の名店として認められます。"],
+         ["あなた（店主）","店","#b4552d","狩って、煮て、もてなす。その積み重ねが、店の名になるんだね。"]],
+  obj:{kind:"rep",target:60,label:"評判を60以上にする"},
+  hint:"注文どおりの接客、依頼の達成、物語の報酬で評判が上がります。メニューを整えると注文が偏って出しやすくなります。",
+  reward:{shells:180,rep:8,items:{momo:3,loin:2}},
+  choices:[{label:"村のみんなに感謝を伝える",desc:"評判 +5",bonus:{rep:5}},
+           {label:"新しい看板を掲げる",desc:"貝貨 +30枚",bonus:{shells:30}}],
+  outro:"竪穴式住居の一角から始まった店は、村の名店になった。物語はここで一区切り。でも、季節は巡り続ける。"}
+];
+var SIDE_PEOPLE=[
+ {name:"村の長老",kanji:"長",color:"#7a5230",say:"頼みがあるんじゃ。"},
+ {name:"狩人の家族",kanji:"狩",color:"#6d4a2f",say:"家族で分け合いたくて。"},
+ {name:"土器作りの職人",kanji:"職",color:"#96662f",say:"作業の合間に食べたいな。"},
+ {name:"子どもたち",kanji:"子",color:"#c46a24",say:"お願い、作って。"},
+ {name:"巫女さん",kanji:"巫",color:"#5b7d9e",say:"祭りの供えにしたいのです。"},
+ {name:"交易の旅人",kanji:"旅",color:"#3e7d8c",say:"道中の食料にしたい。"},
+ {name:"木こりの夫婦",kanji:"木",color:"#5c7a3a",say:"今夜の夕食にどうしても。"}
+];
+
+
+/* ================= regional learning data =================
+   Facts, dates and links are from museum / university / agency sources.
+   Where researchers disagree, the card says so instead of settling it. */
+var REGION_THEMES=["すべて","時代","土器・もの","食べもの","住まい","遺跡","博物館"];
+var CARD_COSTS=[1,1,2,2,3,3];
+var REGIONS=[
+{id:"hokkaido",name:"北海道",kanji:"北",color:"#3e7d8c",
+ catch:"弥生時代がない島。縄文のあとは続縄文、そして擦文へ。",
+ rice:"水田稲作は津軽海峡を渡りませんでした。先史時代に水田はなく、畑の雑穀・大麦は擦文文化（7世紀以降）からです。",
+ food:"木の実、シカ、サケなどの魚、貝。オホーツク海沿岸では海の獣も。擦文では畑でアワ・ヒエ・大麦・ソバを作りました。",
+ pottery:"縄文の縄目文様の土器から、擦文では表面をへらで削った土師器に似た土器へ。名前の由来はその削り跡です。",
+ settlement:"擦文では竪穴式住居が並び、川の河口近くに集落が作られました。",
+ periods:[{name:"縄文",dates:"紀元前400年ごろまで",kind:"jomon"},{name:"続縄文文化",dates:"紀元前400年ごろ〜7世紀",kind:"other"},{name:"オホーツク文化",dates:"5〜9世紀・沿岸のみ",kind:"late"},{name:"擦文文化",dates:"7〜13世紀",kind:"other"},{name:"アイヌ文化",dates:"14世紀ごろから",kind:"gusuku"},{name:"弥生時代",dates:"ありません",kind:"none"}],
+ museums:[{name:"北海道博物館 ガイド（札幌）",url:"https://www.hm.pref.hokkaido.lg.jp/wp-content/uploads/2025/03/ENG-1-2.pdf"},{name:"ウポポイ／国立アイヌ民族博物館（白老）",url:"https://ainu-upopoy.go.jp/"}],
+ cards:[
+  {id:"hk1",theme:"時代",title:"北海道に弥生時代はない",body:"本州で稲作の弥生時代が進む間も、北海道では狩り・漁・木の実集めの暮らしが続きました。稲作は津軽海峡を渡らなかった、と北海道博物館の案内にも明記されています。だから北海道では、水田や弥生土器、銅鐸の絵は出てきません。",maniak:"「弥生時代がない」は遅れているという意味ではありません。寒い土地に合った暮らしが、別の道を進んだということです。",src:["北海道博物館 ガイド","https://www.hm.pref.hokkaido.lg.jp/wp-content/uploads/2025/03/ENG-1-2.pdf"]},
+  {id:"hk2",theme:"時代",title:"続縄文文化 ― 縄文の続き",body:"紀元前400年ごろから7世紀ごろまで、北海道だけの「続縄文文化」が続きました。木の実を集め、狩りをし、小さな鉄の道具は少しずつ入ってきましたが、稲は作りませんでした。",maniak:"鉄の道具は入るのに稲は入らない。ものと暮らし方が、必ずしもセットで広がるわけではない好例です。",src:["東京大学 北海道の文化の流れ","https://www.u-tokyo.ac.jp/focus/en/features/z0508_00146.html"]},
+  {id:"hk3",theme:"食べもの",title:"オホーツク文化 ― クジラとアザラシとクマ",body:"5〜9世紀、サハリンから来た人々のオホーツク文化が、オホーツク海沿岸だけに広がりました。魚を獲り、クジラ・アザラシなどの海の獣を狩り、クマをまつりました。網走のモヨロ貝塚が、この文化を決めた標式遺跡です。",maniak:"礼文島の浜中2遺跡では、440〜890年ごろの大麦が見つかっています。畑作は小規模だったと考えられています。",src:["東京大学 北海道の文化の流れ","https://www.u-tokyo.ac.jp/focus/en/features/z0508_00146.html"]},
+  {id:"hk4",theme:"土器・もの",title:"擦文文化 ― へらで削った土器",body:"7〜13世紀の擦文文化では、竪穴式住居に住み、鉄の道具を使い、畑でアワ・ヒエ・大麦・ソバを作りました。土器は土師器に似て、表面をへらで削った跡が残ります。「擦文」という名前は、その削り跡から来ています。",maniak:"集落は川の河口近くに多く、魚と畑の両方に手が届く場所を選んでいました。",src:["北海道博物館 ガイド","https://www.hm.pref.hokkaido.lg.jp/wp-content/uploads/2025/03/ENG-1-2.pdf"]},
+  {id:"hk5",theme:"時代",title:"アイヌ文化へつながる道",body:"14世紀ごろから、擦文文化を受け継いでアイヌ文化が形づくられました。狩り・漁・採集と交易は19世紀まで続きました。アイヌの人々は最近やって来たのではなく、続縄文・擦文の人々の子孫です。",maniak:"オホーツク文化の人々は別に沿岸で暮らし、東部では擦文の人々と混じり合ったと考えられています。",src:["東京大学 北海道の文化の流れ","https://www.u-tokyo.ac.jp/focus/en/features/z0508_00146.html"]},
+  {id:"hk6",theme:"博物館",title:"北海道で見るなら",body:"札幌の北海道博物館では縄文・オホーツク・擦文を並べて見られます。網走の北海道立北方民族博物館にはオホーツクの土器、白老のウポポイ（2020年開館）にはアイヌ文化の展示があります。",maniak:"千歳の著保内野遺跡から出た中空の土偶「カックウ」は国宝です。余市のフゴッペ洞窟には1〜4世紀の続縄文の岩面刻画が残ります。",src:["ウポポイ／国立アイヌ民族博物館","https://ainu-upopoy.go.jp/"]}
+ ],
+ quiz:{q:"北海道で、縄文時代のあとに来た文化の順番として正しいのはどれでしょう？",
+  options:["弥生文化 → 古墳文化","続縄文文化 → 擦文文化","貝塚時代 → グスク時代"],answer:1,
+  explain:"北海道に弥生時代はなく、続縄文文化から擦文文化へ進み、アイヌ文化につながりました。"}},
+{id:"tohoku",name:"東北",kanji:"東",color:"#5c7a3a",
+ catch:"巨大な縄文の村と、遮光器土偶と、一度始めてやめた稲作。",
+ rice:"北東北では弥生時代の早い時期に水田が作られましたが、弥生時代の終わりごろにやめてしまい、採集中心の暮らしに戻りました。畑の雑穀・大麦・小麦は残りました。",
+ food:"管理された栗の林が主食級でした。ほかに漁と狩り。のちに畑の雑穀も。",
+ pottery:"縄文の終わりごろの亀ヶ岡文化では、赤と黒に塗られた土器や漆器、ヒスイの勾玉が作られました。",
+ settlement:"三内丸山のように、500棟を超える竪穴式住居が並ぶ大きな村が、千年以上続くこともありました。",
+ periods:[{name:"縄文",dates:"三内丸山は紀元前3900〜2200年",kind:"jomon"},{name:"亀ヶ岡文化",dates:"紀元前1000〜300年ごろ",kind:"late"},{name:"弥生（北東北）",dates:"稲作を始めて、のちにやめた",kind:"yayoi"}],
+ museums:[{name:"三内丸山遺跡と是川縄文館の紹介（観光庁）",url:"https://www.mlit.go.jp/tagengo-db/en/R2-00492.html"}],
+ cards:[
+  {id:"th1",theme:"遺跡",title:"三内丸山遺跡 ― 500棟を超える村",body:"青森市の三内丸山遺跡は紀元前3900〜2200年ごろ、縄文時代の前半から中ごろの、知られている中でも最大級の集落です。竪穴式住居は500棟を超え、長さ32mの大きな建物もありました。大人の墓が約500基、子どもの甕棺墓が500基以上見つかっています。",maniak:"人口は数百人と見積もられていますが、正確な人数は分かりません。数字は資料によって幅があります。",caveat:"2021年に「北海道・北東北の縄文遺跡群」として世界遺産になりました。",src:["観光庁 三内丸山遺跡","https://www.mlit.go.jp/tagengo-db/en/R2-00492.html"]},
+  {id:"th2",theme:"食べもの",title:"栗の林を育てる暮らし",body:"三内丸山では、村のまわりの栗の林を手入れし、栗が500年以上にわたって主食級の食べものでした。穀物の農業ではありませんが、植物を管理する「低水準の食料生産」と呼ばれる暮らしです。",maniak:"ダイズやアズキも、約5000年前から粒が大きくなっていて、縄文の人々が育てていた可能性が指摘されています。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"th3",theme:"住まい",title:"六本柱の建物は、まだ謎",body:"三内丸山には、直径約1mの栗の柱が6本、4.2m間隔で並ぶ跡があります。上の建物がどうなっていたかは分かっていません。よく見る3階建ての塔のような復元は、推定の一つです。",maniak:"分からないところを分からないまま置くのも、考古学の大事な姿勢です。このゲームの絵でも、塔は描いていません。",src:["観光庁 三内丸山遺跡","https://www.mlit.go.jp/tagengo-db/en/R2-00492.html"]},
+  {id:"th4",theme:"土器・もの",title:"亀ヶ岡文化 ― 赤と黒と漆",body:"縄文時代の終わり、紀元前1000〜300年ごろの亀ヶ岡文化（青森県つがる市の亀ヶ岡遺跡が標式）は、赤と黒に塗られた土器、漆器、ヒスイの勾玉で知られます。墓には豊かな副葬品が入っていました。",maniak:"三内丸山から500km離れた土地のヒスイ・琥珀・黒曜石・アスファルトも運ばれていて、遠距離の交易がありました。",src:["亀ヶ岡石器時代遺跡","https://en.wikipedia.org/wiki/Kamegaoka_Stone_Age_Site"]},
+  {id:"th5",theme:"土器・もの",title:"遮光器土偶 ― ゴーグルじゃない",body:"紀元前1000〜400年ごろの遮光器土偶は、大きく裂けたような目が特徴の中空の土偶です。亀ヶ岡出土のものは高さ36.7cmで重要文化財、東京国立博物館にあります。",maniak:"「遮光器」は雪よけのゴーグルに似ているという現代のあだ名で、縄文時代のゴーグルは見つかっていません。用途も未解明で、わざと壊されたものが多いことだけが分かっています。",src:["文化庁 e国宝 遮光器土偶","https://emuseum.nich.go.jp/detail?content_base_id=100614&content_part_id=0&content_pict_id=0&langId=en"]},
+  {id:"th6",theme:"時代",title:"稲作を始めて、やめた北東北",body:"青森の砂沢遺跡や垂柳遺跡では、弥生時代の早い時期に水田が作られていました。緯度の高さを考えると驚くほど早い稲作です。ところが弥生時代の終わりごろに稲作をやめ、採集中心の暮らしに戻りました。",maniak:"「一度始めた農業は続く」という思い込みを崩す事例です。畑の雑穀・大麦・小麦は続いたので、土地に合うものを選んだ結果と考えられます。",src:["種子の圧痕に関する研究","https://refubium.fu-berlin.de/bitstream/handle/fub188/35330/1-s2.0-S1040618221005681-main.pdf"]}
+ ],
+ quiz:{q:"遮光器土偶の「遮光器」という名前について、正しいのはどれでしょう？",
+  options:["縄文人が付けた名前","雪よけゴーグルに似ているという現代のあだ名","神様の名前だった"],answer:1,
+  explain:"ゴーグルに似ているという現代の呼び名で、縄文時代のゴーグルは見つかっていません。用途も未解明です。"}},
+{id:"kanto",name:"関東",kanji:"関",color:"#b4552d",
+ catch:"日本最大の貝塚と、遅くて速い稲作の受け入れ。",
+ rice:"関東の水田は遅く、まだらでした。東京まわりで水田が広がったのは弥生時代の中ごろ。ところが一度来ると、広がるのは20〜30年と速かったと見積もられています。",
+ food:"東京湾の貝と魚、シカ・イノシシ、木の実。貝塚に積もるほどの貝を食べました。",
+ pottery:"加曽利E式土器が、関東の縄文時代中ごろから後半の標式土器です。",
+ settlement:"貝塚のまわりに竪穴式住居が並ぶ村。加曽利では110棟の住居跡が見つかっています。",
+ periods:[{name:"縄文",dates:"加曽利貝塚は約7000年前から",kind:"jomon"},{name:"弥生",dates:"水田は中ごろから・広がりは速い",kind:"yayoi"}],
+ museums:[{name:"千葉市立加曽利貝塚博物館",url:"https://www.chibacity-ta.or.jp/en/notice/kasarikaizuka-tokubetsushiseki/"}],
+ cards:[
+  {id:"kt1",theme:"遺跡",title:"加曽利貝塚 ― 日本最大の貝塚",body:"千葉市の加曽利貝塚は日本最大級の貝塚で、坂月川のほとりの台地にあります。北貝塚は縄文時代中ごろ（約5000〜4000年前）で直径約130m、南貝塚は後半（約4000〜3000年前）で馬蹄形、長軸約170m。8の字のような二つの貝塚がつながっています。",maniak:"住居跡110棟（最大のものは直径19m超）、人の墓53基、犬の墓6基。犬も村の一員として埋められていました。",src:["千葉市 加曽利貝塚 特別史跡","https://www.chibacity-ta.or.jp/en/notice/kasarikaizuka-tokubetsushiseki/"]},
+  {id:"kt2",theme:"時代",title:"貝塚で初めての特別史跡",body:"加曽利貝塚は1971・1977年に国の史跡、2017年に特別史跡になりました。貝塚が特別史跡になったのは、これが初めてです。博物館は1966年に開館し、遺跡の現地にあります。",maniak:"貝塚はただのゴミ捨て場ではありません。食べ残しのほかに、まつりのような行いの跡も含まれます。",src:["千葉市 加曽利貝塚 特別史跡","https://www.chibacity-ta.or.jp/en/notice/kasarikaizuka-tokubetsushiseki/"]},
+  {id:"kt3",theme:"土器・もの",title:"加曽利E式 ― 時代を決める土器",body:"加曽利貝塚から出る加曽利E式土器は、関東の縄文時代中ごろから後半を代表する標式土器です。土器の形や文様の移り変わりで、遺跡の年代を比べる物差しになります。",maniak:"縄文土器には地域ごとに何十もの様式がありました。「縄文土器」と一括りにできないほど、土地ごとに違います。",src:["加曽利貝塚","https://en.wikipedia.org/wiki/Kasori_Shell_Mound"]},
+  {id:"kt4",theme:"時代",title:"「弥生」の名前は東京生まれ、でも稲は遅い",body:"弥生時代の名前は、1884年に東京・弥生町で縄文とは違う土器が見つかったことに由来します。ところが関東の水田は遅く、東京まわりで広がったのは弥生時代の中ごろでした。",maniak:"遅れて来たのに、一度来ると20〜30年で広がったという見積もりがあります。「遅くて速い」受け入れです。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"kt5",theme:"住まい",title:"置き換えではなく、混ざり合い",body:"関東や東北の初期の農耕村落では、縄文風の煮炊き土器、打製石器、竪穴式住居が残り続けました。弥生への変化は、人がそっくり入れ替わったのではなく、混ざり合いと受け入れで進んだ面が大きいと考えられています。",maniak:"東北の「東北弥生」は、縄文の終わりの人々が農耕を受け入れた姿だという見方があります。",src:["弥生時代の広がり","https://www.historyomakase.com/en/eras/yayoi/"]},
+  {id:"kt6",theme:"博物館",title:"関東で見るなら",body:"千葉市立加曽利貝塚博物館は遺跡の現地にあり、貝の層をそのまま見られます。佐倉の国立歴史民俗博物館は、縄文から弥生への流れを通して見るのに向いています。",maniak:"この店の貝貨の貝も、貝塚に積もるほどの貝を食べた暮らしの恵みです。",src:["千葉市 加曽利貝塚 特別史跡","https://www.chibacity-ta.or.jp/en/notice/kasarikaizuka-tokubetsushiseki/"]}
+ ],
+ quiz:{q:"関東の水田稲作の受け入れ方として、資料に合うのはどれでしょう？",
+  options:["九州と同時に始まり、ゆっくり広がった","遅れて来たが、一度来ると20〜30年で速く広がった","弥生時代の初めから水田だらけだった"],answer:1,
+  explain:"東京まわりで水田が広がったのは弥生時代の中ごろ。ただし広がる速さは20〜30年と見積もられています。"}},
+{id:"chubu",name:"中部・北陸信越",kanji:"中",color:"#c46a24",
+ catch:"火焔型土器と水煙土器、国宝の土偶が二つある山の村。",
+ rice:"中部高地では雑穀が好まれ、稲が中心になるのは弥生時代の中ごろ以降と、西より遅めでした。",
+ food:"山の木の実、シカ・イノシシ。黒曜石の産地が近く、広く交易されました。",
+ pottery:"信濃川流域の火焔型土器、中央高地の水煙土器。縄文土器の造形が最も派手な地域の一つです。",
+ settlement:"尖石遺跡のように、標高約1000mの高原に広場を囲む環状の村が作られました。",
+ periods:[{name:"縄文（中ごろが最盛期）",dates:"火焔型土器は約5500〜4500年前",kind:"jomon"},{name:"弥生",dates:"稲が中心になるのは中ごろ以降",kind:"yayoi"}],
+ museums:[{name:"十日町市博物館（笹山遺跡の火焔型土器）",url:"https://www.mlit.go.jp/tagengo-db/common/001781843.pdf"},{name:"尖石縄文考古館（茅野）",url:"https://en.wikipedia.org/wiki/Togariishi_Museum_of_J%C5%8Dmon_Archaeology"}],
+ cards:[
+  {id:"cb1",theme:"土器・もの",title:"火焔型土器 ― 炎のような4つの突起",body:"火焔型土器は縄文時代中ごろ（約5500〜4500年前）、新潟県の信濃川流域で作られた深鉢です。縁が炎や鶏のとさかのような4つの突起に立ち上がり、S字や渦の隆起線が巡ります。この店の祭りの盛り合わせの器も、これにならっています。",maniak:"1936年に長岡の馬高遺跡で初めて見つかりました。今は馬高縄文館にあります。",src:["国土交通省 十日町 火焔型土器","https://www.mlit.go.jp/tagengo-db/common/001781843.pdf"]},
+  {id:"cb2",theme:"土器・もの",title:"国宝の土器は57点まとめて",body:"十日町市の笹山遺跡から出た火焔型土器57点は、1999年にまとめて国宝になりました。縄文土器で国宝なのはこれだけです。十日町市博物館で見られます。",maniak:"内側に焦げが残り、実際に煮炊きに使われた土器もあります。一方で形は壊れやすく、まつりの器だったという説もあります。決着はついていません。",src:["国土交通省 十日町 火焔型土器","https://www.mlit.go.jp/tagengo-db/common/001781843.pdf"]},
+  {id:"cb3",theme:"土器・もの",title:"水煙土器 ― 水しぶきのような縁",body:"山梨・長野の中央高地では、縄文時代中ごろに水煙土器が作られました。縁の取っ手が水しぶきや湯気のように透かし彫りで巻き上がる、曽利式の土器です。",maniak:"完全な形のものは1960年に長野県富士見町の曽利遺跡で初めて見つかったとされますが、この点は公的な博物館の資料で裏付けが弱く、確認中として扱います。",caveat:"出典の強さに注意：このカードの後半は、県や博物館の公式資料での確認がまだ取れていません。",src:["上野原遺跡と水煙土器","https://www.jomon.co/en/point/detail/10/"]},
+  {id:"cb4",theme:"遺跡",title:"尖石遺跡 ― 初めて描かれた縄文の村",body:"長野県茅野市の尖石遺跡は、八ヶ岳のふもと標高約1000mの縄文時代中ごろの環状集落です。1930年代に小学校教員の宮坂英弌が発掘し、広場を囲むU字形の33棟の住居（170×90m）として、縄文の村の姿が初めて描かれました。のちの調査では220棟を超えています。",maniak:"1952年に特別史跡になりました。山の村でも、黒曜石の交易で遠くとつながっていました。",src:["尖石縄文考古館","https://en.wikipedia.org/wiki/Togariishi_Museum_of_J%C5%8Dmon_Archaeology"]},
+  {id:"cb5",theme:"土器・もの",title:"国宝の土偶が二つ",body:"尖石縄文考古館（2000年開館）には国宝の土偶が二つあります。棚畑遺跡の「縄文のビーナス」（27cm、1995年に縄文のものとして初めて国宝）と、中ッ原遺跡の「仮面の女神」（34cm、2014年国宝）です。",maniak:"「仮面の女神」は中空で、埋める前に右脚がわざと外されていました。土偶が壊されて埋められる例は、各地で見られます。",src:["尖石縄文考古館","https://en.wikipedia.org/wiki/Togariishi_Museum_of_J%C5%8Dmon_Archaeology"]},
+  {id:"cb6",theme:"住まい",title:"山の村は、にぎやかだった",body:"縄文時代中ごろの中部は人口のピークで、信濃川流域には約20万人がいたという見積もりが、十日町市の案内にあります。山の村は辺鄙なのではなく、にぎやかな土地でした。",maniak:"人数は見積もりです。確かなのは、大きな村が何百年も続いた跡が各地に残ることです。",src:["国土交通省 十日町 火焔型土器","https://www.mlit.go.jp/tagengo-db/common/001781843.pdf"]}
+ ],
+ quiz:{q:"火焔型土器について、資料から言えるのはどれでしょう？",
+  options:["煮炊きには一切使われなかった","まつり専用と証明された","焦げが残るものもあり、用途は決着していない"],answer:2,
+  explain:"煮炊きの跡がある一方、形は壊れやすく、まつりの器という説もあります。未解明です。"}},
+{id:"kinki",name:"近畿・西日本",kanji:"近",color:"#7a5a24",
+ catch:"稲作が早く届き、堀に囲まれた大きな町が生まれた。",
+ rice:"北部九州の次に稲作が届いた地域です。地域内に広がるのに約150年と見積もられています（北部九州は約250年）。",
+ food:"稲のほかにアワ・キビ、ダイズ、モモも育て、狩りと漁も続けました。稲だけの暮らしではありませんでした。",
+ pottery:"遠賀川式土器が弥生の広がりの目印。弥生土器は縄文土器より素朴で、火焔型土器や土偶は弥生の村にはありません。",
+ settlement:"唐古・鍵遺跡のように、大きな堀と何重もの外堀に囲まれた集落ができました。",
+ periods:[{name:"縄文",dates:"紀元前400年ごろまで（目安）",kind:"jomon"},{name:"弥生",dates:"稲作は九州の次に到達",kind:"yayoi"}],
+ museums:[{name:"唐古・鍵考古学ミュージアム（奈良・田原本）",url:"https://www.ancient-history-sites.com/sites/karako-kagi-site/"}],
+ cards:[
+  {id:"kk1",theme:"時代",title:"稲は九州の次に届いた",body:"近畿は、北部九州の次に水田稲作が届いた地域です。地域の中で広がるのに約150年かかったと見積もられています。北部九州の約250年より速い広がりです。",maniak:"ただし絶対的な年代（何年ごろ届いたか）は、九州の年代論争と連動して確定していません。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"kk2",theme:"食べもの",title:"稲だけじゃない弥生の食卓",body:"初期の弥生の村では、稲のほかにアワ・キビ、ダイズ、モモを育て、狩りと漁も続けていました。稲作が来ても、食べものが一色に置き換わったわけではありません。",maniak:"この店のように、肉も魚も木の実も並ぶ食卓は、弥生の村でも珍しくなかったはずです。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"kk3",theme:"遺跡",title:"唐古・鍵遺跡 ― 堀に囲まれた町",body:"奈良県田原本町の唐古・鍵遺跡は、弥生時代の初めから古墳時代の初めまで続いた環濠集落で、面積は約30万平方メートル。弥生時代中ごろには大きな堀と3〜5本の外堀があり、井戸、高床倉庫が約30棟、銅鐸や鏡を作る青銅器の工房、石包丁の工房がありました。",maniak:"稲のもみ殻の堆積から、村の中で脱穀していたことが分かります。1999年に国の史跡、博物館は2004年開館です。",src:["唐古・鍵遺跡","https://www.ancient-history-sites.com/sites/karako-kagi-site/"]},
+  {id:"kk4",theme:"遺跡",title:"池上・曽根遺跡 ― 大阪の大きな環濠集落",body:"大阪府の池上・曽根遺跡は、和泉平野にある弥生時代後半の大きな環濠集落で、唐古・鍵に匹敵する規模です。現地に博物館があります。",maniak:"堀に囲まれた集落は、争いへの備えとも、村の境界の印とも考えられています。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"kk5",theme:"土器・もの",title:"遠賀川式と、消える土偶",body:"弥生の広がりの目印は遠賀川式土器です。弥生土器は縄文土器より素朴な作りで、火焔型土器のような派手な造形や、土偶は弥生の村にはありません。土偶は縄文とともに終わります。",maniak:"土器が素朴になったのは下手になったのではなく、煮炊きと貯蔵に特化した実用の形になったためと考えられます。",src:["弥生時代の広がり","https://www.historyomakase.com/en/eras/yayoi/"]},
+  {id:"kk6",theme:"博物館",title:"近畿で見るなら",body:"唐古・鍵考古学ミュージアム（2004年開館）と遺跡公園（2018年）で、環濠集落の姿を見られます。大阪府立弥生文化博物館（和泉市）も、近畿の弥生を通して見るのに向いています。",maniak:"開館時間や休館日は変わることがあるので、出かける前に公式サイトで確認してください。",src:["唐古・鍵遺跡","https://www.ancient-history-sites.com/sites/karako-kagi-site/"]}
+ ],
+ quiz:{q:"近畿の弥生の村の食べものとして、資料に合うのはどれでしょう？",
+  options:["稲だけを食べていた","稲のほかに雑穀・ダイズ・モモも育て、狩りと漁も続けた","肉と木の実だけだった"],answer:1,
+  explain:"稲作が来ても食卓は一色にならず、雑穀や果樹、狩り・漁が続きました。"}},
+{id:"kyushu",name:"九州",kanji:"九",color:"#96662f",
+ catch:"弥生時代と稲作が始まった土地。年代論争の中心でもある。",
+ rice:"水田稲作は朝鮮半島南部から北部九州へ。始まりは紀元前10世紀ごろという長い年代観と、昔の紀元前300年ごろという見方があり、議論が続いています。",
+ food:"水田の稲と雑穀、ブタ、シカ・イノシシ、魚と貝。青銅器と鉄器も農耕と一緒に来ました。",
+ pottery:"初期の遠賀川式土器。縄文の縄目文様とは違い、素朴で整った形です。",
+ settlement:"吉野ヶ里のように、堀と物見櫓を持つ大きな環濠集落が育ちました。",
+ periods:[{name:"縄文",dates:"紀元前400年ごろまで（目安）",kind:"jomon"},{name:"弥生",dates:"始まりは紀元前1000〜800年ごろ（議論中）",kind:"yayoi"}],
+ museums:[{name:"吉野ヶ里歴史公園（佐賀）",url:"http://www.yoshinogari.jp/contents2/?categoryId=23"},{name:"板付遺跡弥生館（福岡）",url:"https://konomachi-note.jp/en/guides/play-iseki-koen-kyushu/"}],
+ cards:[
+  {id:"ks1",theme:"遺跡",title:"板付遺跡 ― 最古級の水田と足跡",body:"福岡市の板付遺跡は、日本で知られている最古級の水田の一つです。水路や堰、あぜのある区画、泥に残った農民の足跡が見つかりました。木の鍬や鋤、磨製石斧、石包丁も出ています。1976年に国の史跡になりました。",maniak:"板付遺跡弥生館では復元された水田と環濠集落を見られます。開館時間は変わることがあるので、公式情報で確認してください。",src:["板付遺跡弥生館","https://konomachi-note.jp/en/guides/play-iseki-koen-kyushu/"]},
+  {id:"ks2",theme:"遺跡",title:"菜畑遺跡 ― もう一つの最古級",body:"佐賀県の菜畑遺跡は、板付と並ぶ最古級の水田遺跡です。稲作の始まりは一か所の事件ではなく、北部九州のあちこちで始まったと考えられています。",maniak:"島根県の板屋3遺跡では紀元前11世紀ごろの稲・雑穀の圧痕が見つかっています。ただし「存在」と「栽培していた証拠」は別で、区別が必要です。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"ks3",theme:"遺跡",title:"吉野ヶ里遺跡 ― 40ヘクタールの環濠集落",body:"佐賀県の吉野ヶ里遺跡は弥生時代の初めから堀に囲まれ、後半には約40ヘクタールに広がりました。外堀は約2.5km、内側の区画、物見櫓、大きな祭りの建物、高床倉庫、工房がありました。1986年から発掘され、1989年に工業団地計画から守られて特別史跡に、1992年に歴史公園が開きました。",maniak:"復元建物は98棟。発掘で守られた遺跡としても有名です。",src:["吉野ヶ里遺跡（Monumenta Nipponica 1991）","https://www.nrc.gov/docs/ML1821/ML18215A313.pdf"]},
+  {id:"ks4",theme:"土器・もの",title:"甕棺と青銅器と、身分の芽生え",body:"吉野ヶ里では、大きな甕を口どうし合わせた甕棺墓が2000基以上見つかりました。これは北部九州の葬り方です。青銅の鏡・短剣・矛の鋳型もあり、身分の差や首長の存在がうかがえます。",maniak:"卑弥呼の邪馬台国の都だったという説は広く語られますが、証明はされていません。推測として扱います。",src:["吉野ヶ里歴史公園","http://www.yoshinogari.jp/contents2/?categoryId=23"]},
+  {id:"ks5",theme:"時代",title:"弥生の始まりは700年早まった？",body:"昔の教科書では弥生時代の始まりは紀元前300年ごろでした。2003年に土器のすすや焦げをAMS法で測ると、紀元前10世紀ごろという結果が出て、始まりが大きく早まりました。多くの研究者は早い始まりを受け入れていますが、紀元前10世紀か8世紀か、測定の信頼性も含めて議論が続いています。",maniak:"だからこのゲームでは「紀元前1000〜800年ごろ（長い年代観・議論中）」と書き、単年で断定しません。",src:["藤尾慎一郎 2021年論文","https://www.mdpi.com/2571-550X/4/1/3/pdf?version=1611740352"]},
+  {id:"ks6",theme:"食べもの",title:"稲と一緒に来たもの",body:"九州の弥生の食卓は、水田の稲と雑穀、ブタ、シカ・イノシシ、魚と貝でした。青銅器と鉄器も農耕と一緒に来ました。土器は遠賀川式で、縄文の縄目文様とは違う素朴な形です。",maniak:"稲・金属器・新しい土器がセットで来たのが九州の特徴で、東へ行くほどセットはほどけていきました。",src:["弥生時代の広がり","https://www.historyomakase.com/en/eras/yayoi/"]}
+ ],
+ quiz:{q:"弥生時代の始まりの年代について、資料に合うのはどれでしょう？",
+  options:["紀元前300年で確定している","紀元前10世紀ごろという説が出て、今も議論が続いている","紀元前4000年と証明された"],answer:1,
+  explain:"AMS法の測定で始まりが早まる説が出ましたが、幅や信頼性は今も議論中です。"}},
+{id:"okinawa",name:"沖縄・奄美",kanji:"沖",color:"#5b7d9e",
+ catch:"弥生時代ではなく貝塚時代。農耕はグスク時代から。",
+ rice:"本土のような弥生の稲作はありませんでした。穀物の栽培は800年ごろより前にはなく、稲や雑穀の農業は島ごとに8〜12世紀に広がりました。",
+ food:"どんぐり、サンゴ礁の魚、貝、リュウキュウイノシシ。ブタを飼っていた可能性もあります。",
+ pottery:"初期は爪で押した文様の土器や素朴な土器。骨や貝で作った道具が特徴的です。",
+ settlement:"貝塚時代は海辺の砂丘に、グスク時代には内陸の台地へ集落が移りました。",
+ periods:[{name:"貝塚時代",dates:"紀元前8000年ごろ〜11・12世紀",kind:"other"},{name:"グスク時代",dates:"1050〜1429年ごろ",kind:"gusuku"},{name:"弥生時代",dates:"ありません",kind:"none"}],
+ museums:[{name:"沖縄県立博物館・美術館（那覇）",url:"https://en.wikipedia.org/wiki/Shellmidden_Period"}],
+ cards:[
+  {id:"ok1",theme:"時代",title:"貝塚時代 ― 本土の縄文・弥生・古墳に当たる時代",body:"奄美・沖縄では紀元前8000年ごろから11・12世紀までを貝塚時代と呼びます。本土の縄文・弥生・古墳に当たる長い時代ですが、弥生とは呼ばず、弥生の稲作文化もありませんでした。",maniak:"鹿児島大学の資料では約7000〜1000年前とされ、年代の置き方には幅があります。",src:["貝塚時代","https://en.wikipedia.org/wiki/Shellmidden_Period"]},
+  {id:"ok2",theme:"食べもの",title:"穀物なしで何千年も",body:"貝塚時代の食べものは、どんぐり、サンゴ礁の魚、貝、リュウキュウイノシシなど。栽培植物として確かなのは、北谷町の伊礼原遺跡から出たヒョウタンだけです。800年ごろより前に穀物の栽培はなく、貝塚時代後半の遺跡からも野生植物しか見つかっていません。",maniak:"「農耕がない＝貧しい」ではありません。海と森の恵みで長く暮らしが続いた土地です。",src:["鹿児島大学 奄美・沖縄の狩猟採集民","http://cpi.kagoshima-u.ac.jp/publications/occasionalpapers/occasional/vol-58/OCCASIONAL_PAPERS_58(pp01-08).pdf"]},
+  {id:"ok3",theme:"土器・もの",title:"貝と骨の道具",body:"貝塚時代の土器は、初期には爪で押した文様のものや素朴な土器が作られました。あわせて、骨や貝で作った道具が特徴的です。うるま市の伊波貝塚は1920年に発見され、荻堂貝塚では貝の層が1.2mも積もっていました。",maniak:"縄文の村のような竪穴式住居の環状集落や土偶は、沖縄の貝塚時代の姿ではありません。海辺の貝塚と貝の道具が主役です。",src:["沖縄の史跡一覧","https://en.wikipedia.org/wiki/List_of_historic_sites_of_Japan_(Okinawa)"]},
+  {id:"ok4",theme:"遺跡",title:"伊礼原遺跡 ― 海を渡ったヒスイと黒曜石",body:"北谷町の伊礼原遺跡は貝塚時代を通して使われた大きな遺跡で、ヒスイや黒曜石の証拠から、早い時期から海を渡る交易があったことが分かります。ヒョウタンの種もここから出ました。",maniak:"農耕がなくても、交易はありました。ものは海を渡り、暮らし方は土地に残る、という組み合わせです。",src:["沖縄の史跡一覧","https://en.wikipedia.org/wiki/List_of_historic_sites_of_Japan_(Okinawa)"]},
+  {id:"ok5",theme:"時代",title:"グスク時代 ― 初めての農耕文化",body:"1050〜1429年ごろのグスク時代は、沖縄で初めての農耕文化の時代です。農業は奄美（8世紀）から沖縄（9・10世紀）、先島（12世紀）へ広がり、アワ・稲・大麦・小麦が作られました。集落は海辺の砂丘から内陸の台地へ移り、石垣のグスク、按司と呼ばれる領主、日本・中国・朝鮮との交易、鉄器や須恵器が現れました。",maniak:"農業の広がりが島ごとに何世紀もずれるのも、南の島々の特徴です。",src:["グスク時代","https://en.wikipedia.org/wiki/Gusuku_Period"]},
+  {id:"ok6",theme:"博物館",title:"グスクは日本の城じゃない",body:"今帰仁城、勝連城、中城城、座喜味城、首里城などのグスクは、2000年に「琉球王国のグスク及び関連遺産群」として世界遺産になりました。ただしグスクは本土の日本の城とは違う、琉球の石垣の要塞であり、まつりと政治の中心でした。",maniak:"那覇の沖縄県立博物館・美術館で、貝塚時代からグスク時代、琉球王国までの流れを通して見られます。",src:["グスク時代","https://en.wikipedia.org/wiki/Gusuku_Period"]}
+ ],
+ quiz:{q:"沖縄・奄美で、本土の縄文・弥生・古墳に当たる時代の名前はどれでしょう？",
+  options:["弥生時代","続縄文文化","貝塚時代"],answer:2,
+  explain:"貝塚時代と呼ばれ、弥生の稲作文化はありませんでした。農耕はグスク時代からです。"}}
+];
+var RICE_ROWS=[
+ ["北部九州","紀元前10世紀の終わりごろ（長い年代観・議論中）","朝鮮半島南部から伝わりました。最古級の水田は板付・菜畑。紀元前11世紀ごろの稲の圧痕は「存在」で、栽培の証拠とは区別します。"],
+ ["中国・山陰","紀元前11〜10世紀ごろに圧痕","一般に広がったのは弥生時代の初めで、約400年後とされます。"],
+ ["近畿","九州の次に到達","地域内に広がるのに約150年。弥生時代中ごろには唐古・鍵や池上・曽根のような環濠集落ができました。"],
+ ["東海・中部高地","稲が中心になるのは弥生時代中ごろ以降","登呂遺跡（静岡・弥生時代後半）が水田村落の代表例。中央高地では先に雑穀が好まれました。"],
+ ["南関東","水田が広がったのは弥生時代中ごろ","遅れて来て、広がるのは20〜30年と速かったという見積もりです。"],
+ ["北東北","弥生時代の早い時期に水田","砂沢・垂柳で稲作が始まりましたが、弥生時代の終わりごろにやめ、採集中心に戻りました。畑の雑穀・大麦・小麦は残りました。"],
+ ["北海道","先史時代には来なかった","弥生時代がなく、続縄文から擦文へ。畑の雑穀・大麦は7世紀以降です。"],
+ ["沖縄・奄美","弥生の稲作はなかった","穀物は800年ごろから。稲・雑穀の農業は島ごとに8〜12世紀、グスク時代に広がりました。"]
+];
+var MISCONCEPTIONS=[
+ ["縄文人は原始的な放浪者だった","違います。三内丸山のように千年以上続く村があり、貯蔵・墓地・交易・植物の管理がありました。穀物の農業なしで豊かに暮らす「豊かな採集民」という見方が標準です。"],
+ ["土器は農業と一緒に来た","違います。縄文土器は約1万6000年前、世界でも最古級で、農業より何千年も前から、木の実や水の生きものを煮るために作られました。"],
+ ["縄文文化は一つだった","違います。北東北の円筒土器、中央高地の勝坂式、新潟の火焔型、東京湾の加曽利E式、縄文の終わりの亀ヶ岡式など、地域ごとの様式が何十もありました。"],
+ ["弥生人が来て縄文人を置き換えた","単純ではありません。東北では縄文の人々が農耕を受け入れ、関東・東北の初期の農耕村落では縄文の土器・石器・住居が残りました。混ざり合いと受け入れです。"],
+ ["稲作は一斉に広がった","違います。上の表のとおり、北海道と沖縄には弥生の稲作がなく、北東北は一度やめました。"],
+ ["土偶は女神や宇宙人、ゴーグル姿","未解明です。用途は分かっておらず、わざと壊されたものが多いこと、「遮光器」は現代のあだ名であることが確かなところです。三内丸山の六本柱の上も不明です。"],
+ ["火焔型土器はまつり専用（または料理専用）","どちらも決着していません。煮炊きの焦げがあるものと、壊れやすい造形の両方が事実です。"],
+ ["アイヌは最近来た人々","違います。アイヌ文化は擦文文化から、擦文は続縄文・縄文の人々からつながります。オホーツク文化は別に沿岸で栄え、東部で混じり合いました。"],
+ ["沖縄にも弥生時代があった","ありません。貝塚時代からグスク時代へ進み、本土の弥生・古墳という呼び方は当てはまりません。"],
+ ["グスクは日本の城","違います。11〜15世紀の琉球の石垣の要塞で、まつりと政治の中心でもありました。本土の城とは成り立ちが違います。"]
+];
+
+/* ================= state ================= */
+var SAVE_KEY="jomon-gibier-restaurant-v1";
+function hasTech(s,id){return s.unlockedTechs.indexOf(id)>=0}
+function seasonOf(day){return SEASONS[Math.floor((day-1)/SEASON_DAYS)%4]}
+function yearOf(day){return Math.floor((day-1)/(SEASON_DAYS*4))+1}
+function seasonDayOf(day){return ((day-1)%SEASON_DAYS)+1}
+function rand(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function recipeById(id){for(var i=0;i<RECIPES.length;i++)if(RECIPES[i].id===id)return RECIPES[i];return null}
+function techById(id){for(var i=0;i<TECHS.length;i++)if(TECHS[i].id===id)return TECHS[i];return null}
+
+function makeCandidates(s){
+  var used={}; s.workers.forEach(function(w){used[w.name]=1});
+  var names=shuffle(WORKER_NAMES.filter(function(n){return !used[n]}));
+  var types=Object.keys(WORKER_TYPES);
+  var list=[];
+  for(var i=0;i<3&&i<names.length;i++){
+    var lv=rand(1,2);
+    list.push({name:names[i],type:pick(types),level:lv,exp:0,cost:25+lv*15+rand(0,10)});
+  }
+  return list;
+}
+function newState(){
+  var s={
+    day:1, shells:30, reputation:10,
+    trapLevel:1, trapExp:0, huntLevel:1, huntExp:0,
+    unlockedTechs:[], unlockedParts:["momo","loin","liver","shank"], unlockedRecipes:[],
+    inventory:{momo:2,loin:1,liver:1,shank:1}, dishes:{},
+    workers:[{name:"ハル",type:"serve",level:1,exp:0}],
+    menu:["yakinku","kushiyaki"],
+    servedCount:0, huntCount:0, cookedCount:0, totalEarned:0,
+    huntsLeft:3, customers:[], eventId:"none",
+    todayEarned:0, todayServed:0, todayHunted:0,
+    candidates:[], knowledge:["tateana"],
+    regionLearn:{points:3,unlocked:{},quizzes:{},claimed:{},travelerDay:0,selected:"hokkaido"},
+    stats2:{matchServed:0,gather:0,trap:0,bow:0,sell:0,sideDone:0,cookedBy:{}},
+    story:{chapter:0,phase:"intro",baseline:0,choices:[],completed:[],side:[],sideDay:0,notified:-1,endless:null,endlessCount:0},
+    log:[{day:1,text:"竪穴式住居の一角で、ジビエレストランを開いた。"}]
+  };
+  s.candidates=makeCandidates(s);
+  syncUnlocks(s,true);
+  ensureStory(s);
+  s.customers=makeCustomers(s);
+  return s;
+}
+function recipeUnlocked(s,r){
+  if(r.needTech&&!hasTech(s,r.needTech))return false;
+  if(r.needPart&&s.unlockedParts.indexOf(r.needPart)<0)return false;
+  if(r.needRep&&s.reputation<r.needRep)return false;
+  return true;
+}
+function unlockReason(r){
+  var bits=[];
+  if(r.needTech)bits.push("技術「"+techById(r.needTech).name+"」");
+  if(r.needPart)bits.push("食材「"+PARTS[r.needPart].name+"」を手に入れる");
+  if(r.needRep)bits.push("評判 "+r.needRep);
+  return bits.length?bits.join("と")+"で覚えられます":"最初から作れます";
+}
+function addKnowledge(s,id,quiet){
+  if(s.knowledge.indexOf(id)>=0)return;
+  s.knowledge.push(id);
+  var k=null; KNOWLEDGE.forEach(function(x){if(x.id===id)k=x});
+  if(k){ log(s,"縄文の学び「"+k.title+"」を集めた。"); if(!quiet)toast("縄文の学び「"+k.title+"」を集めました"); }
+}
+function syncUnlocks(s,quiet){
+  /* parts by skill / tech */
+  function addPart(id,why){
+    if(s.unlockedParts.indexOf(id)<0){ s.unlockedParts.push(id);
+      log(s,"新しい食材「"+PARTS[id].name+"」が手に入るようになった（"+why+"）。");
+      if(!quiet)toast("新しい食材「"+PARTS[id].name+"」が手に入るようになりました"); }
+  }
+  if(s.huntLevel>=2||hasTech(s,"sekki"))addPart("rib","解体の腕前");
+  if(s.trapLevel>=2||hasTech(s,"trapKai")){addPart("horn","罠の腕前");addPart("hide","罠の腕前");}
+  if(s.huntLevel>=3)addPart("boar","狩りの腕前");
+  if(s.trapLevel>=3)addPart("rabbit","罠の腕前");
+  if(hasTech(s,"kawa")){addPart("fish","川漁と貝採り");addPart("shellfish","川漁と貝採り");}
+  /* recipes */
+  RECIPES.forEach(function(r){
+    if(recipeUnlocked(s,r)&&s.unlockedRecipes.indexOf(r.id)<0){
+      s.unlockedRecipes.push(r.id);
+      log(s,"新しいレシピ「"+r.name+"」を覚えた。");
+      if(!quiet)toast("新しいレシピ「"+r.name+"」を覚えました");
+    }
+  });
+  /* knowledge */
+  if(hasTech(s,"doki"))addKnowledge(s,"doki",quiet);
+  if(hasTech(s,"sekki"))addKnowledge(s,"sekki",quiet);
+  if(hasTech(s,"koeki")){addKnowledge(s,"koeki",quiet);addKnowledge(s,"kaizuka",quiet);}
+  if(hasTech(s,"hozon")||hasTech(s,"chozo"))addKnowledge(s,"hozon",quiet);
+  if(s.shells>=120)addKnowledge(s,"kaizuka",quiet);
+  if(seasonOf(s.day)==="冬")addKnowledge(s,"kisetsu",quiet);
+  if(s.servedCount>=20)addKnowledge(s,"motenashi",quiet);
+  if(s.huntCount>=3)addKnowledge(s,"wanakari",quiet);
+}
+function log(s,text){ s.log.unshift({day:s.day,text:text}); if(s.log.length>90)s.log.length=90; }
+function workerBonus(s,type){
+  var sum=0; s.workers.forEach(function(w){if(w.type===type)sum+=w.level}); return sum;
+}
+function gainWorkerExp(s,type,amount){
+  s.workers.forEach(function(w){
+    if(type&&w.type!==type)return;
+    w.exp+=amount;
+    while(w.exp>=w.level*30){ w.exp-=w.level*30; w.level++;
+      log(s,"仲間の"+w.name+"（"+WORKER_TYPES[w.type].name+"）が Lv"+w.level+" になった。");
+      toast(w.name+"が Lv"+w.level+" になりました"); }
+  });
+}
+function gainSkillExp(s,kind,amount){
+  var lvKey=kind==="trap"?"trapLevel":"huntLevel";
+  var expKey=kind==="trap"?"trapExp":"huntExp";
+  s[expKey]+=amount;
+  while(s[expKey]>=s[lvKey]*40){ s[expKey]-=s[lvKey]*40; s[lvKey]++;
+    var label=kind==="trap"?"罠の腕前":"狩りの腕前";
+    log(s,label+"が Lv"+s[lvKey]+" に上がった。");
+    toast(label+"が Lv"+s[lvKey]+" になりました"); }
+  syncUnlocks(s,false);
+}
+
+/* ================= customers & events ================= */
+function rollEvent(){
+  var total=0; EVENTS.forEach(function(e){total+=e.weight});
+  var r=Math.random()*total;
+  for(var i=0;i<EVENTS.length;i++){ r-=EVENTS[i].weight; if(r<=0)return EVENTS[i].id; }
+  return "none";
+}
+function eventById(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return EVENTS[0]}
+function makeCustomers(s){
+  var season=seasonOf(s.day);
+  var count=3+Math.floor(s.reputation/28);
+  if(s.eventId==="matsuri")count+=2;
+  if(s.eventId==="storm")count-=1;
+  if(season==="冬")count-=1;
+  if(season==="秋")count+=1;
+  count=Math.max(2,Math.min(8,count));
+  var unlocked=RECIPES.filter(function(r){return s.unlockedRecipes.indexOf(r.id)>=0});
+  if(!unlocked.length)unlocked=[RECIPES[0]];
+  var pool=[];
+  unlocked.forEach(function(r){
+    var w=1;
+    if(s.menu.indexOf(r.id)>=0)w+=3;
+    if(season==="冬"&&(r.id==="nikomi"||r.id==="soup"||r.id==="boarNabe"||r.preserved))w+=2;
+    if(season==="夏"&&r.id==="yakizakana")w+=2;
+    if(season==="春"&&r.id==="sansai")w+=2;
+    if(season==="秋"&&(r.id==="kinokoJiru"||r.id==="nutMochi"))w+=2;
+    if(s.eventId==="matsuri"&&r.id==="matsuri")w+=4;
+    for(var i=0;i<w;i++)pool.push(r.id);
+  });
+  var list=[];
+  for(var i=0;i<count;i++){
+    var c=pick(CUSTOMER_TYPES);
+    list.push({name:c.name,say:c.say,order:pick(pool),done:false,special:false});
+  }
+  if(s.eventId==="rare"){
+    var best=unlocked.slice().sort(function(a,b){return b.price-a.price})[0];
+    list.push({name:"遠くの村の長",say:"評判の料理を、ぜひ味わいたい。",order:best.id,done:false,special:true});
+  }
+  return list;
+}
+
+/* ================= actions ================= */
+var S=null;
+function save(){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){} }
+function load(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return null;
+    var s=JSON.parse(raw);
+    if(!s||typeof s.day!=="number")return null;
+    var base=newState();
+    for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
+    sanitizeState(s); ensureStory(s); ensureRegionLearn(s);
+    return s;
+  }catch(e){return null}
+}
+function addItem(s,id,n){
+  s.inventory[id]=(s.inventory[id]||0)+n;
+  if(s.unlockedParts.indexOf(id)<0){ s.unlockedParts.push(id); }
+}
+function huntYield(method){
+  var season=seasonOf(S.day);
+  var loot={};
+  function add(id,n){ if(n>0)loot[id]=(loot[id]||0)+n; }
+  var luck=Math.random();
+  if(method==="trap"){
+    var lv=S.trapLevel+Math.floor(workerBonus(S,"trap")/2);
+    var n=1+Math.floor(lv/2)+(luck>0.55?1:0);
+    if(hasTech(S,"trapKai"))n+=1;
+    if(S.eventId==="bigcatch"||S.eventId==="deer")n+=1;
+    if(S.eventId==="poor"||S.eventId==="storm")n-=1;
+    if(season==="冬")n-=1;
+    n=Math.max(1,n);
+    var pool=["momo","momo","loin","shank","liver"];
+    if(S.unlockedParts.indexOf("horn")>=0)pool.push("horn","hide");
+    if(S.unlockedParts.indexOf("rabbit")>=0)pool.push("rabbit","rabbit");
+    if(S.unlockedParts.indexOf("boar")>=0&&season==="秋")pool.push("boar");
+    for(var i=0;i<n;i++)add(pick(pool),1);
+    gainSkillExp(S,"trap",14); gainWorkerExp(S,"trap",5);
+    return {loot:loot,text:"獣道に罠を仕掛け、夕方まで待った。"};
+  }
+  if(method==="bow"){
+    var lv2=S.huntLevel+Math.floor(workerBonus(S,"hunt")/2);
+    var n2=1+Math.floor(lv2/2)+(luck>0.5?1:0);
+    if(hasTech(S,"sekki"))n2+=1;
+    if(S.eventId==="bigcatch"||S.eventId==="deer")n2+=1;
+    if(S.eventId==="poor"||S.eventId==="storm")n2-=1;
+    if(season==="冬")n2-=1;
+    n2=Math.max(1,n2);
+    var pool2=["momo","loin","loin","liver","shank"];
+    if(S.unlockedParts.indexOf("rib")>=0)pool2.push("rib","rib");
+    if(S.unlockedParts.indexOf("boar")>=0)pool2.push("boar","boar");
+    if(S.unlockedParts.indexOf("hide")>=0)pool2.push("hide");
+    for(var j=0;j<n2;j++)add(pick(pool2),1);
+    gainSkillExp(S,"hunt",14); gainWorkerExp(S,"hunt",5);
+    return {loot:loot,text:"弓を手に森へ入り、獲物を追った。"};
+  }
+  /* gather */
+  var n3=2+(luck>0.6?1:0);
+  if(S.eventId==="bigcatch")n3+=1;
+  if(S.eventId==="poor"||S.eventId==="storm")n3-=1;
+  if(season==="冬")n3-=1;
+  n3=Math.max(1,n3);
+  var pool3=[];
+  if(season==="春")pool3=["greens","greens","greens","nuts","shellfish"];
+  else if(season==="夏")pool3=["fish","fish","shellfish","greens","nuts"];
+  else if(season==="秋")pool3=["nuts","nuts","mushroom","mushroom","greens"];
+  else pool3=["nuts","mushroom","shellfish"];
+  if(!hasTech(S,"kawa"))pool3=pool3.filter(function(id){return id!=="fish"&&id!=="shellfish"});
+  if(!pool3.length)pool3=["nuts","greens"];
+  for(var k=0;k<n3;k++)add(pick(pool3),1);
+  gainSkillExp(S,"trap",6); gainSkillExp(S,"hunt",6);
+  return {loot:loot,text:"川と山を巡り、季節の恵みを集めた。"};
+}
+function doHunt(method){
+  if(S.huntsLeft<=0){toast("今日はもう狩りに出られません。料理と接客をしましょう");return}
+  ensureStory(S);
+  S.huntsLeft--; S.huntCount++; S.todayHunted++;
+  if(method==="gather")S.stats2.gather++; else if(method==="trap")S.stats2.trap++; else S.stats2.bow++;
+  var res=huntYield(method);
+  var names=[];
+  Object.keys(res.loot).forEach(function(id){ addItem(S,id,res.loot[id]); names.push(PARTS[id].name+" ×"+res.loot[id]); });
+  log(S,"狩り・採集で "+names.join("、")+" を手に入れた。");
+  gainKenbun(1,null);
+  syncUnlocks(S,false); save(); render();
+  showResult("獲物が手に入りました",res.text+" 見聞 +1（地域の学びで使えます）。",names);
+}
+function canCook(r){
+  return Object.keys(r.needs).every(function(id){return (S.inventory[id]||0)>=r.needs[id]});
+}
+function doCook(recipeId){
+  var r=recipeById(recipeId);
+  if(!r||!canCook(r))return;
+  Object.keys(r.needs).forEach(function(id){ S.inventory[id]-=r.needs[id]; if(S.inventory[id]<=0)delete S.inventory[id]; });
+  var made=1;
+  var cookLv=workerBonus(S,"cook");
+  if(cookLv>0&&Math.random()<Math.min(0.6,cookLv*0.12)){made=2;}
+  S.dishes[r.id]=(S.dishes[r.id]||0)+made;
+  ensureStory(S);
+  S.cookedCount+=made;
+  S.stats2.cookedBy[r.id]=(S.stats2.cookedBy[r.id]||0)+made;
+  gainWorkerExp(S,"cook",5);
+  log(S,"「"+r.name+"」を"+made+"品作った。");
+  save(); render();
+  showResult("料理ができました","「"+r.name+"」が"+made+"品できました。"+(made>1?"料理人の手際で、余分に1品できました。":""),[r.name+" ×"+made]);
+}
+function priceFor(r,customer){
+  var p=r.price;
+  if(S.menu.indexOf(r.id)>=0)p*=1.1;
+  if(hasTech(S,"hi"))p*=1.15;
+  if(S.eventId==="matsuri")p*=1.25;
+  var season=seasonOf(S.day);
+  if(season==="冬"&&(r.preserved||r.id==="nikomi"||r.id==="soup"||r.id==="boarNabe"))p*=1.2;
+  if(customer&&customer.special)p*=1.8;
+  p+=Math.floor(workerBonus(S,"serve")/3);
+  return Math.max(1,Math.round(p));
+}
+function serveCustomer(idx,dishId){
+  var c=S.customers[idx];
+  if(!c||c.done)return;
+  if(!dishId||(S.dishes[dishId]||0)<=0){toast("出す料理がありません。先に料理を作りましょう");return}
+  S.dishes[dishId]--; if(S.dishes[dishId]<=0)delete S.dishes[dishId];
+  var r=recipeById(dishId);
+  var match=(dishId===c.order);
+  var gain,repChange;
+  if(match){
+    gain=priceFor(r,c);
+    repChange=r.rep+(workerBonus(S,"serve")>=3?1:0);
+    if(c.special)repChange+=2;
+  }else{
+    gain=Math.max(1,Math.round(priceFor(r,c)*0.4));
+    repChange=-2;
+  }
+  S.shells+=gain; S.todayEarned+=gain; S.totalEarned+=gain;
+  S.reputation=Math.max(0,Math.min(100,S.reputation+repChange));
+  ensureStory(S);
+  S.servedCount++; S.todayServed++;
+  if(match){S.stats2.matchServed++;gainKenbun(1,null);}
+  c.done=true; c.servedDish=dishId; c.gain=gain; c.match=match;
+  gainWorkerExp(S,"serve",5);
+  log(S,c.name+"に「"+r.name+"」を出し、貝貨"+gain+"枚を受け取った。"+(match?"注文どおりで喜ばれた。":"注文と違い、少し残念がられた。"));
+  syncUnlocks(S,false); save(); render();
+  showResult(match?"喜ばれました":"別の料理を出しました",
+    c.name+"に「"+r.name+"」を出しました。貝貨 +"+gain+"、評判 "+(repChange>=0?"+":"")+repChange+"。"+(match?" 見聞 +1。":""),
+    ["貝貨 +"+gain]);
+}
+function refuseCustomer(idx){
+  var c=S.customers[idx];
+  if(!c||c.done)return;
+  c.done=true; c.refused=true;
+  S.reputation=Math.max(0,S.reputation-1);
+  log(S,c.name+"をお断りした。評判が少し下がった。");
+  save(); render();
+  showResult("お断りしました",c.name+"には、今日は出せる料理がないと伝えた。評判 -1。",[]);
+}
+function sellPart(id){
+  if((S.inventory[id]||0)<=0)return;
+  var price=PARTS[id].sell*(hasTech(S,"koeki")?2:1);
+  S.inventory[id]--; if(S.inventory[id]<=0)delete S.inventory[id];
+  ensureStory(S);
+  S.shells+=price; S.todayEarned+=price; S.totalEarned+=price; S.stats2.sell++; gainKenbun(1,null);
+  log(S,"「"+PARTS[id].name+"」を交換し、貝貨"+price+"枚を受け取った。");
+  syncUnlocks(S,false); save(); render();
+  showResult("交換しました","「"+PARTS[id].name+"」と引き換えに、貝貨"+price+"枚を受け取りました。遠くの土地の話も聞けて、見聞 +1。",["貝貨 +"+price]);
+}
+function toggleMenu(id){
+  var i=S.menu.indexOf(id);
+  if(i>=0)S.menu.splice(i,1);
+  else{
+    if(S.menu.length>=5){toast("メニューは最大5品までです");return}
+    S.menu.push(id);
+  }
+  save(); render();
+}
+function hire(idx){
+  var c=S.candidates[idx];
+  if(!c)return;
+  if(S.workers.length>=6){toast("仲間は最大6人までです");return}
+  if(S.shells<c.cost){toast("貝貨が足りません");return}
+  S.shells-=c.cost;
+  S.workers.push({name:c.name,type:c.type,level:c.level,exp:0});
+  S.candidates.splice(idx,1);
+  var extra=makeCandidates(S);
+  if(extra.length)S.candidates.push(extra[0]);
+  log(S,c.name+"（"+WORKER_TYPES[c.type].name+"）が仲間に加わった。");
+  save(); render();
+  showResult("仲間が増えました",c.name+"（"+WORKER_TYPES[c.type].name+" Lv"+c.level+"）が一緒に働くことになりました。",[]);
+}
+function learnTech(id){
+  var t=techById(id);
+  if(!t||hasTech(S,id))return;
+  if(S.shells<t.cost){toast("貝貨が足りません");return}
+  if(!t.check(S)){toast("条件がそろっていません："+t.reqText);return}
+  S.shells-=t.cost;
+  S.unlockedTechs.push(id);
+  gainKenbun(2,null);
+  log(S,"技術「"+t.name+"」を覚えた。");
+  syncUnlocks(S,false); save(); render();
+  showResult("技術を覚えました","「"+t.name+"」を覚えました。"+t.desc+" 見聞 +2。",[]);
+}
+function nextDay(){
+  var notes=[];
+  /* wages */
+  var wage=0; S.workers.forEach(function(w){wage+=2+w.level});
+  if(wage>0){
+    var paid=Math.min(S.shells,wage);
+    S.shells-=paid;
+    notes.push("仲間へのお礼として貝貨"+paid+"枚を渡しました。");
+    if(paid<wage){S.reputation=Math.max(0,S.reputation-2);notes.push("貝貨が足りず、評判が少し下がりました。");}
+  }
+  /* spoilage of dishes */
+  var spoiled=[];
+  Object.keys(S.dishes).forEach(function(id){
+    var r=recipeById(id);
+    if(r&&!r.preserved&&S.dishes[id]>0){spoiled.push(r.name+" ×"+S.dishes[id]);delete S.dishes[id];}
+  });
+  if(spoiled.length)notes.push("保存食でない料理（"+spoiled.join("、")+"）は、翌日まで持たず片付けました。");
+  /* summer raw spoilage */
+  if(seasonOf(S.day)==="夏"&&!hasTech(S,"hozon")&&!hasTech(S,"chozo")){
+    var meats=["momo","loin","liver","shank","rib","boar","rabbit","fish"].filter(function(id){return (S.inventory[id]||0)>0});
+    if(meats.length&&Math.random()<0.7){
+      var id=pick(meats); S.inventory[id]--; if(S.inventory[id]<=0)delete S.inventory[id];
+      notes.push("夏の暑さで「"+PARTS[id].name+"」が1つ傷んでしまいました。保存技術や貯蔵穴があると防げます。");
+    }
+  }
+  gainWorkerExp(S,null,6);
+  var summary="貝貨の稼ぎ "+S.todayEarned+"枚、接客 "+S.todayServed+"人、狩り・採集 "+S.todayHunted+"回。";
+  log(S,"1日が終わった。"+summary);
+  S.day++;
+  S.huntsLeft=3+(workerBonus(S,"trap")+workerBonus(S,"hunt")>=6?1:0);
+  S.todayEarned=0; S.todayServed=0; S.todayHunted=0;
+  S.eventId=rollEvent();
+  S.customers=makeCustomers(S);
+  S.candidates=makeCandidates(S);
+  var ev=eventById(S.eventId);
+  log(S,seasonOf(S.day)+"の"+seasonDayOf(S.day)+"日目。"+ev.title+"。");
+  syncUnlocks(S,false); save(); render();
+  showResult(seasonOf(S.day)+"の"+seasonDayOf(S.day)+"日目が始まりました",
+    summary+" "+notes.join(" ")+" 今日は「"+ev.title+"」。"+ev.body,[]);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* ================= regional learning logic ================= */
+var regionFilter="すべて";
+var regionQuery="";
+
+function sanitizeState(s){
+  function num(v,fallback){var n=Number(v);return isFinite(n)?n:fallback}
+  ["day","shells","reputation","trapLevel","trapExp","huntLevel","huntExp","servedCount",
+   "huntCount","cookedCount","totalEarned","huntsLeft","todayEarned","todayServed","todayHunted"]
+   .forEach(function(k){if(s[k]!==undefined)s[k]=num(s[k],0)});
+  if(s.day<1)s.day=1;
+  ["inventory","dishes"].forEach(function(k){
+    if(s[k]&&typeof s[k]==="object")Object.keys(s[k]).forEach(function(id){s[k][id]=num(s[k][id],0)});
+  });
+  if(Array.isArray(s.workers))s.workers.forEach(function(w){w.level=num(w.level,1);w.exp=num(w.exp,0)});
+  if(Array.isArray(s.candidates))s.candidates.forEach(function(c){c.level=num(c.level,1);c.cost=num(c.cost,0)});
+  if(Array.isArray(s.customers))s.customers.forEach(function(c){if(c.gain!==undefined)c.gain=num(c.gain,0)});
+  if(Array.isArray(s.log))s.log.forEach(function(e){e.day=num(e.day,s.day)});
+  if(s.stats2&&typeof s.stats2==="object"){
+    Object.keys(s.stats2).forEach(function(k){
+      if(k==="cookedBy"&&s.stats2[k]&&typeof s.stats2[k]==="object"){
+        Object.keys(s.stats2[k]).forEach(function(id){s.stats2[k][id]=num(s.stats2[k][id],0)});
+      }else s.stats2[k]=num(s.stats2[k],0);
+    });
+  }
+  if(s.story&&typeof s.story==="object"){
+    var st=s.story;
+    ["chapter","baseline","sideDay","notified","endlessCount"].forEach(function(k){if(st[k]!==undefined)st[k]=num(st[k],0)});
+    if(Array.isArray(st.completed))st.completed.forEach(function(c){c.chapter=num(c.chapter,0);c.day=num(c.day,s.day)});
+    if(Array.isArray(st.side))st.side.forEach(function(q){q.qty=num(q.qty,1);q.reward=num(q.reward,0);q.rep=num(q.rep,0)});
+    if(st.endless&&typeof st.endless==="object"){
+      st.endless.baseline=num(st.endless.baseline,0);
+      if(st.endless.obj)st.endless.obj.target=num(st.endless.obj.target,1);
+    }
+  }
+  if(s.regionLearn&&typeof s.regionLearn==="object"){
+    s.regionLearn.points=num(s.regionLearn.points,3);
+    s.regionLearn.travelerDay=num(s.regionLearn.travelerDay,0);
+  }
+  return s;
+}
+function regionById(id){for(var i=0;i<REGIONS.length;i++)if(REGIONS[i].id===id)return REGIONS[i];return REGIONS[0]}
+function ensureRegionLearn(s){
+  var changed=false;
+  if(!s.regionLearn||typeof s.regionLearn!=="object"){
+    var retro=3+Math.min(27,Math.floor((s.servedCount||0)/2)+(s.huntCount||0)+Math.floor((s.cookedCount||0)/3));
+    s.regionLearn={points:retro,unlocked:{},quizzes:{},claimed:{},travelerDay:0,selected:"hokkaido"};
+    if((s.day||1)>1||(s.servedCount||0)>0){
+      log(s,"地域の学びが開いた。これまでの営みから、見聞を"+retro+"得た。北海道には弥生時代がないことから、地域ごとの違いを吸収していこう。");
+    }
+    changed=true;
+  }
+  var rl=s.regionLearn;
+  if(typeof rl.points!=="number"){rl.points=3;changed=true;}
+  ["unlocked","quizzes","claimed"].forEach(function(k){
+    if(!rl[k]||typeof rl[k]!=="object"){rl[k]={};changed=true;}
+  });
+  if(typeof rl.travelerDay!=="number"){rl.travelerDay=0;changed=true;}
+  if(!rl.selected||!REGIONS.some(function(r){return r.id===rl.selected})){rl.selected="hokkaido";changed=true;}
+  return changed;
+}
+function gainKenbun(n,reason){
+  ensureRegionLearn(S);
+  S.regionLearn.points+=n;
+  if(reason)log(S,"見聞を"+n+"得た（"+reason+"）。");
+}
+function regionUnlockedCount(s,region){
+  ensureRegionLearn(s);
+  return region.cards.filter(function(c){return s.regionLearn.unlocked[c.id]}).length;
+}
+function totalUnlockedCards(s){
+  return REGIONS.reduce(function(a,r){return a+regionUnlockedCount(s,r)},0);
+}
+function totalCards(){return REGIONS.reduce(function(a,r){return a+r.cards.length},0)}
+function travelerFact(){
+  var idx=(S.day-1)%REGIONS.length;
+  var region=REGIONS[idx];
+  var next=region.cards[regionUnlockedCount(S,region)];
+  return {region:region,next:next};
+}
+function hearTraveler(){
+  ensureRegionLearn(S);
+  if(S.regionLearn.travelerDay===S.day){toast("今日の旅人の話は、もう聞きました。また明日どうぞ");return}
+  S.regionLearn.travelerDay=S.day;
+  gainKenbun(2,null);
+  var f=travelerFact();
+  log(S,"旅人から"+f.region.name+"の話を聞き、見聞を2得た。");
+  save(); render();
+  showResult("旅人の話 ― "+f.region.name,
+    f.region.catch+(f.next?" 次に開けるカードは「"+f.next.title+"」です。「地域の学び」で見聞を使って吸収しましょう。":" この地域のカードは全部吸収済みです。"),
+    ["見聞 +2"]);
+}
+function unlockRegionCard(regionId,cardId){
+  ensureRegionLearn(S);
+  var region=regionById(regionId);
+  var idx=-1;
+  region.cards.forEach(function(c,i){if(c.id===cardId)idx=i});
+  if(idx<0)return;
+  var card=region.cards[idx];
+  if(S.regionLearn.unlocked[cardId])return;
+  if(idx!==regionUnlockedCount(S,region)){toast("カードは上から順に開きます。先のカードを吸収しましょう");return}
+  var cost=CARD_COSTS[idx];
+  if(S.regionLearn.points<cost){toast("見聞が足りません（"+S.regionLearn.points+"/"+cost+"）。狩りや接客、旅人の話で貯めましょう");return}
+  S.regionLearn.points-=cost;
+  S.regionLearn.unlocked[cardId]=true;
+  S.regionLearn.selected=regionId;
+  log(S,"地域の学び【"+region.name+"】「"+card.title+"」を吸収した。");
+  var loot=["見聞 -"+cost,region.name+" "+regionUnlockedCount(S,region)+"/"+region.cards.length];
+  var complete=regionUnlockedCount(S,region)===region.cards.length;
+  if(complete&&!S.regionLearn.claimed[regionId]){
+    S.regionLearn.claimed[regionId]=true;
+    var rw=applyReward({shells:40,rep:2});
+    loot=loot.concat(rw);
+    log(S,"地域の学び【"+region.name+"】を全部吸収した。報酬：貝貨40枚、評判+2。「地域の試し」に挑める。");
+  }
+  save(); render();
+  showResult("吸収しました ― "+region.name+"「"+card.title+"」",
+    card.body+" "+card.maniak+(complete?" この地域を全部吸収しました。下の「地域の試し」で確かめましょう。":""),
+    loot);
+}
+function answerRegionQuiz(regionId,choiceIdx){
+  ensureRegionLearn(S);
+  var region=regionById(regionId);
+  if(regionUnlockedCount(S,region)<region.cards.length){toast("先にこの地域のカードを全部吸収しましょう");return}
+  if(S.regionLearn.quizzes[regionId]){toast("この地域の試しは、もう果たしています");return}
+  if(choiceIdx!==region.quiz.answer){
+    toast("惜しい。カードを読み返して、もう一度どうぞ");
+    return;
+  }
+  S.regionLearn.quizzes[regionId]=true;
+  gainKenbun(3,null);
+  var loot=applyReward({shells:30,rep:2});
+  loot.push("見聞 +3");
+  log(S,"地域の試し【"+region.name+"】を果たした。"+region.quiz.explain);
+  save(); render();
+  showResult("地域の試し ― "+region.name+"、正解です",region.quiz.explain,loot);
+}
+function regionCardHtml(region,card,idx){
+  var open=!!S.regionLearn.unlocked[card.id];
+  var isNext=idx===regionUnlockedCount(S,region);
+  var cost=CARD_COSTS[idx];
+  if(open){
+    return '<div class="item learn-card"><span class="tag moss">'+esc(card.theme)+'</span> <span class="tag gold">吸収済み</span>'+
+      "<h3>"+esc(card.title)+"</h3><p>"+esc(card.body)+"</p>"+
+      '<div class="maniak"><b>ここがマニアック：</b>'+esc(card.maniak)+"</div>"+
+      (card.caveat?'<p class="caveat">'+esc(card.caveat)+"</p>":"")+
+      '<p class="source-link">出典：<a href="'+esc(card.src[1])+'" target="_blank" rel="noopener">'+esc(card.src[0])+"</a></p></div>";
+  }
+  return '<div class="item learn-card locked"><span class="tag">'+esc(card.theme)+"</span> "+
+    '<span class="tag">見聞 '+cost+"</span><h3>"+esc(card.title)+"</h3>"+
+    "<p>"+(isNext?"見聞を使って吸収できます。":"前のカードを吸収すると開きます。")+"</p>"+
+    '<button data-region-unlock="'+region.id+":"+card.id+'" '+((isNext&&S.regionLearn.points>=cost)?"":"disabled")+">"+
+    (isNext?("見聞"+cost+"で吸収する"):("順番待ち（見聞"+cost+"）"))+"</button>"+
+    (!isNext||S.regionLearn.points>=cost?"":'<p class="muted">見聞があと'+(cost-S.regionLearn.points)+'必要です。狩り・注文どおりの接客・依頼・旅人の話で貯まります。</p>')+
+    "</div>";
+}
+function renderRegionDetail(){
+  ensureRegionLearn(S);
+  var region=regionById(S.regionLearn.selected);
+  var count=regionUnlockedCount(S,region);
+  var q=regionQuery.trim();
+  var cards=region.cards.map(function(card,idx){return {card:card,idx:idx}}).filter(function(x){
+    if(regionFilter!=="すべて"&&x.card.theme!==regionFilter)return false;
+    if(q){
+      var hay=x.card.title+x.card.theme+(S.regionLearn.unlocked[x.card.id]?(x.card.body+x.card.maniak):"");
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  var quizHtml="";
+  if(count===region.cards.length){
+    if(S.regionLearn.quizzes[region.id]){
+      quizHtml='<div class="quiz-box"><h3>地域の試し ― '+esc(region.name)+'</h3><p><span class="tag gold">果たしました</span></p><p>'+esc(region.quiz.explain)+"</p></div>";
+    }else{
+      quizHtml='<div class="quiz-box"><h3>地域の試し ― '+esc(region.name)+'</h3><p>'+esc(region.quiz.q)+'</p><div class="quiz-options">'+
+        region.quiz.options.map(function(opt,i){
+          return '<button class="sub" data-region-quiz="'+region.id+":"+i+'">'+esc(opt)+"</button>";
+        }).join("")+"</div><p class=\"muted\">正解すると貝貨30枚、評判+2、見聞+3。間違えても何度でも挑めます。</p></div>";
+    }
+  }else{
+    quizHtml='<div class="quiz-box"><h3>地域の試し ― '+esc(region.name)+'</h3><p class="muted">この地域のカードを全部（'+count+" / "+region.cards.length+'）吸収すると、確かめのクイズが開きます。</p></div>';
+  }
+  document.getElementById("regionDetail").innerHTML=
+    '<div class="region-head" style="background:'+region.color+'"><div class="big-kanji" aria-hidden="true">'+esc(region.kanji)+"</div>"+
+    '<span class="tag">'+esc(region.name)+"</span> <span class=\"tag\">吸収 "+count+" / "+region.cards.length+"</span>"+
+    (S.regionLearn.quizzes[region.id]?' <span class="tag">試し済み</span>':"")+
+    "<h3>"+esc(region.catch)+"</h3></div>"+
+    '<div class="grid">'+
+    '<div class="item"><h3>稲作との関係</h3><p>'+esc(region.rice)+"</p></div>"+
+    '<div class="item"><h3>食べもの</h3><p>'+esc(region.food)+"</p></div>"+
+    '<div class="item"><h3>土器・もの</h3><p>'+esc(region.pottery)+"</p></div>"+
+    '<div class="item"><h3>住まい</h3><p>'+esc(region.settlement)+"</p></div>"+
+    "</div>"+
+    '<p style="margin-top:12px"><b>博物館で見る：</b>'+region.museums.map(function(m){
+      return '<a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.name)+"</a>";
+    }).join("／")+'<span class="muted">（開館時間は変わることがあるので、出かける前に公式情報で確認してください）</span></p>'+
+    (cards.length?'<div class="grid">'+cards.map(function(x){return regionCardHtml(region,x.card,x.idx)}).join("")+"</div>"
+      :'<p class="muted" style="margin-top:12px">条件に合うカードがありません。絞り込みや言葉を変えてみましょう。</p>')+
+    quizHtml;
+  /* chips + filters */
+  document.getElementById("regionChips").innerHTML=REGIONS.map(function(r){
+    var c=regionUnlockedCount(S,r);
+    return '<button data-region-select="'+r.id+'" aria-pressed="'+(r.id===region.id)+"\">"+esc(r.name)+
+      "<small>"+c+" / "+r.cards.length+(S.regionLearn.quizzes[r.id]?"・試し済み":"")+"</small></button>";
+  }).join("");
+  document.getElementById("regionFilters").innerHTML=REGION_THEMES.map(function(t){
+    return '<button data-region-filter="'+esc(t)+'" aria-pressed="'+(t===regionFilter)+"\">"+esc(t)+"</button>";
+  }).join("");
+}
+function renderRegions(){
+  ensureRegionLearn(S);
+  var total=totalCards(), got=totalUnlockedCards(S);
+  var quizzes=REGIONS.filter(function(r){return S.regionLearn.quizzes[r.id]}).length;
+  var pct=total?Math.round(got/total*100):0;
+  document.getElementById("regionSummary").innerHTML=
+    '<p><span class="kenbun-badge">見聞 '+S.regionLearn.points+"</span> "+
+    "<b>吸収した知識 "+got+" / "+total+"枚</b>（"+pct+"%）／地域の試し "+quizzes+" / "+REGIONS.length+"</p>"+
+    '<div class="region-progress" role="progressbar" aria-valuenow="'+got+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-label="地域の知識の吸収具合"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="muted">見聞の貯め方：狩り・採集 +1、注文どおりの接客 +1、交換 +1、依頼の達成 +2、技術を覚える +2、物語の章を果たす +5、旅人の話（1日1回）+2。</p>';
+  var f=travelerFact();
+  var heard=S.regionLearn.travelerDay===S.day;
+  document.getElementById("travelerBox").innerHTML=
+    "<p>遠くの土地を巡ってきた旅人が、<b>"+esc(f.region.name)+"</b>の話をしてくれます。「"+esc(f.region.catch)+"」"+
+    (f.next?" 次のカード「"+esc(f.next.title)+"」の手がかりも聞けます。":"")+"</p>"+
+    '<button data-traveler="1" '+(heard?"disabled":"")+">"+(heard?"今日の話は聞きました（また明日）":"話を聞く（見聞 +2）")+"</button>";
+  document.getElementById("regionTimeline").innerHTML=REGIONS.map(function(r){
+    return '<div class="timeline-row"><div class="timeline-name">'+esc(r.name)+'</div><div class="timeline-blocks">'+
+      r.periods.map(function(p){
+        return '<div class="period-block period-'+p.kind+'"><b>'+esc(p.name)+"</b>"+esc(p.dates)+"</div>";
+      }).join("")+"</div></div>";
+  }).join("");
+  document.getElementById("riceCompare").innerHTML=RICE_ROWS.map(function(row){
+    return '<div class="compare-row"><b>'+esc(row[0])+"</b><div><b>"+esc(row[1])+"</b><br>"+esc(row[2])+"</div></div>";
+  }).join("");
+  document.getElementById("misconceptions").innerHTML=MISCONCEPTIONS.map(function(m){
+    return '<div class="compare-row"><b>'+esc(m[0])+"</b><div>"+esc(m[1])+"</div></div>";
+  }).join("");
+  renderRegionDetail();
+}
+
+/* ================= story / quest logic ================= */
+function ensureStory(s){
+  var changed=false;
+  if(!s.stats2||typeof s.stats2!=="object"){s.stats2={matchServed:0,gather:0,trap:0,bow:0,sell:0,sideDone:0,cookedBy:{}};changed=true;}
+  ["matchServed","gather","trap","bow","sell","sideDone"].forEach(function(k){
+    if(typeof s.stats2[k]!=="number"){s.stats2[k]=0;changed=true;}
+  });
+  if(!s.stats2.cookedBy||typeof s.stats2.cookedBy!=="object"){s.stats2.cookedBy={};changed=true;}
+  if(!s.story||typeof s.story!=="object"){
+    s.story={chapter:0,phase:"intro",baseline:0,choices:[],completed:[],side:[],sideDay:0,notified:-1,endless:null,endlessCount:0};
+    changed=true;
+  }
+  var st=s.story;
+  if(typeof st.chapter!=="number")st.chapter=0;
+  if(!st.phase)st.phase=st.chapter>=CHAPTERS.length?"epilogue":"intro";
+  if(!Array.isArray(st.choices))st.choices=[];
+  if(!Array.isArray(st.completed))st.completed=[];
+  if(!Array.isArray(st.side))st.side=[];
+  if(typeof st.sideDay!=="number")st.sideDay=0;
+  if(typeof st.endlessCount!=="number")st.endlessCount=0;
+  if(st.sideDay!==s.day){
+    var hadDay=st.sideDay!==0;
+    st.side=makeSideQuests(s);
+    st.sideDay=s.day;
+    changed=true;
+    if(hadDay)log(s,"村の人から、新しい依頼が届いた。");
+  }
+  return changed;
+}
+function makeSideQuests(s){
+  var unlocked=RECIPES.filter(function(r){return s.unlockedRecipes.indexOf(r.id)>=0});
+  if(!unlocked.length)unlocked=[RECIPES[0]];
+  var parts=s.unlockedParts.filter(function(id){return PARTS[id]});
+  if(!parts.length)parts=["momo"];
+  var people=shuffle(SIDE_PEOPLE);
+  var kinds=shuffle(["dish","part","dish"]);
+  var list=[];
+  for(var i=0;i<3;i++){
+    var person=people[i%people.length];
+    if(kinds[i]==="dish"){
+      var r=pick(unlocked), qty=rand(1,2);
+      list.push({kind:"dish",targetId:r.id,qty:qty,person:person.name,kanji:person.kanji,color:person.color,say:person.say,
+        reward:Math.round(r.price*qty*1.7)+10,rep:qty>1?2:1,done:false});
+    }else{
+      var pid=pick(parts), q2=rand(2,3);
+      list.push({kind:"part",targetId:pid,qty:q2,person:person.name,kanji:person.kanji,color:person.color,say:person.say,
+        reward:PARTS[pid].sell*q2*2+8,rep:1,done:false});
+    }
+  }
+  return list;
+}
+function objectiveRaw(s,obj){
+  ensureStory(s);
+  switch(obj.kind){
+    case "matchServe": return s.stats2.matchServed;
+    case "serve": return s.servedCount;
+    case "hunt": return s.huntCount;
+    case "gather": return s.stats2.gather;
+    case "cook": return s.cookedCount;
+    case "cookAny": return obj.ids.reduce(function(a,id){return a+(s.stats2.cookedBy[id]||0)},0);
+    case "sell": return s.stats2.sell;
+    case "earn": return s.totalEarned;
+    case "rep": return s.reputation;
+    case "workers": return s.workers.length;
+    case "recipes": return s.unlockedRecipes.length;
+    case "tech": return hasTech(s,obj.tech)?1:0;
+    default: return 0;
+  }
+}
+function isThreshold(obj){return ["rep","workers","recipes","tech"].indexOf(obj.kind)>=0}
+function objectiveProgress(s,obj,baseline){
+  var raw=objectiveRaw(s,obj);
+  var cur=isThreshold(obj)?raw:Math.max(0,raw-(baseline||0));
+  return {cur:Math.min(cur,obj.target),target:obj.target,done:cur>=obj.target};
+}
+function rewardText(rw){
+  if(!rw)return "";
+  var bits=[];
+  if(rw.shells)bits.push("貝貨 "+rw.shells+"枚");
+  if(rw.rep)bits.push("評判 +"+rw.rep);
+  if(rw.items)Object.keys(rw.items).forEach(function(id){bits.push(PARTS[id].name+" ×"+rw.items[id])});
+  return bits.join("、");
+}
+function applyReward(rw){
+  var loot=[];
+  if(!rw)return loot;
+  if(rw.shells){S.shells+=rw.shells;loot.push("貝貨 +"+rw.shells);}
+  if(rw.rep){S.reputation=Math.max(0,Math.min(100,S.reputation+rw.rep));loot.push("評判 +"+rw.rep);}
+  if(rw.items)Object.keys(rw.items).forEach(function(id){
+    addItem(S,id,rw.items[id]);loot.push(PARTS[id].name+" ×"+rw.items[id]);
+  });
+  return loot;
+}
+function acceptChapter(choiceIdx){
+  ensureStory(S);
+  var ch=CHAPTERS[S.story.chapter];
+  if(!ch||S.story.phase!=="intro")return;
+  var choice=ch.choices[choiceIdx]||ch.choices[0];
+  S.story.phase="active";
+  S.story.baseline=objectiveRaw(S,ch.obj);
+  S.story.notified=-1;
+  S.story.choices.push({chapter:S.story.chapter,label:choice.label});
+  var loot=applyReward(choice.bonus);
+  log(S,"物語 第"+(S.story.chapter+1)+"章「"+ch.title+"」が始まった。選択："+choice.label+"。");
+  syncUnlocks(S,false); save(); render();
+  showResult("第"+(S.story.chapter+1)+"章「"+ch.title+"」",
+    "「"+choice.label+"」を選んだ。目標は「"+ch.obj.label+"」。"+ch.hint,loot);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function claimChapter(){
+  ensureStory(S);
+  var idx=S.story.chapter, ch=CHAPTERS[idx];
+  if(!ch||S.story.phase!=="active")return;
+  if(!objectiveProgress(S,ch.obj,S.story.baseline).done){toast("目標はまだ達成できていません");return}
+  var loot=applyReward(ch.reward);
+  gainKenbun(5,null); loot.push("見聞 +5");
+  var choiceLabel="";
+  S.story.choices.forEach(function(c){if(c.chapter===idx)choiceLabel=c.label});
+  S.story.completed.push({chapter:idx,title:ch.title,choice:choiceLabel,outro:ch.outro,day:S.day});
+  S.story.chapter=idx+1;
+  S.story.phase=S.story.chapter>=CHAPTERS.length?"epilogue":"intro";
+  S.story.baseline=0; S.story.notified=-1;
+  log(S,"物語 第"+(idx+1)+"章「"+ch.title+"」を果たした。報酬："+rewardText(ch.reward)+"。");
+  syncUnlocks(S,false); save(); render();
+  showResult("第"+(idx+1)+"章「"+ch.title+"」を果たしました",
+    ch.outro+(S.story.phase==="epilogue"?" 物語は完結です。「物語・クエスト」で季節の挑戦にも挑めます。":" 次の章が「物語・クエスト」で待っています。"),loot);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function deliverSideQuest(i){
+  ensureStory(S);
+  var q=S.story.side[i];
+  if(!q||q.done)return;
+  var have=q.kind==="dish"?(S.dishes[q.targetId]||0):(S.inventory[q.targetId]||0);
+  var name=q.kind==="dish"?recipeById(q.targetId).name:PARTS[q.targetId].name;
+  if(have<q.qty){toast(name+"が足りません（"+have+"/"+q.qty+"）");return}
+  if(q.kind==="dish"){S.dishes[q.targetId]-=q.qty;if(S.dishes[q.targetId]<=0)delete S.dishes[q.targetId];}
+  else{S.inventory[q.targetId]-=q.qty;if(S.inventory[q.targetId]<=0)delete S.inventory[q.targetId];}
+  q.done=true;
+  S.stats2.sideDone++;
+  gainKenbun(2,null);
+  var loot=applyReward({shells:q.reward,rep:q.rep});
+  log(S,q.person+"の依頼を果たし、「"+name+"」×"+q.qty+"を渡した。貝貨"+q.reward+"枚を受け取った。");
+  syncUnlocks(S,false); save(); render();
+  showResult("依頼を果たしました",q.person+"に「"+name+"」×"+q.qty+"を渡しました。ありがとう、と喜ばれました。見聞 +2。",loot);
+}
+function startEndless(){
+  ensureStory(S);
+  if(S.story.phase!=="epilogue"||S.story.endless)return;
+  var season=seasonOf(S.day);
+  var templates=[
+    {kind:"matchServe",target:10,label:"注文どおりの料理を10人に出す"},
+    {kind:"cook",target:12,label:"料理を合計12品作る"},
+    {kind:"hunt",target:6,label:"狩り・採集を6回する"},
+    {kind:"earn",target:250,label:"貝貨を合計250枚稼ぐ（交換の稼ぎも含む）"},
+    {kind:"gather",target:5,label:"川と山で採集を5回する"},
+    {kind:"sell",target:6,label:"食材・部位を交換して貝貨にする（6回）"}
+  ];
+  var obj=templates[S.story.endlessCount%templates.length];
+  S.story.endless={title:season+"の挑戦 その"+(S.story.endlessCount+1),obj:obj,
+    baseline:objectiveRaw(S,obj),reward:{shells:90+S.story.endlessCount*15,rep:4}};
+  log(S,"季節の挑戦「"+S.story.endless.title+"」を受けた。目標："+obj.label+"。");
+  save(); render();
+  showResult(S.story.endless.title,"目標は「"+obj.label+"」。報酬は"+rewardText(S.story.endless.reward)+"です。",[]);
+}
+function claimEndless(){
+  ensureStory(S);
+  var e=S.story.endless;
+  if(!e)return;
+  if(!objectiveProgress(S,e.obj,e.baseline).done){toast("目標はまだ達成できていません");return}
+  var loot=applyReward(e.reward);
+  gainKenbun(3,null); loot.push("見聞 +3");
+  S.story.endlessCount++;
+  S.story.endless=null;
+  log(S,"季節の挑戦を果たした（通算"+S.story.endlessCount+"回）。");
+  syncUnlocks(S,false); save(); render();
+  showResult("季節の挑戦を果たしました","季節は巡り、店の明かりは今日も温かい。次の挑戦も「物語・クエスト」から受けられます。",loot);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function dialogueHtml(lines){
+  return '<div class="dialogue">'+lines.map(function(l){
+    var me=l[0].indexOf("あなた")===0;
+    return '<div class="line'+(me?" me":"")+'"><div class="avatar" style="background:'+l[2]+'" aria-hidden="true">'+esc(l[1])+"</div>"+
+      '<div class="bubble"><div class="who">'+esc(l[0])+"</div>"+esc(l[3])+"</div></div>";
+  }).join("")+"</div>";
+}
+function objectiveHtml(obj,baseline,hint){
+  var pr=objectiveProgress(S,obj,baseline);
+  var pct=pr.target?Math.min(100,Math.round(pr.cur/pr.target*100)):100;
+  return '<div class="objective"><h3>目標：'+esc(obj.label)+"</h3>"+
+    '<div class="qbar" role="progressbar" aria-valuenow="'+pr.cur+'" aria-valuemin="0" aria-valuemax="'+pr.target+'" aria-label="目標の進み具合"><i style="width:'+pct+'%"></i></div>'+
+    "<p><b>"+pr.cur+" / "+pr.target+"</b>"+(pr.done?' <span class="tag gold">達成しました</span>':"")+"</p>"+
+    (hint?'<p class="muted">'+esc(hint)+"</p>":"")+"</div>";
+}
+function renderStory(){
+  ensureStory(S);
+  var st=S.story;
+  /* strip on the main screen */
+  var strip=document.getElementById("questStrip");
+  if(strip){
+    var stripHtml="", ready=false;
+    if(st.phase==="epilogue"){
+      if(st.endless){
+        var ep=objectiveProgress(S,st.endless.obj,st.endless.baseline);
+        ready=ep.done;
+        stripHtml='<span class="qtitle">季節の挑戦：'+esc(st.endless.title)+"</span><span>"+esc(st.endless.obj.label)+"（"+ep.cur+"/"+ep.target+"）</span>";
+      }else{
+        stripHtml='<span class="qtitle">物語は完結しました</span><span>村の名店として、季節の挑戦と日替わりの依頼が待っています。</span>';
+      }
+    }else{
+      var ch0=CHAPTERS[st.chapter];
+      if(st.phase==="intro"){
+        stripHtml='<span class="qtitle">物語 第'+(st.chapter+1)+"章「"+esc(ch0.title)+'」</span><span>新しい章が始まります。村の人と話しましょう。</span>';
+      }else{
+        var p0=objectiveProgress(S,ch0.obj,st.baseline);
+        ready=p0.done;
+        stripHtml='<span class="qtitle">物語 第'+(st.chapter+1)+"章「"+esc(ch0.title)+'」</span><span>'+esc(ch0.obj.label)+"（"+p0.cur+"/"+p0.target+"）"+(ready?" ― 報酬を受け取れます":"")+"</span>";
+      }
+    }
+    strip.className="quest-strip"+(ready?" ready":"");
+    strip.innerHTML=stripHtml+'<button class="'+(ready?"":"moss")+' small grow" data-goto-tab="story">'+(ready?"報酬を受け取る":"物語・クエストを開く")+"</button>";
+    if(ready&&st.phase==="active"&&st.notified!==st.chapter){
+      st.notified=st.chapter; save();
+      toast("物語の目標を達成しました。「物語・クエスト」で報酬を受け取れます");
+    }
+  }
+  /* chapter path */
+  document.getElementById("storyPath").innerHTML=CHAPTERS.map(function(ch,i){
+    var cls=i<st.completed.length?"done":(i===st.chapter&&st.phase!=="epilogue"?"now":"");
+    var mark=i<st.completed.length?"済":ch.kanji;
+    return '<div class="path-node '+cls+'"><span class="dot">'+mark+"</span>第"+(i+1)+"章<br>"+esc(ch.title)+"</div>";
+  }).join("");
+  /* main chapter */
+  var main=document.getElementById("storyMain");
+  if(st.phase==="epilogue"){
+    var eHtml='<div class="scene" style="background:linear-gradient(125deg,#8a6a1c,#c9971c 55%,#b4552d)">'+
+      '<span class="big-kanji" aria-hidden="true">名</span>'+
+      '<span class="tag">完結</span><span class="tag">村の名店</span>'+
+      "<h3>物語は完結しました</h3><p>竪穴式住居の一角から始まった店は、村の名店になりました。ここからは、季節の挑戦と日替わりの依頼で店を育て続けましょう。</p></div>"+
+      dialogueHtml([
+        ["村の長老","長","#7a5230","この店の明かりは、村の誇りじゃ。"],
+        ["ハル","ハ","#5c7a3a","店主、これからも一緒に。季節は巡り続けます。"],
+        ["あなた（店主）","店","#b4552d","狩って、煮て、もてなす。明日も、いい料理を出そう。"]
+      ]);
+    if(st.endless){
+      var epr=objectiveProgress(S,st.endless.obj,st.endless.baseline);
+      eHtml+='<div class="objective"><h3>'+esc(st.endless.title)+"："+esc(st.endless.obj.label)+"</h3>"+
+        '<div class="qbar" role="progressbar" aria-valuenow="'+epr.cur+'" aria-valuemin="0" aria-valuemax="'+epr.target+'"><i style="width:'+Math.round(epr.cur/epr.target*100)+'%"></i></div>'+
+        "<p><b>"+epr.cur+" / "+epr.target+"</b>／報酬："+esc(rewardText(st.endless.reward))+"</p>"+
+        '<div class="row"><button data-endless-claim="1" '+(epr.done?"":"disabled")+">報酬を受け取る</button>"+
+        '<button class="sub" data-goto-tab="today">今日のお店へ</button></div></div>';
+    }else{
+      eHtml+='<p style="margin-top:16px"><button data-endless-start="1">季節の挑戦を受ける（通算'+st.endlessCount+'回達成）</button></p>';
+    }
+    main.innerHTML=eHtml;
+  }else{
+    var ch=CHAPTERS[st.chapter];
+    var html='<div class="scene" style="background:linear-gradient(125deg,'+ch.color+','+ch.color+'cc 55%,#3a2a1c)">'+
+      '<span class="big-kanji" aria-hidden="true">'+ch.kanji+"</span>"+
+      '<span class="tag">第'+(st.chapter+1)+"章 / 全"+CHAPTERS.length+'章</span><span class="tag">'+esc(ch.season)+"の物語</span>"+
+      "<h3>"+esc(ch.title)+"</h3><p>"+esc(ch.place)+"</p></div>"+
+      dialogueHtml(ch.lines);
+    if(st.phase==="intro"){
+      html+=objectiveHtml(ch.obj,objectiveRaw(S,ch.obj),ch.hint)+
+        '<p style="margin-top:12px"><b>果たすと：</b>'+esc(rewardText(ch.reward))+"</p>"+
+        '<h3 style="margin-top:16px">どう始める？</h3><div class="choice-grid">'+
+        ch.choices.map(function(c,i){
+          return '<button data-story-choice="'+i+'">'+esc(c.label)+"<small>"+esc(c.desc)+"／この選択で章が始まります</small></button>";
+        }).join("")+"</div>";
+    }else{
+      var pr=objectiveProgress(S,ch.obj,st.baseline);
+      html+=objectiveHtml(ch.obj,st.baseline,ch.hint)+
+        '<p style="margin-top:12px"><b>果たすと：</b>'+esc(rewardText(ch.reward))+"</p>"+
+        '<div class="row" style="margin-top:12px"><button data-story-claim="1" '+(pr.done?"":"disabled")+">"+
+        (pr.done?"目標を果たした ― 報酬を受け取る":"目標を果たすと報酬を受け取れます")+"</button>"+
+        '<button class="sub" data-goto-tab="today">今日のお店で進める</button></div>';
+    }
+    main.innerHTML=html;
+  }
+  /* side quests */
+  document.getElementById("sideQuestGrid").innerHTML=st.side.map(function(q,i){
+    var isDish=q.kind==="dish";
+    var name=isDish?recipeById(q.targetId).name:PARTS[q.targetId].name;
+    var kanji=isDish?recipeById(q.targetId).kanji:PARTS[q.targetId].kanji;
+    var have=isDish?(S.dishes[q.targetId]||0):(S.inventory[q.targetId]||0);
+    return '<div class="item'+(q.done?" side-done":"")+'">'+
+      '<div class="row"><div class="avatar" style="background:'+(/^#[0-9a-fA-F]{3,8}$/.test(q.color)?q.color:"#7a5230")+'" aria-hidden="true">'+esc(q.kanji)+"</div>"+
+      '<div class="grow"><h3>'+esc(q.person)+'の依頼</h3><span class="tag'+(q.done?" moss":" gold")+'">'+(q.done?"果たしました":"今日中")+"</span></div></div>"+
+      "<p>「"+esc(q.say)+"」</p>"+
+      "<p><b>"+esc(name)+" ×"+q.qty+"</b> を渡す（今ある数 "+have+" / "+q.qty+"）</p>"+
+      "<p>お礼：貝貨 "+q.reward+"枚、評判 +"+q.rep+"</p>"+
+      (q.done?"":'<button data-side-deliver="'+i+'" '+(have>=q.qty?"":"disabled")+">"+esc(name)+"を渡す</button>"+
+        (have>=q.qty?"":'<p class="muted">'+(isDish?"「今日のお店」で料理を作りましょう。":"狩り・採集で集めましょう。")+"</p>"))+
+      "</div>";
+  }).join("")||'<p class="muted">今日の依頼はありません。</p>';
+  /* memory */
+  document.getElementById("storyMemory").innerHTML=st.completed.length?
+    st.completed.slice().reverse().map(function(c){
+      return '<div class="memory-item"><h3>第'+(Number(c.chapter)+1)+"章「"+esc(c.title)+'」 <span class="tag moss">'+esc(c.day)+"日目に達成</span></h3>"+
+        (c.choice?'<p class="muted">選択：'+esc(c.choice)+"</p>":"")+
+        "<p>"+esc(c.outro)+"</p></div>";
+    }).join(""):
+    '<p class="muted">まだ章を果たしていません。最初の章から、村の記憶が刻まれていきます。</p>';
+}
+
+/* ================= rendering ================= */
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function needsHtml(r){
+  return Object.keys(r.needs).map(function(id){
+    var have=S.inventory[id]||0, need=r.needs[id];
+    var cls=have>=need?"":"lack";
+    return '<span class="'+cls+'">'+esc(PARTS[id].name)+" "+have+"/"+need+"</span>";
+  }).join("、");
+}
+function toast(msg){
+  var el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove("show")},3200);
+}
+function showResult(title,body,loot){
+  var box=document.getElementById("resultBox");
+  var lootHtml=loot&&loot.length?'<div class="loot">'+loot.map(function(x){return "<span>"+esc(x)+"</span>"}).join("")+"</div>":"";
+  box.innerHTML="<h3>"+esc(title)+"</h3><p>"+esc(body)+"</p>"+lootHtml;
+}
+function render(){
+  if(ensureStory(S)||ensureRegionLearn(S))save();
+  var season=seasonOf(S.day);
+  /* status */
+  document.getElementById("statusInner").innerHTML=
+    '<span class="stat"><span class="season-badge season-'+season+'">'+season+"</span>"+
+      yearOf(S.day)+"年目 "+season+"の"+seasonDayOf(S.day)+"日目 <small>（通算"+S.day+"日目）</small></span>"+
+    '<span class="stat"><span class="coin" aria-hidden="true"></span>貝貨 '+S.shells+"枚</span>"+
+    '<span class="stat">評判 '+S.reputation+'<span class="repbar"><i style="width:'+S.reputation+'%"></i></span></span>'+
+    '<span class="stat"><small>罠の腕前</small> Lv'+S.trapLevel+"</span>"+
+    '<span class="stat"><small>狩りの腕前</small> Lv'+S.huntLevel+"</span>"+
+    '<span class="stat"><small>接客した人数</small> '+S.servedCount+"人</span>"+
+    '<span class="stat"><small>狩りの合計</small> '+S.huntCount+"回</span>"+
+    '<span class="stat"><small>見聞</small> '+S.regionLearn.points+"</span>";
+  var hero=document.getElementById("hero");
+  hero.setAttribute("data-season",season);
+  var seasonWord={"春":"山菜と貝の春","夏":"川魚の夏","秋":"栗・どんぐりとサケの秋","冬":"蓄えとシカ・イノシシの冬"}[season];
+  document.getElementById("heroCaption").textContent=seasonWord+" ― 復元模型をもとに描いた縄文の村";
+  var ev=eventById(S.eventId);
+  document.getElementById("eventBanner").innerHTML="<b>今日の知らせ："+esc(ev.title)+"</b><br>"+esc(ev.body);
+  /* steps */
+  var waiting=S.customers.filter(function(c){return !c.done}).length;
+  var dishTotal=Object.keys(S.dishes).reduce(function(a,id){return a+S.dishes[id]},0);
+  var steps=[
+    {label:"1. 狩り・採集（残り"+S.huntsLeft+"回）",done:S.huntsLeft<=0,now:S.huntsLeft>0},
+    {label:"2. 料理（作り置き"+dishTotal+"品）",done:dishTotal>0&&waiting===0,now:S.huntsLeft<=0&&waiting>0},
+    {label:"3. 接客（残り"+waiting+"人）",done:waiting===0,now:waiting>0&&dishTotal>0},
+    {label:"4. 次の日へ",done:false,now:waiting===0&&S.huntsLeft<=0}
+  ];
+  document.getElementById("steps").innerHTML=steps.map(function(st){
+    return '<div class="step'+(st.done?" done":st.now?" now":"")+'">'+esc(st.label)+"</div>";
+  }).join("");
+  /* hunt */
+  document.getElementById("huntInfo").textContent=
+    "今日はあと"+S.huntsLeft+"回出られます。"+season+"は"+
+    ({"春":"山菜が豊富です。","夏":"川魚がよく獲れますが、生肉が傷みやすい季節です。","秋":"木の実・きのこ・イノシシが豊富。冬の保存食を仕込む好機です。","冬":"獲物が少なめです。保存食と在庫が頼りです。"}[season])+
+    " 罠の腕前 Lv"+S.trapLevel+"（経験 "+S.trapExp+"/"+(S.trapLevel*40)+"）、狩りの腕前 Lv"+S.huntLevel+"（経験 "+S.huntExp+"/"+(S.huntLevel*40)+"）。";
+  var huntCards=[
+    {id:"trap",title:"罠を仕掛ける",kanji:"罠",color:"#5c7a3a",desc:"森の縁に陥し穴を列にして掘り、底に杭を立てて枝葉で隠します。罠の腕前と罠師の仲間が効きます。角・皮・ウサギは腕前が上がると獲れます。"},
+    {id:"bow",title:"弓で狩る",kanji:"弓",color:"#b4552d",desc:"木の弓に小さな石の矢じりをつけ、小さな猟犬と森でシカを追います。狩りの腕前と狩人の仲間が効きます。肋やイノシシは腕前が上がると獲れます。"},
+    {id:"gather",title:"川と山で集める",kanji:"採",color:"#3e7d8c",desc:"季節の恵みを集めます。春は山菜、夏は川魚、秋は栗・どんぐり・クルミときのこ、冬は蓄えた木の実。魚と貝には「川漁と貝採り」が必要です。"}
+  ];
+  document.getElementById("huntGrid").innerHTML=huntCards.map(function(h){
+    return '<div class="item"><div class="row"><div class="part-art" style="background:'+h.color+'">'+h.kanji+"</div>"+
+      "<h3>"+h.title+"</h3></div><p>"+h.desc+"</p>"+
+      '<button data-hunt="'+h.id+'" '+(S.huntsLeft<=0?"disabled":"")+">"+h.title+"（残り"+S.huntsLeft+"回）</button></div>";
+  }).join("");
+  /* cook */
+  var unlockedRecipes=RECIPES.filter(function(r){return S.unlockedRecipes.indexOf(r.id)>=0});
+  document.getElementById("cookGrid").innerHTML=unlockedRecipes.map(function(r){
+    var ok=canCook(r);
+    return '<div class="item"><div class="dish-art"><span class="steam"></span>'+r.kanji+"</div>"+
+      "<h3>"+esc(r.name)+(r.preserved?' <span class="tag moss">保存食</span>':"")+"</h3>"+
+      "<p>"+esc(r.desc)+"</p>"+
+      '<p class="needs">必要な食材：'+needsHtml(r)+"</p>"+
+      '<p>値段の目安 <span class="price">貝貨'+priceFor(r,null)+"枚</span>／作り置き "+(S.dishes[r.id]||0)+"品</p>"+
+      '<button data-cook="'+r.id+'" '+(ok?"":"disabled")+">"+esc(r.name)+"を作る</button></div>";
+  }).join("")||'<p class="muted">作れるレシピがまだありません。</p>';
+  /* customers */
+  document.getElementById("customerGrid").innerHTML=S.customers.map(function(c,i){
+    var order=recipeById(c.order);
+    if(c.done){
+      var msg=c.refused?"お断りしました。":("「"+recipeById(c.servedDish).name+"」を出して、貝貨"+c.gain+"枚を受け取りました。"+(c.match?"注文どおりで喜ばれました。":"注文とは違う料理でした。"));
+      return '<div class="item"><h3>'+esc(c.name)+(c.special?' <span class="tag gold">珍しい客</span>':"")+"</h3><p>"+esc(msg)+"</p></div>";
+    }
+    var haveOrder=(S.dishes[c.order]||0)>0;
+    var dishOptions=Object.keys(S.dishes).filter(function(id){return S.dishes[id]>0}).map(function(id){
+      return '<option value="'+id+'">'+esc(recipeById(id).name)+"（"+S.dishes[id]+"品）</option>";
+    }).join("");
+    return '<div class="item"><h3>'+esc(c.name)+(c.special?' <span class="tag gold">珍しい客</span>':"")+"</h3>"+
+      "<p>「"+esc(c.say)+"」</p>"+
+      '<p>注文：<b>'+esc(order.name)+"</b>（貝貨"+priceFor(order,c)+"枚の見込み）／作り置き "+(S.dishes[c.order]||0)+"品</p>"+
+      '<div class="row"><button data-serve="'+i+'" '+(haveOrder?"":"disabled")+">注文の料理を出す</button></div>"+
+      (dishOptions?
+        '<div class="row" style="margin-top:10px"><select id="alt-'+i+'" aria-label="別の料理を選ぶ">'+dishOptions+"</select>"+
+        '<button class="sub small" data-serve-alt="'+i+'">別の料理を出す</button></div>'
+        :'<p class="muted">出せる料理がありません。上の「料理する」で作りましょう。</p>')+
+      '<div class="row" style="margin-top:10px"><button class="sub small" data-refuse="'+i+'">お断りする（評判-1）</button></div></div>';
+  }).join("");
+  /* stock */
+  var stockIds=Object.keys(PARTS).filter(function(id){return S.unlockedParts.indexOf(id)>=0||(S.inventory[id]||0)>0});
+  document.getElementById("stockGrid").innerHTML=stockIds.map(function(id){
+    var p=PARTS[id], n=S.inventory[id]||0;
+    var sellPrice=p.sell*(hasTech(S,"koeki")?2:1);
+    return '<div class="item"><div class="row"><div class="part-art" style="background:'+p.color+'">'+p.kanji+"</div>"+
+      '<div class="grow"><h3>'+esc(p.name)+'</h3><span class="count-big">'+n+"</span> 個</div></div>"+
+      "<p>"+esc(p.desc)+"</p>"+
+      '<button class="sub small" data-sell="'+id+'" '+(n>0?"":"disabled")+">1つ交換する（貝貨"+sellPrice+"枚）</button></div>";
+  }).join("");
+  var dishIds=Object.keys(S.dishes).filter(function(id){return S.dishes[id]>0});
+  document.getElementById("dishGrid").innerHTML=dishIds.length?dishIds.map(function(id){
+    var r=recipeById(id);
+    return '<div class="item"><div class="dish-art"><span class="steam"></span>'+r.kanji+"</div><h3>"+esc(r.name)+
+      (r.preserved?' <span class="tag moss">保存食・日持ちします</span>':' <span class="tag">今日中に出しましょう</span>')+
+      '</h3><p><span class="count-big">'+S.dishes[id]+"</span> 品／値段の目安 貝貨"+priceFor(r,null)+"枚</p></div>";
+  }).join(""):'<p class="muted">作り置きの料理はまだありません。「今日のお店」で料理を作りましょう。</p>';
+  /* menu */
+  document.getElementById("menuGrid").innerHTML=unlockedRecipes.map(function(r){
+    var on=S.menu.indexOf(r.id)>=0;
+    return '<div class="item"><h3>'+esc(r.name)+(on?' <span class="tag gold">メニュー中</span>':"")+"</h3>"+
+      "<p>値段の目安 貝貨"+priceFor(r,null)+"枚</p>"+
+      '<button class="'+(on?"sub":"moss")+' small" data-menu="'+r.id+'">'+(on?"メニューから外す":"メニューに入れる")+"</button></div>";
+  }).join("");
+  /* recipe book */
+  document.getElementById("recipeProgress").textContent="覚えたレシピ "+S.unlockedRecipes.length+" / "+RECIPES.length+" 品。技術や食材が増えると、新しいレシピが開きます。";
+  document.getElementById("recipeGrid").innerHTML=RECIPES.map(function(r){
+    var open=S.unlockedRecipes.indexOf(r.id)>=0;
+    return '<div class="item'+(open?"":" locked")+'"><div class="dish-art">'+(open?'<span class="steam"></span>'+r.kanji:"？")+"</div>"+
+      "<h3>"+(open?esc(r.name):"まだ知らない料理")+(r.preserved?' <span class="tag moss">保存食</span>':"")+"</h3>"+
+      "<p>"+(open?esc(r.desc):esc(unlockReason(r)))+"</p>"+
+      (open?'<p class="needs">必要な食材：'+Object.keys(r.needs).map(function(id){return esc(PARTS[id].name)+" ×"+r.needs[id]}).join("、")+"</p>"+
+        '<p>値段の目安 <span class="price">貝貨'+priceFor(r,null)+"枚</span></p>":"")+"</div>";
+  }).join("");
+  /* knowledge */
+  document.getElementById("knowledgeGrid").innerHTML=KNOWLEDGE.map(function(k){
+    var open=S.knowledge.indexOf(k.id)>=0;
+    return '<div class="item knowledge'+(open?"":" locked")+'"><h3>'+(open?esc(k.title):"まだ集まっていない学び")+"</h3>"+
+      "<p>"+(open?esc(k.body):"お店を営むうちに、少しずつ集まります。")+"</p></div>";
+  }).join("");
+  /* workers */
+  document.getElementById("workerGrid").innerHTML=S.workers.length?S.workers.map(function(w){
+    var need=w.level*30;
+    return '<div class="item"><h3>'+esc(w.name)+' <span class="tag moss">'+WORKER_TYPES[w.type].name+" Lv"+w.level+"</span></h3>"+
+      "<p>"+WORKER_TYPES[w.type].desc+"。1日の終わりのお礼は貝貨"+(2+w.level)+"枚。</p>"+
+      '<p class="muted">経験 '+w.exp+" / "+need+'</p><div class="expbar"><i style="width:'+Math.min(100,w.exp/need*100)+'%"></i></div></div>';
+  }).join(""):'<p class="muted">仲間はまだいません。</p>';
+  document.getElementById("candidateGrid").innerHTML=S.candidates.length?S.candidates.map(function(c,i){
+    return '<div class="item"><h3>'+esc(c.name)+' <span class="tag">'+WORKER_TYPES[c.type].name+" Lv"+c.level+"</span></h3>"+
+      "<p>"+WORKER_TYPES[c.type].desc+"。</p>"+
+      '<button data-hire="'+i+'" '+(S.shells>=c.cost&&S.workers.length<6?"":"disabled")+">貝貨"+c.cost+"枚で仲間に誘う</button></div>";
+  }).join(""):'<p class="muted">今日は誰も来ていません。明日また見てみましょう。</p>';
+  /* techs */
+  document.getElementById("techGrid").innerHTML=TECHS.map(function(t){
+    var have=hasTech(S,t.id);
+    var condOk=t.check(S);
+    return '<div class="item'+(have?"":"")+'"><h3>'+esc(t.name)+(have?' <span class="tag moss">覚えた</span>':"")+"</h3>"+
+      "<p>"+esc(t.desc)+"</p>"+
+      (have?"":'<p class="muted">条件：'+esc(t.reqText)+(condOk?"（そろっています）":"（まだです）")+"</p>"+
+      '<button data-tech="'+t.id+'" '+(condOk&&S.shells>=t.cost?"":"disabled")+">貝貨"+t.cost+"枚で覚える</button>")+"</div>";
+  }).join("");
+  renderStory();
+  renderRegions();
+  /* record */
+  document.getElementById("recordStats").innerHTML=
+    "<table>"+
+    "<tr><th>日数</th><td>"+yearOf(S.day)+"年目 "+season+"の"+seasonDayOf(S.day)+"日目（通算"+S.day+"日目）</td></tr>"+
+    "<tr><th>貝貨</th><td>"+S.shells+"枚（これまでの稼ぎ "+S.totalEarned+"枚）</td></tr>"+
+    "<tr><th>評判</th><td>"+S.reputation+" / 100</td></tr>"+
+    "<tr><th>腕前</th><td>罠 Lv"+S.trapLevel+"／狩り Lv"+S.huntLevel+"</td></tr>"+
+    "<tr><th>接客した人数</th><td>"+S.servedCount+"人</td></tr>"+
+    "<tr><th>狩りの合計回数</th><td>"+S.huntCount+"回</td></tr>"+
+    "<tr><th>作った料理</th><td>"+S.cookedCount+"品</td></tr>"+
+    "<tr><th>覚えた技術</th><td>"+(S.unlockedTechs.length?S.unlockedTechs.map(function(id){return esc(techById(id).name)}).join("、"):"まだありません")+"</td></tr>"+
+    "<tr><th>手に入る食材・部位</th><td>"+S.unlockedParts.map(function(id){return esc(PARTS[id].name)}).join("、")+"</td></tr>"+
+    "<tr><th>レシピ</th><td>"+S.unlockedRecipes.length+" / "+RECIPES.length+" 品</td></tr>"+
+    "<tr><th>仲間</th><td>"+S.workers.map(function(w){return esc(w.name)+"（"+WORKER_TYPES[w.type].name+" Lv"+w.level+"）"}).join("、")+"</td></tr>"+
+    "<tr><th>物語</th><td>"+(S.story.completed.length>=CHAPTERS.length?"全"+CHAPTERS.length+"章を完結（季節の挑戦 "+S.story.endlessCount+"回達成）":"第"+(S.story.chapter+1)+"章「"+esc(CHAPTERS[S.story.chapter].title)+"」（完結した章 "+S.story.completed.length+" / "+CHAPTERS.length+"）")+"／依頼の達成 "+S.stats2.sideDone+"件</td></tr>"+
+    "<tr><th>地域の学び</th><td>見聞 "+S.regionLearn.points+"／吸収した知識 "+totalUnlockedCards(S)+" / "+totalCards()+"枚／地域の試し "+REGIONS.filter(function(r){return S.regionLearn.quizzes[r.id]}).length+" / "+REGIONS.length+"</td></tr>"+
+    "<tr><th>今日のメニュー</th><td>"+(S.menu.length?S.menu.map(function(id){return esc(recipeById(id).name)}).join("、"):"なし")+"</td></tr>"+
+    "</table>";
+  document.getElementById("logList").innerHTML=S.log.slice(0,30).map(function(e){
+    return "<li><b>"+e.day+"日目</b>　"+esc(e.text)+"</li>";
+  }).join("");
+}
+
+/* ================= modal / io / init ================= */
+var modalCallback=null;
+function openModal(title,bodyHtml,okLabel,cb){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalBody").innerHTML=bodyHtml;
+  document.getElementById("modalOk").textContent=okLabel||"進む";
+  modalCallback=cb;
+  document.getElementById("modalBack").classList.add("show");
+}
+function closeModal(){document.getElementById("modalBack").classList.remove("show");modalCallback=null;}
+document.getElementById("modalOk").addEventListener("click",function(){var cb=modalCallback;closeModal();if(cb)cb();});
+document.getElementById("modalCancel").addEventListener("click",closeModal);
+document.getElementById("modalBack").addEventListener("click",function(e){if(e.target===this)closeModal();});
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;
+  if(!t||t.disabled)return;
+  if(t.dataset.hunt)doHunt(t.dataset.hunt);
+  else if(t.dataset.cook)doCook(t.dataset.cook);
+  else if(t.dataset.serve!==undefined&&t.dataset.serve!=="")serveCustomer(+t.dataset.serve,S.customers[+t.dataset.serve].order);
+  else if(t.dataset.serveAlt!==undefined&&t.dataset.serveAlt!==""){
+    var sel=document.getElementById("alt-"+t.dataset.serveAlt);
+    serveCustomer(+t.dataset.serveAlt,sel?sel.value:null);
+  }
+  else if(t.dataset.refuse!==undefined&&t.dataset.refuse!=="")refuseCustomer(+t.dataset.refuse);
+  else if(t.dataset.sell)sellPart(t.dataset.sell);
+  else if(t.dataset.menu)toggleMenu(t.dataset.menu);
+  else if(t.dataset.hire!==undefined&&t.dataset.hire!=="")hire(+t.dataset.hire);
+  else if(t.dataset.tech)learnTech(t.dataset.tech);
+  else if(t.dataset.storyChoice!==undefined&&t.dataset.storyChoice!=="")acceptChapter(+t.dataset.storyChoice);
+  else if(t.dataset.storyClaim)claimChapter();
+  else if(t.dataset.sideDeliver!==undefined&&t.dataset.sideDeliver!=="")deliverSideQuest(+t.dataset.sideDeliver);
+  else if(t.dataset.endlessStart)startEndless();
+  else if(t.dataset.endlessClaim)claimEndless();
+  else if(t.dataset.regionSelect){ensureRegionLearn(S);S.regionLearn.selected=t.dataset.regionSelect;save();render();}
+  else if(t.dataset.regionFilter){regionFilter=t.dataset.regionFilter;renderRegionDetail();}
+  else if(t.dataset.regionUnlock){var ru=t.dataset.regionUnlock.split(":");unlockRegionCard(ru[0],ru[1]);}
+  else if(t.dataset.regionQuiz){var rq=t.dataset.regionQuiz.split(":");answerRegionQuiz(rq[0],+rq[1]);}
+  else if(t.dataset.traveler)hearTraveler();
+  else if(t.dataset.gotoTab){var tb=document.querySelector('[data-tab="'+t.dataset.gotoTab+'"]');if(tb)tb.click();window.scrollTo({top:0,behavior:"smooth"});}
+});
+document.getElementById("regionSearch").addEventListener("input",function(){
+  regionQuery=this.value; renderRegionDetail();
+});
+document.querySelectorAll(".tabs button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected","false")});
+    btn.setAttribute("aria-selected","true");
+    document.querySelectorAll("section.tabpage").forEach(function(p){p.classList.remove("active")});
+    document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+  });
+});
+document.getElementById("nextDayBtn").addEventListener("click",function(){
+  var waiting=S.customers.filter(function(c){return !c.done}).length;
+  var warns=[];
+  if(S.huntsLeft>0)warns.push("狩り・採集があと"+S.huntsLeft+"回残っています。");
+  if(waiting>0)warns.push("まだ接客していないお客さんが"+waiting+"人います（評判は下がりませんが、稼ぎの機会を逃します）。");
+  var dishTotal=Object.keys(S.dishes).filter(function(id){var r=recipeById(id);return r&&!r.preserved}).reduce(function(a,id){return a+S.dishes[id]},0);
+  if(dishTotal>0)warns.push("保存食でない作り置き料理が"+dishTotal+"品あり、明日には残りません。");
+  openModal("次の日へ進みますか",
+    "<p>今日の稼ぎは貝貨"+S.todayEarned+"枚、接客は"+S.todayServed+"人でした。仲間へのお礼を渡して、眠りにつきます。</p>"+
+    (warns.length?"<ul>"+warns.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>":"<p>今日の仕事はひととおり終わっています。</p>"),
+    "次の日へ進む",nextDay);
+});
+document.getElementById("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="jomon-gibier-save.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("JSONを書き出しました");
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var text=JSON.stringify(S,null,2);
+  var ta=document.getElementById("importText");
+  ta.value=text; ta.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("JSONをコピーしました")},function(){toast("下の欄にJSONを表示しました。長押しでコピーしてください")});
+  }else toast("下の欄にJSONを表示しました。長押しでコピーしてください");
+});
+function importJson(text){
+  try{
+    var s=JSON.parse(text);
+    if(!s||typeof s.day!=="number"||typeof s.shells!=="number")throw new Error("bad");
+    var base=newState();
+    for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
+    S=sanitizeState(s); syncUnlocks(S,true); ensureStory(S); ensureRegionLearn(S); save(); render();
+    showResult("記録を読み込みました",S.day+"日目から続きを遊べます。",[]);
+    toast("記録を読み込みました");
+  }catch(e){ toast("読み込めませんでした。JSONの形を確認してください"); }
+}
+document.getElementById("importBtn").addEventListener("click",function(){
+  var text=document.getElementById("importText").value.trim();
+  if(!text){toast("先にJSONを貼り付けてください");return}
+  openModal("記録を上書きしますか","<p>今の記録は、貼り付けたJSONの記録に置き換わります。</p>","読み込む",function(){importJson(text)});
+});
+document.getElementById("importFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    openModal("記録を上書きしますか","<p>今の記録は、選んだファイルの記録に置き換わります。</p>","読み込む",function(){importJson(String(reader.result))});
+  };
+  reader.readAsText(f);
+  this.value="";
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  openModal("最初からやり直しますか","<p>今の記録は消えて、1日目から始まります。大事な記録は先にJSONで書き出しておいてください。</p>","最初から始める",function(){
+    S=newState(); save(); render();
+    showResult("新しいお店が始まりました","春の1日目。まずは狩りに出て、シカの部位を手に入れましょう。",[]);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
+S=load()||newState();
+syncUnlocks(S,true);
+save(); render();
+</script>
+</body>
+</html>
+
+
