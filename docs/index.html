@@ -669,6 +669,53 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
 .sure-unknown ul{margin:6px 0 0;padding-left:1.25em}
 .sure-unknown li{margin:4px 0}
 @media (max-width:640px){.sure-unknown{grid-template-columns:1fr}.vm-life{left:50%!important;top:93%!important}.vm-festival{left:50%!important;top:8%!important}}
+
+/* ===== tableware: deep bowl -> shallow bowl -> shared eating / urushi ===== */
+.tw-scene{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:12px 0}
+.tw-panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.tw-panel svg{width:100%;max-width:230px;height:auto}
+.tw-panel h3{margin:4px 0 2px;font-size:1rem}
+.tw-panel p{margin:2px 0;font-size:.86rem;color:var(--sub)}
+.tw-arrow{align-self:center;font-size:1.5rem;color:var(--clay);animation:arrowPush 1.6s ease-in-out infinite}
+@keyframes spoonMove{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(46px,10px) rotate(14deg)}}
+.tw-spoon{animation:spoonMove 3.2s ease-in-out infinite;transform-origin:60px 60px}
+@keyframes handReach{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--hx,6px),var(--hy,4px))}}
+.tw-hand{animation:handReach 2.8s ease-in-out infinite}
+.tw-hand.h2{animation-delay:.7s}.tw-hand.h3{animation-delay:1.4s}.tw-hand.h4{animation-delay:2.1s}
+@keyframes lacquerGlow{0%,100%{opacity:.25}50%{opacity:.75}}
+.tw-glow{animation:lacquerGlow 3s ease-in-out infinite}
+.tw-sizes{margin:10px 0}
+.tw-size-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:7px 0}
+.tw-size-row .lab{font-size:.88rem;font-weight:700;text-align:right}
+.tw-size-row .lab small{display:block;color:var(--sub);font-weight:600}
+.tw-bowl{height:26px;background:linear-gradient(180deg,#c98d5a,#a85a33);border:2px solid #6e3418;
+  border-radius:6px 6px 60px 60px/6px 6px 26px 26px;position:relative;min-width:44px}
+.tw-bowl::before{content:"";position:absolute;left:4%;right:4%;top:2px;height:7px;border-radius:50%;background:#7d3f1e}
+.tw-bowl.lacquer{background:linear-gradient(180deg,#b03a2e,#7a241c);border-color:#4a140e}
+.tw-bowl.lacquer::before{background:#2a2019}
+.tw-ruler{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin:8px 0 0 160px;
+  padding-top:3px;font-size:.78rem;color:var(--sub);font-weight:700}
+.tw-quote{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.tw-quote p{margin:3px 0}
+.tw-contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.tw-contrast>div{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.tw-contrast h3{margin:0 0 4px}
+.urushi-line{margin:12px 0;padding-left:22px;border-left:3px solid var(--danger)}
+.urushi-line li{margin:10px 0;position:relative}
+.urushi-line li::before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--danger);border:2.5px solid var(--panel)}
+.urushi-line .when{font-weight:800;color:var(--danger)}
+.tw-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.tw-steps span{background:var(--panel);border:1.5px solid var(--line);border-radius:99px;padding:4px 13px;font-weight:700;font-size:.9rem}
+.tw-steps .arr{background:none;border:0;color:var(--clay);padding:0 2px}
+@media (max-width:700px){
+  .tw-scene{grid-template-columns:1fr}
+  .tw-arrow{transform:rotate(90deg);justify-self:center}
+  .tw-contrast{grid-template-columns:1fr}
+  .tw-size-row{grid-template-columns:104px 1fr}
+  .tw-ruler{margin-left:114px}
+}
+.village-map.has-asabachi .tm-asabachi,.village-map.has-urushi .tm-urushi{opacity:1}
 </style>
 </head>
 <body>
@@ -710,6 +757,8 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
       <span class="tech-marker tm-kawa" aria-hidden="true" style="left:88%;top:62%">丸木舟</span>
       <span class="tech-marker tm-chozo" aria-hidden="true" style="left:70%;top:61%">貯蔵穴</span>
       <span class="tech-marker tm-koeki" aria-hidden="true" style="left:62%;top:52%">交易の旅人</span>
+      <span class="tech-marker tm-asabachi" aria-hidden="true" style="left:44%;top:72%">浅鉢の盛り付け</span>
+      <span class="tech-marker tm-urushi" aria-hidden="true" style="left:57%;top:72%">赤漆の椀・高坏</span>
       <div class="ring-overlay" aria-hidden="true"></div>
       <span class="village-marker vm-houses" id="mapHouses" aria-hidden="true" style="left:19%;top:62%">住居 ×2・仲間1人</span>
       <span class="village-marker vm-field" aria-hidden="true" style="left:12%;top:78%">畑とクリ林</span>
@@ -869,6 +918,77 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
         </div>
       </div>
       <p class="muted">工程を飛ばすと食べられないものもあります。たとえばトチノミは、水さらしと灰汁（あく）で苦みを抜いてから煮ます。</p>
+      <h3 style="margin-top:20px">食器の流れ ― 深鉢で煮て、浅鉢に盛って、みんなで囲む</h3>
+      <p class="muted">この店の食器は「銘々皿アンロック」ではなく、<b>盛り付けとハレの器アンロック</b>です。料理は深鉢で煮て、浅鉢に盛り付けて、大勢で囲んで手に取って食べます。技術「浅鉢の盛り付け」と「漆のハレの器」を覚えると、この流れが店の評判と値段に表れます。</p>
+      <div class="tw-scene" role="img" aria-label="深鉢で煮る、浅鉢に盛る、みんなで囲んで手に取って食べる、という3段階の図。箸は使わず、手と木の匙で食べます。">
+        <div class="tw-panel">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <path class="steamline" d="M82 38 q4 -10 0 -18" fill="none" stroke="#8aa5ad" stroke-width="4" stroke-linecap="round"/>
+            <path class="steamline s2" d="M104 38 q4 -10 0 -18" fill="none" stroke="#8aa5ad" stroke-width="4" stroke-linecap="round"/>
+            <path class="steamline s3" d="M126 38 q4 -10 0 -18" fill="none" stroke="#8aa5ad" stroke-width="4" stroke-linecap="round"/>
+            <path d="M52 48 h104 l-13 70 q-39 18 -78 0 Z" fill="#a85a33"/>
+            <path d="M55 72 q24 -10 49 0 q25 10 49 0 M58 94 q23 -9 46 0 q23 9 46 0" fill="none" stroke="#6e3418" stroke-width="3.5"/>
+            <ellipse cx="104" cy="48" rx="52" ry="10" fill="#7d3f1e"/><ellipse cx="104" cy="47" rx="41" ry="7" fill="#d9a75e"/>
+            <circle class="bubble" cx="88" cy="46" r="4" fill="#f2d8a8"/><circle class="bubble b2" cx="116" cy="46" r="3.2" fill="#f2d8a8"/>
+            <g fill="#3a2a1c" opacity=".55"><ellipse cx="74" cy="112" rx="14" ry="7"/><ellipse cx="128" cy="110" rx="16" ry="8"/></g>
+            <path class="flamef" d="M104 122 q-15 14 -7 24 q7 6 14 0 q8 -10 -7 -24Z" fill="#e8842c"/>
+            <path d="M56 140 h96" stroke="#6d4a2a" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <span class="step-no" style="background:#b4552d">1</span>
+          <h3>深鉢で煮る</h3>
+          <p>縄目文様の深鉢を炉にかけて煮込みます。外のスス・内のコゲが、煮炊きの証拠です。<span class="badge b-sure">確実</span></p>
+        </div>
+        <div class="tw-arrow" aria-hidden="true">➜</div>
+        <div class="tw-panel">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <path d="M14 58 h62 l-8 48 q-23 12 -46 0 Z" fill="#a85a33"/>
+            <ellipse cx="45" cy="58" rx="31" ry="7" fill="#7d3f1e"/><ellipse cx="45" cy="57" rx="24" ry="5" fill="#d9a75e"/>
+            <path d="M52 44 Q92 22 128 44" fill="none" stroke="#c9971c" stroke-width="3" stroke-dasharray="6 6"/>
+            <g class="tw-spoon">
+              <path d="M52 62 L96 34" stroke="#8a5a3a" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="102" cy="30" rx="13" ry="8" fill="#b98a5e" transform="rotate(-32 102 30)"/>
+              <ellipse cx="102" cy="29" rx="8" ry="4.5" fill="#d9a75e" transform="rotate(-32 102 29)"/>
+            </g>
+            <path d="M96 92 h96 q-7 34 -48 34 q-41 0 -48 -34Z" fill="#b4713e"/>
+            <ellipse cx="144" cy="92" rx="48" ry="9" fill="#7d3f1e"/><ellipse cx="144" cy="91" rx="38" ry="6.5" fill="#d9a75e"/>
+            <circle cx="128" cy="88" r="7" fill="#8a5a3a"/><circle cx="156" cy="88" r="6" fill="#5c7a3a"/>
+            <path d="M116 136 h56" stroke="#6d4a2a" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <span class="step-no" style="background:#a87d18">2</span>
+          <h3>浅鉢に盛る</h3>
+          <p>木の匙で浅鉢へ盛り付けます。浅鉢の底に脂が残ることが、盛り付けに使われた証拠です。<span class="badge b-sure">確実</span></p>
+        </div>
+        <div class="tw-arrow" aria-hidden="true">➜</div>
+        <div class="tw-panel">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <ellipse cx="100" cy="82" rx="62" ry="34" fill="#e8d9b8"/>
+            <path d="M58 74 h84 q-6 28 -42 28 q-36 0 -42 -28Z" fill="#b4713e"/>
+            <ellipse cx="100" cy="74" rx="42" ry="8" fill="#7d3f1e"/><ellipse cx="100" cy="73" rx="33" ry="5.5" fill="#d9a75e"/>
+            <circle cx="86" cy="70" r="6" fill="#8a5a3a"/><circle cx="112" cy="70" r="5.5" fill="#5c7a3a"/>
+            <g>
+              <circle cx="100" cy="18" r="11" fill="#e8b98a"/><path d="M84 44 q16 -14 32 0 l-4 14 h-24Z" fill="#5c7a3a"/>
+              <g class="tw-hand" style="--hx:0px;--hy:7px"><path d="M92 52 q4 10 8 14" fill="none" stroke="#e8b98a" stroke-width="7" stroke-linecap="round"/></g>
+              <circle cx="26" cy="62" r="11" fill="#d9a06e"/><path d="M12 88 q14 -13 28 0 l-3 14 h-22Z" fill="#b4552d"/>
+              <g class="tw-hand h2" style="--hx:8px;--hy:2px"><path d="M40 82 q12 2 20 0" fill="none" stroke="#d9a06e" stroke-width="7" stroke-linecap="round"/></g>
+              <circle cx="174" cy="62" r="11" fill="#e8b98a"/><path d="M160 88 q14 -13 28 0 l-3 14 h-22Z" fill="#3e7d8c"/>
+              <g class="tw-hand h3" style="--hx:-8px;--hy:2px"><path d="M160 82 q-12 2 -20 0" fill="none" stroke="#e8b98a" stroke-width="7" stroke-linecap="round"/></g>
+              <circle cx="100" cy="132" r="11" fill="#d9a06e"/><path d="M84 150 q16 -12 32 0Z" fill="#c9971c"/>
+              <g class="tw-hand h4" style="--hx:0px;--hy:-7px"><path d="M100 122 q0 -10 2 -16" fill="none" stroke="#d9a06e" stroke-width="7" stroke-linecap="round"/></g>
+            </g>
+          </svg>
+          <span class="step-no" style="background:#5c7a3a">3</span>
+          <h3>みんなで囲む（共食）</h3>
+          <p>1人1枚の皿ではなく、浅鉢を囲んで手に取って食べます。箸は使いません（下の注記）。</p>
+        </div>
+      </div>
+      <div class="tw-quote">
+        <p><b>多数説 ― 食器はみんなで共用する盛り付け皿でした</b></p>
+        <p>飯島町誌：「個人に属する皿やわんなどの器形の物は、ほとんど見られない。大勢でそれを囲んで食べたためと思われる」</p>
+        <p>岐阜県文化財保護センター：「浅鉢はみんなで共用する食器でした。そこから手に取って食べた」</p>
+        <p class="muted">「と思われる」「考えられます」とあるとおり、これは出土する器の構成からの推測です。何人で1枚を使ったかを示す直接の証拠はありません。<span class="badge b-guess">推測（多数説）</span></p>
+      </div>
+      <p><b>箸について：</b>箸は確実な出土例がなく、あったかどうかは未解明・諸説ありです。だからこの店では箸を出さず、手と木の匙で食べます。匙にあたるものは、鳥浜貝塚の「しゃもじ状の木製品」や石製の石匙が知られています。<span class="badge b-debate">未解明・諸説あり</span></p>
+
 
       <div class="grid" id="cookGrid"></div>
     </div>
@@ -1105,6 +1225,60 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
         </div>
         <p class="figcap">火焔型土器は深鉢の一種ですが、炎のような突起と渦の隆起線を持ち縄目文様がありません。内側の焦げから煮炊きに使われたと分かりますが、数が少なく特別な器だったと考えられます。</p>
       </div>
+
+      
+      <h3 style="margin-top:20px">食器の実例 ― 浅鉢の大きさと、漆のハレの器</h3>
+      <p>小さい食器を作る技術がなかったわけではありません。口径10cm前後の小さい浅鉢も、漆の椀・高坏も、実際に作られていました。違ったのは使い方で、食器はみんなで共用する盛り付け皿だった、というのが多数説です（飯島町誌・岐阜県文化財保護センター）。この店ではそれを「盛り付けとハレの器アンロック」として遊べるようにしました。</p>
+      <h3>浅鉢の実寸 ― 口径 約10〜35cm（中心は15〜20cm前後）</h3>
+      <div class="tw-sizes" role="img" aria-label="浅鉢の口径の実例。槻の木遺跡の9.8センチメートルと17.0センチメートル、糠塚遺跡の21.5センチメートル、岩野原遺跡の台付浅鉢28センチメートルを、同じ縮尺で並べた図。">
+        <div class="tw-size-row"><span class="lab">口径 9.8cm<small>槻の木遺跡（青森・晩期）高さ5.5cm</small></span><div class="tw-bowl" style="width:28%"></div></div>
+        <div class="tw-size-row"><span class="lab">口径 17.0cm<small>槻の木遺跡 高さ6.5cm</small></span><div class="tw-bowl" style="width:49%"></div></div>
+        <div class="tw-size-row"><span class="lab">口径 21.5cm<small>糠塚遺跡（岐阜・前期後半）胴径35.0cm</small></span><div class="tw-bowl" style="width:61%"></div></div>
+        <div class="tw-size-row"><span class="lab">口径 28cm<small>岩野原遺跡（新潟・中期）台付浅鉢</small></span><div class="tw-bowl" style="width:80%"></div></div>
+        <div class="tw-ruler" aria-hidden="true"><span>0cm</span><span>10cm</span><span>20cm</span><span>30cm</span><span>35cm</span></div>
+      </div>
+      <p class="muted">ほかに八幡堂遺跡（青森・晩期）の浅鉢は口径17.9cm・19.2cm、台付浅鉢は17.4cm・21.0cm。貝持貝塚（広島・晩期、約3,000〜2,700年前）は口径17.5cmです。現代の取り皿（約12〜15cm）に近いサイズもありますが、サイズだけでは「個人用」とは決められません。小さい浅鉢は墓の副葬品に多いことも指摘されています。<span class="badge b-sure">実測値は確実</span><span class="badge b-debate">使い方は諸説あり</span></p>
+      <div class="tw-contrast">
+        <div>
+          <h3>個人のものは、装身具に</h3>
+          <p>ヒスイの玉・貝輪・櫛・耳飾りは、明らかに個人に属するもので、墓に副葬されるほど個人と結びついていました。かえし付きの釣り針や、ヒスイに穴を開ける手間（実験では貫通穴1つに約15〜30時間が目安）からも、細かいものを作る技術の高さは確実です。</p>
+          <p><span class="badge b-sure">確実</span></p>
+        </div>
+        <div>
+          <h3>食器は、みんなで囲むものに</h3>
+          <p>「自分のもの」を持つ感覚はあったのに、それを食器には適用しなかった。個人性は装身具に、共食性は食器に表れていた、という対比です。ミニチュア土器の用途も未解明で、祭りの杯・顔料入れ・子どものおもちゃなどの説があり、「個人用の小さい食器」という説は主要な説にはありません。</p>
+          <p><span class="badge b-guess">推測（多数説）</span><span class="badge b-debate">ミニチュア土器は未解明</span></p>
+        </div>
+      </div>
+      <h3>漆のハレの器 ― 赤漆の椀と高坏</h3>
+      <p>漆の椀・高坏は、日常の食器というより祭りやもてなしの「ハレの器」だった可能性が高いとみる研究者が多いのですが、これは推測です。木製品は腐って残らず、低湿地の遺跡でしか見つからないため、<b>漆の椀が個人用だったか共用だったかは未解明</b>です。日常使いの漆椀が残らなかっただけ、という可能性も否定できません。</p>
+      <div class="tw-steps" aria-label="漆の器を作る工程">
+        <span>1 ウルシの木を管理する</span><span class="arr">➜</span>
+        <span>2 樹液を採取する</span><span class="arr">➜</span>
+        <span>3 深鉢・注口土器に保管する</span><span class="arr">➜</span>
+        <span>4 下地を塗る</span><span class="arr">➜</span>
+        <span>5 赤漆・黒漆で仕上げる</span>
+      </div>
+      <p class="muted">下宅部遺跡（東京・後期〜晩期初頭）では、樹液採取の傷を持つ杭や、漆の保管・調整・塗布・補修用の容器が出土し、この工程が裏づけられています。</p>
+      <ul class="urushi-line">
+        <li><span class="when">約12,600年前 ― 鳥浜貝塚（福井）</span><br>ウルシの木片が出土し、世界最古級の漆の利用例とされます。約6,000年前の赤漆塗りの櫛や、木製の鉢・椀も出土しました。</li>
+        <li><span class="when">約9,000年前 ― 垣ノ島B遺跡（北海道）</span><br>赤い漆を染み込ませた糸で編んだ髪飾り・腕輪など計6点が出土し、世界最古の漆工芸品とされます。ただし2002年の火災でほとんどを焼失しました。</li>
+        <li><span class="when">前期中頃〜中期 ― 三内丸山遺跡（青森）</span><br>漆器（皿・鉢・櫛）や黒漆地に赤漆塗りの台付皿が出土し、漆塗り土器は合計122点確認されています。ウルシの栽培から製作まで、集落の中で行われていたことが示されています。</li>
+        <li><span class="when">晩期 ― 是川中居遺跡（青森）</span><br>木製の椀・高坏・腕輪・櫛や、竹籠に漆を塗った籃胎漆器が泥炭層から豊富に出土しました。トチノキをくりぬいた鉢形の木胎漆器もあり、現在の漆器の木地と同じ優良材です。</li>
+      </ul>
+      <div class="sure-unknown">
+        <div><h3>確実なこと</h3><ul>
+          <li>深鉢は煮炊き用で、スス・コゲが残る。浅鉢は盛り付け用で、口径約10〜35cmの実例がある</li>
+          <li>漆の利用は約12,600年前までさかのぼり、漆の椀・高坏・籃胎漆器が実際に出土している</li>
+          <li>箸の確実な出土例はない。手で取って食べたとみられ、木・石の匙状の道具はある</li>
+        </ul></div>
+        <div><h3>未解明・諸説あり</h3><ul>
+          <li>漆の椀が個人用だったか共用だったか（木は腐って残らない）</li>
+          <li>浅鉢を何人で囲んだか、小さい浅鉢の正確な使い方</li>
+          <li>箸があったかどうか。棒状の遺物は一般に簪などと解釈され、定説になっていない</li>
+        </ul></div>
+      </div>
+      <p class="source-link">出典：<a href="https://www.town.iijima.lg.jp/Introduction/?content=1481" target="_blank" rel="noopener">飯島町誌「縄文人と土器」</a>／<a href="https://www.pref.gifu.lg.jp/page/20290.html" target="_blank" rel="noopener">岐阜県文化財保護センター「食の考古学」</a>／<a href="https://kenshi-archives.pref.aomori.lg.jp/il/meta_pub/G0000004mat_Mat-rekihaku-755" target="_blank" rel="noopener">青森県文化財・自然データベース 槻の木遺跡の浅鉢</a>／<a href="https://sannaimaruyama.pref.aomori.jp/report/report-1299/" target="_blank" rel="noopener">三内丸山遺跡センター 漆文化</a>／<a href="https://kotobank.jp/word/%E6%98%AF%E5%B7%9D%E9%81%BA%E8%B7%A1-66907" target="_blank" rel="noopener">コトバンク 是川遺跡</a>／<a href="https://kotobank.jp/word/%E9%B3%A5%E6%B5%9C%E8%B2%9D%E5%A1%9A-166464" target="_blank" rel="noopener">コトバンク 鳥浜貝塚</a></p>
 
       <h3 style="margin-top:20px">保存食の作り方図 ― 3つの方法を、番号で読む</h3>
       <div class="diagram">
@@ -1598,6 +1772,7 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
         <li><b>物語・クエスト</b>では、章ごとの目標（注文どおりに出す、採集する、技術を覚えるなど）を果たすと物語が進み、報酬がもらえます。村の人からの依頼は日替わりです。</li>
         <li><b>仲間と村の開拓</b>：仲間は、物語の章を果たす（第3章・第5章・第7章）、評判が上がって旅人が訪ねてくる、日替わり依頼で困っている旅人を助ける、の3つのきっかけで増えます（広場で誘うこともできます。最大12人）。仲間には罠師・狩人・料理人・接客・採集・職人の役割があり、増えるほど1日に出かけられる回数が増えます。仲間が3人・5人・7人・10人になると開拓を選べて、畑とクリ林、作業場、高床の蔵、祭りの広場などを好きな順番で建てられます。村の姿は俯瞰マップで育っていきます。</li>
         <li><b>命のめぐり</b>：村に子どもが生まれ、名前を付けられます。季節ごとに育ち、お手伝いや採集ができるようになり、大きくなると仲間として迎えられます。狩りや仕事でけがをした人はしばらく働けませんが、看病すると早く治り、無理をさせると長引きます。年を取った人は長老になり、重い仕事の代わりに知恵と祭りのやり方を伝えます。季節の変わり目（各季節の6・7日目）には祭りが開け、村が大きくなるほど土偶・赤い顔料・歌のある祭りになっていきます。詳しくは村の俯瞰の「命のめぐり」を見てください。</li>
+        <li><b>食器</b>は「銘々皿」ではなく<b>盛り付けとハレの器</b>です。深鉢で煮て、浅鉢に盛って、みんなで囲んで手に取って食べます（多数説）。技術「浅鉢の盛り付け」（土器づくりの次）と「漆のハレの器」（評判35）で、値段と祭りの評判が上がります。箸は確実な出土例がなく未解明なので、手と木の匙で食べます。詳しくは「お店」と図鑑の食器の図解を見てください。</li>
         <li>祭りや悪天候、珍しい客などの<b>出来事</b>が起こる日もあります。上の知らせを見て、その日の作戦を決めましょう。</li>
         <li><b>地域の学び</b>では、北海道・東北・関東・中部・近畿・九州・沖縄の違いをカードで吸収できます。北海道に弥生時代がないこと、沖縄が貝塚時代からグスク時代へ進むことなど、地域ごとの時代・土器・食べもの・遺跡・博物館が集まります。狩りや注文どおりの接客などで貯まる<b>見聞</b>を使って開け、地域を全部開けるとクイズ「地域の試し」に挑めます。</li>
         <li><b>深める学び</b>では、縄文人の食卓の再現・食を読み解く科学・交易ネットワーク・気候変動と縄文人の適応のカードと交易ルート地図を、同じ<b>見聞</b>で吸収できます。各カードは「確実なこと」と「未解明・諸説あり」に分けて書かれていて、テーマを全部開けるとクイズ「深める試し」に挑めます。</li>
@@ -1821,6 +1996,8 @@ var TECHS=[
  {id:"hozon",name:"保存技術",cost:70,desc:"干す・燻す技術。干し肉と燻製が作れ、夏に生肉が傷みにくくなる。",reqText:"土器づくり",check:function(s){return hasTech(s,"doki")}},
  {id:"chozo",name:"貯蔵穴",cost:55,desc:"地面に穴を掘って食料を蓄える。生肉が傷まず、冬の蓄えが安心になる。",reqText:"なし",check:function(){return true}},
  {id:"koeki",name:"交易",cost:85,desc:"遠くの村と交易する。角や皮が高く売れ、祭りの盛り合わせも出せる。",reqText:"評判 20",check:function(s){return s.reputation>=20}},
+ {id:"asabachi",name:"浅鉢の盛り付け",cost:60,desc:"深鉢で煮た料理を浅鉢に盛り付けて、みんなで囲んで手に取って食べる。銘々皿ではなく、共用する盛り付け皿の技術。料理の値段が8%上がる。浅鉢の口径は約10〜35cmで、槻の木遺跡には口径9.8cmの小さい浅鉢もある。",reqText:"土器づくり",check:function(s){return hasTech(s,"doki")}},
+ {id:"urushi",name:"漆のハレの器",cost:110,desc:"ウルシの管理・樹液採取・保管・下地・塗りを経て、赤漆の椀と高坏を作る。日常の器ではなく、祭りや大切な客をもてなすハレの器。祭りの評判が余分に上がり、祭りの日と特別な客への料理の値段が上がる。漆の椀が個人用だったか共用だったかは未解明。",reqText:"浅鉢の盛り付け＋評判 35",check:function(s){return hasTech(s,"asabachi")&&s.reputation>=35}},
  {id:"hi",name:"火の管理",cost:95,desc:"火加減を自在に操る。すべての料理の値段が15%上がる。",reqText:"評判 35",check:function(s){return s.reputation>=35}}
 ];
 var KNOWLEDGE=[
@@ -1834,6 +2011,8 @@ var KNOWLEDGE=[
  {id:"kisetsu",title:"季節の暮らし",body:"春は山菜、夏は川や海の魚、秋は栗・どんぐり・クルミ（川をのぼるサケは地域差があり諸説あります）、冬は蓄えた木の実と、脂ののったシカやイノシシの狩り。森は栗やコナラ、トチノキなどの落葉広葉樹が中心でした。鳥浜貝塚の地層には、季節ごとの食べものが層になって残っています。"},
  {id:"bunseki",title:"分析で読み解く食卓",body:"安定同位体分析は人骨から海か陸かを、土器の脂質分析は煮たものが海の生きものか陸の生きものかを、土器圧痕レプリカ法は埋め込まれた種子の形を読みます。夏島貝塚では炭素の66%と77%が海洋由来で、内陸の栃原岩陰遺跡は陸上中心でした。海辺と内陸で食卓は大きく違ったのです。"},
  {id:"mummy",title:"ミイラの刺青と縄文の刺青",body:"約5,300年前のエッツィには61か所・19グループの線と十字の刺青が皮膚に残り、世界最古の刺青です。パジリクの動物文様、ゲベレインの雄牛も皮膚に残った証拠です。いっぽう縄文の日本は酸性土壌で皮膚が残らず、刺青は土偶からの推定にとどまります。2つは別物として分けて考えます。"},
+ {id:"asabachi",title:"浅鉢と共食",body:"深鉢で煮て、浅鉢に盛って、大勢で囲んで手に取って食べました。浅鉢の口径は約10〜35cmで、槻の木遺跡には口径9.8cmの小さい浅鉢もあります。飯島町誌は個人用の皿や椀はほとんど見られないとし、岐阜県文化財保護センターは浅鉢をみんなで共用する食器と説明します。個人のものはヒスイや貝輪や櫛などの装身具に表れていました。箸は確実な出土例がなく未解明です。"},
+ {id:"urushi",title:"漆のハレの器",body:"鳥浜貝塚のウルシ木片は約12,600年前、垣ノ島Bの漆工芸品は約9,000年前で世界最古とされます。三内丸山では漆器と漆塗り土器122点、是川中居では木製の椀・高坏・籃胎漆器が出土しました。赤漆の椀や高坏は祭りやもてなしのハレの器だったと推測されますが、個人用だったか共用だったかは未解明です。"},
  {id:"motenashi",title:"もてなしと祭り",body:"獲物がたくさん獲れた日は、村のみんなで分け合って祭りをしました。料理を囲むことが、人と人を結びました。"}
 ];
 var WORKER_TYPES={
@@ -2469,6 +2648,8 @@ function syncUnlocks(s,quiet){
   });
   /* knowledge */
   if(hasTech(s,"doki"))addKnowledge(s,"doki",quiet);
+  if(hasTech(s,"asabachi"))addKnowledge(s,"asabachi",quiet);
+  if(hasTech(s,"urushi"))addKnowledge(s,"urushi",quiet);
   if(hasTech(s,"sekki"))addKnowledge(s,"sekki",quiet);
   if(hasTech(s,"koeki")){addKnowledge(s,"koeki",quiet);addKnowledge(s,"kaizuka",quiet);}
   if(hasTech(s,"hozon")||hasTech(s,"chozo"))addKnowledge(s,"hozon",quiet);
@@ -3163,7 +3344,7 @@ function holdFestival(withDish){
   }
   var form=FESTIVAL_FORMS[festivalFormIndex(S)];
   var elders=elderWorkers(S);
-  var repGain=form.rep+(elders.length?1:0)+(dishId?2:0);
+  var repGain=form.rep+(elders.length?1:0)+(dishId?2:0)+(hasTech(S,"urushi")?2:0);
   S.reputation=Math.min(100,S.reputation+repGain);
   gainKenbun(form.kenbun,null);
   gainWorkerExp(S,null,5);
@@ -3184,6 +3365,7 @@ function holdFestival(withDish){
     form.desc+
     (elders.length?" 長老の"+elders[0].name+"が祭りのやり方を教えてくれました。":"")+
     (dishId?" 「"+recipeById(dishId).name+"」を供え、みんなで分け合いました。":"")+
+    (hasTech(S,"urushi")?" 赤漆の椀と高坏を並べ、ハレの器で祭りを彩りました（評判 +2）。":"")+
     " 仲間が元気になり、評判 +"+repGain+"、見聞 +"+form.kenbun+"。明日はお客さんが1人多く来そうです。"+
     (recoveredNames.length?" "+recoveredNames.join("、")+"のけがも治りました。":""),
     ["評判 +"+repGain,"見聞 +"+form.kenbun]);
@@ -3544,12 +3726,15 @@ function doCook(recipeId){
   gainWorkerExp(S,"cook",5);
   log(S,"「"+r.name+"」を"+made+"品作った。");
   save(); render();
-  showResult("料理ができました","「"+r.name+"」が"+made+"品できました。"+(made>1?"料理人の手際や干し場のおかげで、余分にできました。":""),[r.name+" ×"+made]);
+  var vesselNote=hasTech(S,"urushi")?"赤漆の椀と高坏も用意しました。祭りや大切な客の日に映える、ハレの器です。":(hasTech(S,"asabachi")?"深鉢で煮て、浅鉢に盛り付けました。みんなで囲んで手に取って食べる形です。":"まだ深鉢のまま出す形です。技術「浅鉢の盛り付け」を覚えると、盛り付けて囲む食卓になります。");
+  showResult("料理ができました","「"+r.name+"」が"+made+"品できました。"+vesselNote+(made>1?"料理人の手際や干し場のおかげで、余分にできました。":""),[r.name+" ×"+made]);
 }
 function priceFor(r,customer){
   var p=r.price;
   if(S.menu.indexOf(r.id)>=0)p*=1.1;
   if(hasTech(S,"hi"))p*=1.15;
+  if(hasTech(S,"asabachi"))p*=1.08;
+  if(hasTech(S,"urushi"))p*=((S.eventId==="matsuri"||(customer&&customer.special))?1.18:1.05);
   if(S.eventId==="matsuri")p*=1.25;
   var season=seasonOf(S.day);
   if(season==="冬"&&(r.preserved||r.id==="nikomi"||r.id==="soup"||r.id==="boarNabe"))p*=1.2;
@@ -3567,7 +3752,7 @@ function serveCustomer(idx,dishId){
   var gain,repChange;
   if(match){
     gain=priceFor(r,c);
-    repChange=r.rep+(workerBonus(S,"serve")>=3?1:0);
+    repChange=r.rep+(workerBonus(S,"serve")>=3?1:0)+(hasTech(S,"urushi")&&(c.special||S.eventId==="matsuri")?1:0);
     if(c.special)repChange+=2;
   }else{
     gain=Math.max(1,Math.round(priceFor(r,c)*0.4));
@@ -3583,7 +3768,7 @@ function serveCustomer(idx,dishId){
   log(S,c.name+"に「"+r.name+"」を出し、貝貨"+gain+"枚を受け取った。"+(match?"注文どおりで喜ばれた。":"注文と違い、少し残念がられた。"));
   syncUnlocks(S,false); save(); render();
   showResult(match?"喜ばれました":"別の料理を出しました",
-    c.name+"に「"+r.name+"」を出しました。貝貨 +"+gain+"、評判 "+(repChange>=0?"+":"")+repChange+"。"+(match?" 見聞 +1。":""),
+    c.name+"に「"+r.name+"」を出しました。"+(hasTech(S,"urushi")&&(c.special||S.eventId==="matsuri")?"赤漆の椀と高坏で、ハレの器でもてなしました。":(hasTech(S,"asabachi")?"浅鉢に盛って、囲んで手に取って食べてもらいました。":""))+"貝貨 +"+gain+"、評判 "+(repChange>=0?"+":"")+repChange+"。"+(match?" 見聞 +1。":""),
     ["貝貨 +"+gain]);
 }
 function refuseCustomer(idx){
@@ -5130,6 +5315,8 @@ var TECH_TRY={
   hozon:{label:"保存食を作る",tab:"today",note:"干す・燻す保存食が作れます。俯瞰マップに干し場ができました。"},
   chozo:{label:"蔵を見る",tab:"stock",note:"貯蔵穴に食料を蓄えられます。俯瞰マップの住居のそばに貯蔵穴が掘られました。"},
   koeki:{label:"蔵で交換する",tab:"stock",note:"角や皮が高く売れ、祭りの盛り合わせも出せます。俯瞰マップに交易の旅人と貝貨が現れました。"},
+  asabachi:{label:"炉と店で盛り付ける",tab:"today",note:"深鉢で煮て浅鉢に盛り、みんなで囲んで手に取って食べる食卓になりました。俯瞰マップの炉のそばに浅鉢が現れています。料理の値段が8%上がります。次は「漆のハレの器」（評判35）へつながります。"},
+  urushi:{label:"炉と店でハレの器を見る",tab:"today",note:"赤漆の椀と高坏ができました。俯瞰マップに赤漆の器が現れています。祭りの評判が余分に上がり、祭りの日と特別な客への値段が上がります。個人用だったか共用だったかは未解明のまま、大切に使います。"},
   hi:{label:"炉と店で試す",tab:"today",note:"火加減を自在に操り、全料理の値段が15%上がります。俯瞰マップの炉の火が大きくなりました。"}
 };
 function techUnlocksText(t){
@@ -5142,6 +5329,8 @@ function techUnlocksText(t){
   if(t.id==="hozon")bits.push("夏に生肉が傷みにくくなる");
   if(t.id==="chozo")bits.push("夏に生肉が傷みにくくなる","冬の蓄えが安心");
   if(t.id==="koeki")bits.push("交換の値段が2倍","祭りの盛り合わせ（評判25）");
+  if(t.id==="asabachi")bits.push("浅鉢に盛って囲む食卓（共食）","全料理の値段 +8%","漆のハレの器への道（評判35）");
+  if(t.id==="urushi")bits.push("赤漆の椀・高坏（ハレの器）","祭りの評判 +2","祭りの日・特別な客への値段 +18%（ふだんは +5%）");
   if(t.id==="hi")bits.push("全料理の値段 +15%");
   return bits;
 }
@@ -5442,8 +5631,8 @@ function renderPlaces(){
 function renderTechTree(){
   var tiers=[
     {title:"基礎",ids:["nawa","doki","kawa","chozo"]},
-    {title:"発展",ids:["hozon","trapKai","sekki"]},
-    {title:"村の力",ids:["koeki","hi"]}
+    {title:"発展",ids:["hozon","trapKai","sekki","asabachi"]},
+    {title:"村の力",ids:["koeki","hi","urushi"]}
   ];
   function node(t){
     var have=hasTech(S,t.id), condOk=t.check(S), afford=S.shells>=t.cost;
@@ -5473,14 +5662,14 @@ function renderTechTree(){
     '<span class="legend-chip"><span class="legend-dot" style="background:#c9971c"></span>今、覚えられる</span>'+
     '<span class="legend-chip"><span class="legend-dot" style="background:#b9a68d"></span>条件がまだ</span>'+
     '<span>左から右へ 1基礎 ➜ 2発展 ➜ 3村の力</span></div>'+
-    '<p class="muted">つながりの例：<b>土器づくり ➜ 保存技術</b>（土器を覚えると保存が開きます）。ほかの技術は、腕前や評判が条件です。各カードの「覚える条件」を見てください。</p>'+
+    '<p class="muted">つながりの例：<b>土器づくり ➜ 保存技術</b>、<b>土器づくり ➜ 浅鉢の盛り付け ➜ 漆のハレの器</b>（盛り付けとハレの器アンロック。銘々皿ではありません）。ほかの技術は、腕前や評判が条件です。各カードの「覚える条件」を見てください。</p>'+
     '<div class="tech-tree">'+
     tiers.map(function(tier,i){
       return (i>0?'<div class="tech-arrow" aria-hidden="true">➜</div>':"")+
         '<div class="tech-tier"><h3><span class="tier-no">'+(i+1)+"</span>"+tier.title+"</h3>"+
         tier.ids.map(function(id){return node(techById(id))}).join("")+"</div>";
     }).join("")+"</div>"+
-    '<p class="muted" style="margin-top:12px">縄と土器について：「縄づくり」を覚えるとくくり罠が使え、角や皮が取れます。縄は土器の縄目文様（縄文の名前の由来）や編布アンギンにも使われます。「土器づくり」を覚えると煮込み・スープ・鍋が作れるようになり、さらに「保存技術」へつながります。技術の姿は村の俯瞰マップで確かめられます。</p>';
+    '<p class="muted" style="margin-top:12px">縄と土器について：「縄づくり」を覚えるとくくり罠が使え、角や皮が取れます。縄は土器の縄目文様（縄文の名前の由来）や編布アンギンにも使われます。「土器づくり」を覚えると煮込み・スープ・鍋が作れるようになり、さらに「保存技術」と「浅鉢の盛り付け」へつながります。浅鉢はみんなで共用する盛り付け皿で、漆の椀・高坏は祭りやもてなしのハレの器です（個人用か共用かは未解明）。箸は確実な出土例がないため、この店では手と木の匙で食べます。技術の姿は村の俯瞰マップで確かめられます。</p>';
 }
 function renderStoryMode(){
   var el=document.getElementById("storyModeList"); if(!el)return;
