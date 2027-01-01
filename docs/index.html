@@ -640,6 +640,35 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
 .role-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .role-chips span{background:var(--panel2);border:1.5px solid var(--line);border-radius:99px;
   padding:3px 12px;font-weight:700;font-size:.92rem}
+/* ===== life cycle: children / injury / elders / festival ===== */
+.village-map.has-life .vm-life{opacity:1;border-color:var(--river)}
+.village-map.festival-ready .vm-festival{opacity:1;border-color:var(--danger);background:#fff3e2;color:#7a241c}
+.vm-life::before,.vm-festival::before{content:""}
+.life-summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.life-summary span{background:var(--panel2);border:1.5px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.92rem}
+.life-summary span.alert{border-color:var(--danger);color:var(--danger)}
+.life-summary span.ready{border-color:var(--gold);color:var(--clay2)}
+.life-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.life-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.life-card.child{border-color:#d9a0b8}
+.life-card.injured{border-color:var(--danger)}
+.life-card.elder{border-color:var(--gold)}
+.life-card.festival{border:2px solid var(--gold);background:linear-gradient(120deg,var(--panel),var(--panel2))}
+.life-card h3{margin:0 0 4px}
+.growthbar{height:10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:6px 0}
+.growthbar i{display:block;height:100%;background:linear-gradient(90deg,#d97b9b,var(--moss));border-radius:99px;transition:width .5s}
+.festival-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.festival-steps span{flex:1 1 118px;text-align:center;background:var(--panel);border:1.5px solid var(--line);
+  border-radius:12px;padding:8px 6px;font-size:.86rem;font-weight:700;color:var(--sub)}
+.festival-steps span.done{border-color:var(--moss);color:var(--moss2)}
+.festival-steps span.now{border:2.5px solid var(--danger);color:var(--ink);background:var(--panel2)}
+.name-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.name-row input{flex:1 1 140px}
+.sure-unknown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sure-unknown>div{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.sure-unknown ul{margin:6px 0 0;padding-left:1.25em}
+.sure-unknown li{margin:4px 0}
+@media (max-width:640px){.sure-unknown{grid-template-columns:1fr}.vm-life{left:50%!important;top:93%!important}.vm-festival{left:50%!important;top:8%!important}}
 </style>
 </head>
 <body>
@@ -688,6 +717,8 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
       <span class="village-marker vm-storehouse" aria-hidden="true" style="left:55%;top:84%">高床の蔵</span>
       <span class="village-marker vm-plaza" aria-hidden="true" style="left:36%;top:35%">祭りの広場</span>
       <span class="village-marker vm-drying" aria-hidden="true" style="left:85%;top:38%">広い干し場</span>
+      <span class="village-marker vm-life" id="mapLife" aria-hidden="true" style="left:50%;top:93%">命のめぐり</span>
+      <span class="village-marker vm-festival" id="mapFestival" aria-hidden="true" style="left:50%;top:8%">季節の祭りが開けます</span>
 <button class="map-chip" id="chipForest" data-place="forest" style="left:17%;top:22%"><span class="dot"></span>森<small>狩りと罠</small></button>
       <button class="map-chip" id="chipRiver" data-place="river" style="left:66%;top:17%"><span class="dot"></span>川<small>採集</small></button>
       <button class="map-chip" id="chipSea" data-place="sea" style="left:90%;top:20%"><span class="dot"></span>海<small>採集</small></button>
@@ -703,6 +734,9 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
   <div class="quest-strip" id="questStrip" aria-live="polite"></div>
     <div class="card" id="villageCard">
       <div id="villagePanel"></div>
+    </div>
+    <div class="card" id="lifeCard">
+      <div id="lifePanel"></div>
     </div>
     <div class="card">
       <h2>今できること</h2>
@@ -1563,6 +1597,7 @@ footer{margin-top:26px;color:var(--sub);font-size:.9rem;text-align:center}
         <li><b>四季</b>は7日ごとに移り変わります。「村の俯瞰」の旬の円形暦で、今の季節の食べものが分かります。春は山菜と川魚、夏は海の魚と液果、秋はクリ・ドングリ・トチノミ・サケときのこ、冬は蓄えと狩り。秋のうちに干物や燻製などの保存食を仕込んでおきましょう。</li>
         <li><b>物語・クエスト</b>では、章ごとの目標（注文どおりに出す、採集する、技術を覚えるなど）を果たすと物語が進み、報酬がもらえます。村の人からの依頼は日替わりです。</li>
         <li><b>仲間と村の開拓</b>：仲間は、物語の章を果たす（第3章・第5章・第7章）、評判が上がって旅人が訪ねてくる、日替わり依頼で困っている旅人を助ける、の3つのきっかけで増えます（広場で誘うこともできます。最大12人）。仲間には罠師・狩人・料理人・接客・採集・職人の役割があり、増えるほど1日に出かけられる回数が増えます。仲間が3人・5人・7人・10人になると開拓を選べて、畑とクリ林、作業場、高床の蔵、祭りの広場などを好きな順番で建てられます。村の姿は俯瞰マップで育っていきます。</li>
+        <li><b>命のめぐり</b>：村に子どもが生まれ、名前を付けられます。季節ごとに育ち、お手伝いや採集ができるようになり、大きくなると仲間として迎えられます。狩りや仕事でけがをした人はしばらく働けませんが、看病すると早く治り、無理をさせると長引きます。年を取った人は長老になり、重い仕事の代わりに知恵と祭りのやり方を伝えます。季節の変わり目（各季節の6・7日目）には祭りが開け、村が大きくなるほど土偶・赤い顔料・歌のある祭りになっていきます。詳しくは村の俯瞰の「命のめぐり」を見てください。</li>
         <li>祭りや悪天候、珍しい客などの<b>出来事</b>が起こる日もあります。上の知らせを見て、その日の作戦を決めましょう。</li>
         <li><b>地域の学び</b>では、北海道・東北・関東・中部・近畿・九州・沖縄の違いをカードで吸収できます。北海道に弥生時代がないこと、沖縄が貝塚時代からグスク時代へ進むことなど、地域ごとの時代・土器・食べもの・遺跡・博物館が集まります。狩りや注文どおりの接客などで貯まる<b>見聞</b>を使って開け、地域を全部開けるとクイズ「地域の試し」に挑めます。</li>
         <li><b>深める学び</b>では、縄文人の食卓の再現・食を読み解く科学・交易ネットワーク・気候変動と縄文人の適応のカードと交易ルート地図を、同じ<b>見聞</b>で吸収できます。各カードは「確実なこと」と「未解明・諸説あり」に分けて書かれていて、テーマを全部開けるとクイズ「深める試し」に挑めます。</li>
@@ -2354,12 +2389,13 @@ function techById(id){for(var i=0;i<TECHS.length;i++)if(TECHS[i].id===id)return 
 
 function makeCandidates(s){
   var used={}; s.workers.forEach(function(w){used[w.name]=1});
+  if(s.life&&Array.isArray(s.life.children))s.life.children.forEach(function(c){if(c.name)used[c.name]=1});
   var names=shuffle(WORKER_NAMES.filter(function(n){return !used[n]}));
   var types=Object.keys(WORKER_TYPES);
   var list=[];
   for(var i=0;i<3&&i<names.length;i++){
     var lv=rand(1,2);
-    list.push({name:names[i],type:pick(types),level:lv,exp:0,cost:25+lv*15+rand(0,10)});
+    list.push({name:names[i],type:pick(types),level:lv,exp:0,age:rand(24,49),cost:25+lv*15+rand(0,10)});
   }
   return list;
 }
@@ -2369,7 +2405,10 @@ function newState(){
     trapLevel:1, trapExp:0, huntLevel:1, huntExp:0,
     unlockedTechs:[], unlockedParts:["momo","loin","liver","shank"], unlockedRecipes:[],
     inventory:{momo:2,loin:1,liver:1,shank:1}, dishes:{},
-    workers:[{name:"ハル",type:"serve",level:1,exp:0,origin:"最初からの仲間"}],
+    workers:[{name:"ハル",type:"serve",level:1,exp:0,age:36,injuredDays:0,elder:false,origin:"最初からの仲間"}],
+    life:{children:[],nextBirthDay:12,totalBorn:0,totalInjured:0,totalRecovered:0,
+      festivalCount:0,lastFestivalSeason:-1,lastFestivalDay:0,festivalBoostDay:0,
+      wisdomCount:0,lastWisdomDay:0,elderCount:0},
     menu:["yakinku","kushiyaki"],
     servedCount:0, huntCount:0, cookedCount:0, totalEarned:0,
     huntsLeft:3, customers:[], eventId:"none",
@@ -2441,12 +2480,14 @@ function syncUnlocks(s,quiet){
   if(s.bodyLearn&&s.bodyLearn.unlocked&&s.bodyLearn.unlocked["bc-t1"])addKnowledge(s,"mummy",quiet);
 }
 function log(s,text){ s.log.unshift({day:s.day,text:text}); if(s.log.length>90)s.log.length=90; }
+function isAbleWorker(w){return !!w&&!w.elder&&!(w.injuredDays>0)}
 function workerBonus(s,type){
-  var sum=0; s.workers.forEach(function(w){if(w.type===type)sum+=w.level}); return sum;
+  var sum=0; s.workers.forEach(function(w){if(w.type===type&&isAbleWorker(w))sum+=w.level}); return sum;
 }
 function gainWorkerExp(s,type,amount){
   s.workers.forEach(function(w){
     if(type&&w.type!==type)return;
+    if(!isAbleWorker(w))return;
     w.exp+=amount;
     while(w.exp>=w.level*30){ w.exp-=w.level*30; w.level++;
       log(s,"仲間の"+w.name+"（"+WORKER_TYPES[w.type].name+"）が Lv"+w.level+" になった。");
@@ -2474,9 +2515,9 @@ var MAX_WORKERS=12;
 var REP_MILESTONES=[20,35,50,65,80];
 var VISITOR_TYPES=["gather","serve","hunt","craft","cook"];
 var STORY_COMPANIONS={
-  2:{type:"trap",level:2,line:"罠の名手が、村に残ってくれました。森の獣道を知り尽くしています。"},
-  4:{type:"cook",level:2,line:"料理の得意な人が、村に残ってくれました。炉の火加減が、ぐっと安定します。"},
-  6:{type:"craft",level:2,line:"土器を作る職人が、村に残ってくれました。縄と土器の仕事が始まります。"}
+  2:{type:"trap",level:2,age:44,line:"罠の名手が、村に残ってくれました。森の獣道を知り尽くしています。"},
+  4:{type:"cook",level:2,age:41,line:"料理の得意な人が、村に残ってくれました。炉の火加減が、ぐっと安定します。"},
+  6:{type:"craft",level:2,age:48,line:"土器を作る職人が、村に残ってくれました。縄と土器の仕事が始まります。"}
 };
 var VILLAGE_STAGES=[
   {need:0,name:"小さな村",desc:"住居が数軒と炉だけの、小さな村です。"},
@@ -2524,7 +2565,10 @@ function canBuyFacility(s){
   return !!s.village&&choicesAvailable(s)===0&&stagesReached(s)>=4&&(s.village.choicesUsed||0)>=4;
 }
 function dailyOutings(s){
-  return Math.min(6,3+Math.floor(s.workers.length/3)+(workerBonus(s,"trap")+workerBonus(s,"hunt")>=6?1:0));
+  var able=s.workers.filter(isAbleWorker).length;
+  var injured=s.workers.filter(function(w){return w.injuredDays>0}).length;
+  var n=3+Math.floor(able/3)+(workerBonus(s,"trap")+workerBonus(s,"hunt")>=6?1:0)-(injured>=2?1:0);
+  return Math.max(2,Math.min(6,n));
 }
 function wageEach(s,w){
   return Math.max(1,2+w.level-(hasFacility(s,"houses")?1:0));
@@ -2535,6 +2579,7 @@ function wageTotal(s){
 function uniqueCompanionName(s,preferred){
   var used={};
   s.workers.forEach(function(w){used[w.name]=1});
+  if(s.life&&Array.isArray(s.life.children))s.life.children.forEach(function(c){if(c.name)used[c.name]=1});
   (s.candidates||[]).forEach(function(c){used[c.name]=1});
   if(s.village&&s.village.visitor)used[s.village.visitor.name]=1;
   if(s.story&&Array.isArray(s.story.side))s.story.side.forEach(function(q){if(q.stayName)used[q.stayName]=1});
@@ -2542,10 +2587,13 @@ function uniqueCompanionName(s,preferred){
   var pool=shuffle(WORKER_NAMES.filter(function(n){return !used[n]}));
   return pool.length?pool[0]:("タビビト"+rand(2,99));
 }
-function addCompanion(s,name,type,level,origin){
+function addCompanion(s,name,type,level,origin,options){
   if(s.workers.length>=MAX_WORKERS)return null;
   if(!WORKER_TYPES[type])type="serve";
-  var w={name:uniqueCompanionName(s,name),type:type,level:level||1,exp:0,origin:origin||"村の仲間"};
+  options=options||{};
+  var age=(typeof options.age==="number"&&isFinite(options.age))?Math.round(options.age):rand(24,49);
+  var w={name:uniqueCompanionName(s,name),type:type,level:level||1,exp:options.exp||0,age:age,
+    injuredDays:0,elder:age>=50,origin:origin||"村の仲間"};
   s.workers.push(w);
   if(Array.isArray(s.candidates)){
     s.candidates=s.candidates.filter(function(c){return c.name!==w.name});
@@ -2564,7 +2612,7 @@ function joinStoryCompanion(s,chapterIdx){
   var spec=STORY_COMPANIONS[chapterIdx];
   if(!spec||s.village.storyJoined[chapterIdx])return null;
   s.village.storyJoined[chapterIdx]=true;
-  return addCompanion(s,null,spec.type,spec.level,"物語 第"+(chapterIdx+1)+"章で出会った");
+  return addCompanion(s,null,spec.type,spec.level,"物語 第"+(chapterIdx+1)+"章で出会った",{age:spec.age});
 }
 function ensureVillageShape(s){
   var changed=false;
@@ -2611,7 +2659,7 @@ function ensureVillage(s){
      s.workers.length<MAX_WORKERS){
     var mi=v.repMilestone;
     v.visitor={name:uniqueCompanionName(s),type:VISITOR_TYPES[mi%VISITOR_TYPES.length],
-      level:1+Math.floor(mi/2),milestone:REP_MILESTONES[mi]};
+      level:1+Math.floor(mi/2),age:rand(26,49),milestone:REP_MILESTONES[mi]};
     log(s,"評判"+REP_MILESTONES[mi]+"を聞いて、旅の"+WORKER_TYPES[v.visitor.type].name+"・"+v.visitor.name+"が村を訪ねてきた。");
     toast("評判を聞いて、旅人が村を訪ねてきました");
     changed=true;
@@ -2628,7 +2676,7 @@ function acceptVisitor(){
   if(!vis)return;
   if(S.workers.length>=MAX_WORKERS){toast("仲間は最大の"+MAX_WORKERS+"人です");return}
   var before=S.workers.length;
-  var w=addCompanion(S,vis.name,vis.type,vis.level,"評判を聞いて来た旅人");
+  var w=addCompanion(S,vis.name,vis.type,vis.level,"評判を聞いて来た旅人",{age:vis.age});
   v.visitor=null; v.repMilestone++; v.visitorNextDay=S.day+1;
   save(); render();
   showResult("仲間が増えました",
@@ -2690,6 +2738,9 @@ function harvestField(){
   else if(season==="秋"){add("kuri",2);add("donguri",1);main="kuri";}
   else{add("nuts",2);main="nuts";}
   var extra=Math.floor(workerBonus(S,"gather")/3);
+  var childHelp=(S.life&&Array.isArray(S.life.children))?
+    S.life.children.filter(function(c){return childStage(c,S.day)>=2}).length:0;
+  if(childHelp>0)extra+=1;
   if(extra>0)add(main,extra);
   var names=[];
   Object.keys(loot).forEach(function(id){addItem(S,id,loot[id]);names.push(PARTS[id].name+" ×"+loot[id])});
@@ -2697,15 +2748,21 @@ function harvestField(){
   gainWorkerExp(S,"gather",5);
   log(S,"畑とクリ林で収穫した："+names.join("、")+"。");
   syncUnlocks(S,false); save(); render();
-  showResult("収穫しました",season+"の畑とクリ林から、恵みを収穫しました。"+(extra>0?"採集の仲間のおかげで、余分に取れました。":""),names);
+  var harvestInjury=maybeInjure("harvest");
+  if(harvestInjury)save();
+  showResult("収穫しました",season+"の畑とクリ林から、恵みを収穫しました。"+
+    (childHelp>0?"子どもたちもお手伝いしてくれました。":(extra>0?"採集の仲間のおかげで、余分に取れました。":""))+
+    (harvestInjury?" "+harvestInjury:""),names);
 }
 function canCraftToday(s){
-  return (workerBonus(s,"craft")>0||hasFacility(s,"workshop"))&&
+  var hasCraft=s.workers.some(function(w){return w.type==="craft"});
+  var substitute=hasCraft&&s.workers.some(isAbleWorker);
+  return (workerBonus(s,"craft")>0||hasFacility(s,"workshop")||substitute)&&
     !!s.village&&s.village.lastCraftDay!==s.day;
 }
 function craftGoods(){
   ensureVillage(S);
-  if(!(workerBonus(S,"craft")>0||hasFacility(S,"workshop"))){
+  if(!canCraftToday(S)&&S.village.lastCraftDay!==S.day){
     toast("職人が来るか、作業場ができると作れます");return;
   }
   if(S.village.lastCraftDay===S.day){toast("今日の縄・土器づくりは終わりました。明日また作れます");return}
@@ -2716,9 +2773,12 @@ function craftGoods(){
   gainWorkerExp(S,"craft",5);
   log(S,"縄を"+ropes+"本より、土器を"+pots+"個焼いた。");
   save(); render();
+  var craftInjury=maybeInjure("craft");
+  if(craftInjury)save();
   showResult("縄と土器ができました",
-    (hasFacility(S,"workshop")?"作業場でまとめて作りました。":"職人が丁寧に作りました。")+
-    "蔵（在庫）で交換すると、貝貨になります。",
+    (hasFacility(S,"workshop")?"作業場でまとめて作りました。":
+      (workerBonus(S,"craft")>0?"職人が丁寧に作りました。":"職人の代わりに、他の仲間が仕事を担いました。"))+
+    "蔵（在庫）で交換すると、貝貨になります。"+(craftInjury?" "+craftInjury:""),
     ["縄 ×"+ropes,"土器（深鉢） ×"+pots]);
 }
 function recommendedFacility(s){
@@ -2746,20 +2806,26 @@ function renderVillage(){
   }).join("")+"</div>";
   html+="<p>今は<b>「"+esc(stage.name)+"」</b>（仲間 <b>"+n+"</b>人）。"+esc(stage.desc)+
     (nextStage?" 次の段階「"+esc(nextStage.name)+"」まで、あと<b>"+(nextStage.need-n)+"人</b>です。":"")+"</p>"+
-    '<p class="muted">1日に森・川・海へ出かけられる回数は<b>'+dailyOutings(S)+'回</b>です（仲間が3人増えるごとに1回増え、最大6回）。'+
+    '<p class="muted">1日に森・川・海へ出かけられる回数は<b>'+dailyOutings(S)+'回</b>です（働ける仲間が3人増えるごとに1回増え、最大6回。けが人が多いと減ります）。'+
     "仲間へのお礼は、1日合計で貝貨"+wageTotal(S)+"枚です。</p>";
   /* role counts */
   var counts={};
-  S.workers.forEach(function(w){counts[w.type]=(counts[w.type]||0)+1});
-  html+='<div class="role-chips" aria-label="仲間の役割">'+Object.keys(WORKER_TYPES).map(function(t){
+  S.workers.forEach(function(w){if(isAbleWorker(w))counts[w.type]=(counts[w.type]||0)+1});
+  ensureLife(S);
+  var injuredN=S.workers.filter(function(w){return w.injuredDays>0}).length;
+  var elderN=S.workers.filter(function(w){return w.elder}).length;
+  html+='<div class="role-chips" aria-label="仲間の役割（働ける人）">'+Object.keys(WORKER_TYPES).map(function(t){
     return "<span>"+WORKER_TYPES[t].name+" "+(counts[t]||0)+"人</span>";
-  }).join("")+"</div>";
+  }).join("")+"<span>長老 "+elderN+"人</span><span>けが人 "+injuredN+"人</span>"+
+    "<span>子ども "+S.life.children.length+"人</span></div>"+
+    '<p class="muted">働ける人は<b>'+S.workers.filter(isAbleWorker).length+"人</b>です。"+
+    "子どもの誕生と成長、けがと看病、長老、季節の祭りは、下の「命のめぐり」で見られます。</p>";
   /* visitor / next milestone */
   if(v.visitor){
     var vis=v.visitor;
     html+='<div class="visitor-card"><h3>旅人が訪ねてきました</h3>'+
       "<p>評判"+vis.milestone+"を聞いて、旅の<b>"+WORKER_TYPES[vis.type].name+"・"+esc(vis.name)+
-      "（Lv"+vis.level+"）</b>が村に来ています。</p>"+
+      "（Lv"+vis.level+(vis.age?"・"+vis.age+"歳":"")+"）</b>が村に来ています。</p>"+
       "<p>"+WORKER_TYPES[vis.type].desc+"。"+WORKER_TYPES[vis.type].unlock+"</p>"+
       '<div class="row"><button class="moss" data-visitor-accept="1">村に残ってもらう</button>'+
       '<button class="sub" data-visitor-decline="1">見送る</button></div></div>';
@@ -2825,6 +2891,488 @@ function renderVillage(){
   });
 }
 
+
+/* ================= life cycle: children / injury / elders / festival =================
+   The village lives: children are born and grow season by season, workers can
+   be injured and cared for, older workers become elders (a change of role,
+   not an exit), and each season ends with a festival that grows with the
+   village. Game time is compressed: one season of growth / ageing per
+   7 game days. All of this is added to the save under S.life plus age /
+   injuredDays / elder on each worker; older saves are migrated in
+   ensureLife() without losing anything. */
+var ELDER_AGE=50;
+var CHILD_STAGES=[
+  {name:"赤ちゃん",desc:"まだ小さくて仕事はできません。村のみんなで見守ります。"},
+  {name:"小さな子",desc:"よちよち歩いて、炉のそばで遊びます。まだ仕事はできません。"},
+  {name:"お手伝いの子",desc:"畑とクリ林の収穫を手伝えます（収穫が少し増えます）。"},
+  {name:"採集ができる子",desc:"川や海の採集について行けます（採集の恵みが増えます）。"},
+  {name:"若者",desc:"大きくなりました。役割を選んで、仲間として迎えられます。"}
+];
+var CHILD_NAME_SUGGESTIONS=["コハル","アサヒ","ユメ","シズク","ホタル","カエデ","ツバキ","ミズキ","ソヨカゼ","ヒヨリ","ワカバ","アケビ"];
+var ELDER_TEACHINGS=[
+  "クリの木は、切らずに守れば毎年実る。森を育てるのも狩りのうちじゃ。",
+  "陥し穴は獣道の曲がり角に掘るんじゃ。シカは角を曲がるとき、足元を見ん。",
+  "土器は急いで焼くと割れる。粘土を寝かせ、火をゆっくり回すんじゃ。",
+  "秋に干した肉は、冬の命じゃ。獲れた日にこそ、先のことを考えい。",
+  "川の魚は、季節で居場所が変わる。水の匂いを覚えるんじゃ。",
+  "祭りは、獲れた恵みを分け合う日じゃ。分け合えば、村は長く続く。",
+  "けが人は、温かくして休ませるのが一番じゃ。無理は治りを遅くする。",
+  "子どもは村みんなで育てるものじゃ。名前を呼べば、村の子になる。"
+];
+var FESTIVAL_FORMS=[
+  {name:"炉の火を囲む小さな祭り",need:"はじめから",rep:2,kenbun:1,
+   desc:"炉の前で火を囲み、獲れた恵みを分け合います。ささやかですが、祭りの始まりです。"},
+  {name:"土偶を飾る祭り",need:"仲間3人",rep:3,kenbun:2,
+   desc:"炉のそばに土偶を飾り、村のみんなで火を囲みます。"},
+  {name:"赤い顔料の祭り",need:"仲間5人",rep:4,kenbun:3,
+   desc:"赤い顔料（ベンガラ）を頬や土偶に塗り、季節の変わり目を祝います。"},
+  {name:"歌と踊りの祭り",need:"仲間7人",rep:5,kenbun:3,
+   desc:"みんなで歌い、輪になって踊ります。近くの村からも人が集まります。"},
+  {name:"環状の広場の大きな祭り",need:"仲間10人／祭りの広場",rep:6,kenbun:4,
+   desc:"環状に並ぶ住居に囲まれた広場で、土偶と赤い顔料と歌のある大きな祭りを開きます。"}
+];
+function defaultLife(){
+  return {children:[],nextBirthDay:12,totalBorn:0,totalInjured:0,totalRecovered:0,
+    festivalCount:0,lastFestivalSeason:-1,lastFestivalDay:0,festivalBoostDay:0,
+    wisdomCount:0,lastWisdomDay:0,elderCount:0};
+}
+function ensureLife(s){
+  var changed=false;
+  if(!s.life||typeof s.life!=="object"){s.life=defaultLife();changed=true;}
+  var L=s.life, d=defaultLife();
+  Object.keys(d).forEach(function(k){
+    if(k==="children")return;
+    if(typeof L[k]!=="number"||!isFinite(L[k])){L[k]=d[k];changed=true;}
+  });
+  if(!Array.isArray(L.children)){L.children=[];changed=true;}
+  L.children=L.children.filter(function(c){return c&&typeof c==="object"}).map(function(c,i){
+    if(typeof c.id!=="string"||!c.id)c.id="child-"+(c.birthDay||s.day)+"-"+i;
+    if(typeof c.name!=="string")c.name="";
+    if(typeof c.birthDay!=="number"||!isFinite(c.birthDay))c.birthDay=s.day;
+    if(typeof c.stageSeen!=="number"||!isFinite(c.stageSeen))c.stageSeen=childStage(c,s.day);
+    return c;
+  });
+  if(!Array.isArray(s.workers))s.workers=[];
+  var assignedAge=false;
+  s.workers.forEach(function(w,i){
+    if(typeof w.age!=="number"||!isFinite(w.age)){
+      var hash=0; String(w.name||"").split("").forEach(function(ch){hash+=ch.charCodeAt(0)});
+      w.age=(i===0&&w.name==="ハル")?36:28+((hash+i*7)%20);
+      assignedAge=true; changed=true;
+    }
+    w.age=Math.max(16,Math.min(90,Math.round(w.age)));
+    if(typeof w.injuredDays!=="number"||!isFinite(w.injuredDays)){w.injuredDays=0;changed=true;}
+    w.injuredDays=Math.max(0,Math.min(14,Math.round(w.injuredDays)));
+    if(typeof w.elder!=="boolean"){w.elder=w.age>=ELDER_AGE;changed=true;}
+    if(w.age>=ELDER_AGE&&!w.elder){w.elder=true;changed=true;}
+    ["careDay","overworkDay","wisdomDay"].forEach(function(k){
+      if(typeof w[k]!=="number"||!isFinite(w[k])){w[k]=0;changed=true;}
+    });
+  });
+  /* an established village from an older save already has older members,
+     so the first elder transition is not far away */
+  if(assignedAge&&s.workers.length>=5&&!s.workers.some(function(w){return w.elder})){
+    var oldest=s.workers.slice().sort(function(a,b){return b.age-a.age})[0];
+    var target=s.workers.length>=8?49:48;
+    if(oldest&&oldest.age<target){oldest.age=target;changed=true;}
+  }
+  if(Array.isArray(s.candidates))s.candidates.forEach(function(c){
+    if(typeof c.age!=="number"||!isFinite(c.age)){c.age=rand(24,49);changed=true;}
+  });
+  return changed;
+}
+function seasonIndexOf(day){return Math.floor((day-1)/SEASON_DAYS)}
+function childStage(child,day){
+  return Math.min(CHILD_STAGES.length-1,Math.floor(Math.max(0,day-child.birthDay)/SEASON_DAYS));
+}
+function childDisplayName(c){return c.name||"生まれたばかりの子"}
+function injuredWorkers(s){return s.workers.filter(function(w){return w.injuredDays>0})}
+function elderWorkers(s){return s.workers.filter(function(w){return w.elder})}
+function childGatherBonus(s){
+  if(!s.life||!Array.isArray(s.life.children))return 0;
+  var sum=0;
+  s.life.children.forEach(function(c){
+    var st=childStage(c,s.day);
+    if(st===2)sum+=1; else if(st>=3)sum+=2;
+  });
+  return Math.min(3,sum);
+}
+function festivalFormIndex(s){
+  if(s.workers.length>=10||hasFacility(s,"plaza"))return 4;
+  if(s.workers.length>=7)return 3;
+  if(s.workers.length>=5)return 2;
+  if(s.workers.length>=3)return 1;
+  return 0;
+}
+function festivalHeldThisSeason(s){
+  return !!s.life&&s.life.lastFestivalSeason===seasonIndexOf(s.day);
+}
+function festivalWindowOpen(s){
+  return seasonDayOf(s.day)>=6&&!festivalHeldThisSeason(s);
+}
+function daysUntilFestival(s){
+  if(festivalHeldThisSeason(s))return SEASON_DAYS-seasonDayOf(s.day)+6;
+  return Math.max(0,6-seasonDayOf(s.day));
+}
+function suggestedChildNames(s){
+  var used={};
+  s.workers.forEach(function(w){used[w.name]=1});
+  s.life.children.forEach(function(c){if(c.name)used[c.name]=1});
+  var pool=CHILD_NAME_SUGGESTIONS.filter(function(n){return !used[n]});
+  var start=s.life.totalBorn%Math.max(1,pool.length);
+  return pool.slice(start).concat(pool.slice(0,start)).slice(0,3);
+}
+function maybeBirth(s,notes){
+  ensureLife(s);
+  var L=s.life;
+  if(s.day<L.nextBirthDay)return null;
+  if(s.workers.length>=2&&L.children.length<5){
+    var child={id:"child-"+s.day+"-"+(L.totalBorn+1),name:"",birthDay:s.day,stageSeen:0};
+    L.children.push(child);
+    L.totalBorn++;
+    L.nextBirthDay=s.day+rand(14,21);
+    log(s,"村に子どもが生まれた。名前を付けてあげよう。");
+    if(notes)notes.push("村に子どもが生まれました。「命のめぐり」で名前を付けられます。");
+    return child;
+  }
+  L.nextBirthDay=s.day+3;
+  return null;
+}
+function nameChild(childId,chosen){
+  ensureLife(S);
+  var child=null;
+  S.life.children.forEach(function(c){if(c.id===childId)child=c});
+  if(!child)return;
+  var name=String(chosen||"").trim().slice(0,12);
+  if(!name){toast("名前を入れてください");return}
+  var taken=S.workers.some(function(w){return w.name===name})||
+    S.life.children.some(function(c){return c.id!==childId&&c.name===name});
+  if(taken){toast("その名前は、もう村の誰かが使っています");return}
+  child.name=name;
+  S.reputation=Math.min(100,S.reputation+1);
+  log(S,"生まれた子に「"+name+"」と名付けた。村のみんなが喜んだ。");
+  save(); render();
+  showResult("「"+name+"」と名付けました",
+    name+"は村みんなで育てます。季節がめぐるうちに大きくなって、お手伝いや採集ができるようになります。評判 +1。",
+    ["新しい命："+name]);
+}
+function joinChild(childId,type){
+  ensureLife(S);
+  var idx=-1;
+  S.life.children.forEach(function(c,i){if(c.id===childId)idx=i});
+  if(idx<0)return;
+  var child=S.life.children[idx];
+  if(childStage(child,S.day)<4){toast("まだ小さいので、もう少し季節を待ちましょう");return}
+  if(!child.name){toast("先に名前を付けてあげてください");return}
+  if(S.workers.length>=MAX_WORKERS){toast("仲間は最大の"+MAX_WORKERS+"人です。"+child.name+"はお手伝いを続けます");return}
+  var before=S.workers.length;
+  S.life.children.splice(idx,1);
+  var w=addCompanion(S,child.name,type,1,"村で生まれ育った",{age:18});
+  if(!w){S.life.children.splice(idx,0,child);return;}
+  save(); render();
+  showResult(child.name+"が仲間になりました",
+    "村で生まれ育った"+child.name+"が、"+WORKER_TYPES[w.type].name+"として働き始めました。"+
+    WORKER_TYPES[w.type].unlock+stageUpNote(before,S.workers.length),
+    ["新しい仲間："+w.name]);
+}
+function maybeInjure(method){
+  ensureLife(S);
+  var chance={bow:0.10,trap:0.06,river:0.04,sea:0.04,gather:0.04,craft:0.05,harvest:0.03}[method];
+  if(chance===undefined)chance=0.04;
+  if(S.eventId==="storm")chance+=0.04;
+  if(seasonOf(S.day)==="冬")chance+=0.02;
+  if(elderWorkers(S).length)chance-=0.01;
+  if(Math.random()>=Math.max(0.01,chance))return "";
+  var preferred={trap:"trap",bow:"hunt",river:"gather",sea:"gather",gather:"gather",craft:"craft",harvest:"gather"}[method];
+  var pool=S.workers.filter(function(w){return isAbleWorker(w)&&w.type===preferred});
+  if(!pool.length)pool=S.workers.filter(isAbleWorker);
+  if(!pool.length)return "";
+  var w=pick(pool);
+  w.injuredDays=rand(2,4)+(S.eventId==="storm"?1:0);
+  S.life.totalInjured++;
+  var where={trap:"罠の見回り",bow:"弓の狩り",river:"川の採集",sea:"海の採集",gather:"採集",craft:"縄・土器づくり",harvest:"収穫"}[method]||"仕事";
+  log(S,w.name+"が"+where+"でけがをした。あと"+w.injuredDays+"日は仕事ができない。");
+  return w.name+"が"+where+"でけがをして、あと"+w.injuredDays+"日仕事ができません。"+
+    "代わりに他の仲間が仕事を担います。「命のめぐり」で看病すると、早く治ります。";
+}
+function careWorker(idx){
+  ensureLife(S);
+  var w=S.workers[idx];
+  if(!w||!(w.injuredDays>0))return;
+  if(w.careDay===S.day){toast("今日はもう看病しました。明日また看病できます");return}
+  var caregiver=elderWorkers(S)[0]||
+    S.workers.filter(function(x){return x!==w&&isAbleWorker(x)})[0]||null;
+  var who=caregiver?caregiver.name:"あなた";
+  w.careDay=S.day;
+  w.injuredDays--;
+  var recovered=w.injuredDays<=0;
+  if(recovered){w.injuredDays=0;S.life.totalRecovered++;}
+  log(S,who+"が"+w.name+"を看病した。"+(recovered?w.name+"のけがが治った。":"治りが早まった。"));
+  save(); render();
+  showResult(recovered?w.name+"のけがが治りました":w.name+"を看病しました",
+    who+"が温かい汁物を運び、そばで見守りました。"+
+    (recovered?w.name+"はまた働けるようになりました。":"あと"+w.injuredDays+"日で治る見込みです。休ませるほど、早く治ります。"),
+    recovered?["回復："+w.name]:[]);
+}
+function overworkWorker(idx){
+  ensureLife(S);
+  var w=S.workers[idx];
+  if(!w||!(w.injuredDays>0))return;
+  if(w.overworkDay===S.day){toast("今日はもう無理を頼みました");return}
+  w.overworkDay=S.day;
+  w.injuredDays+=2;
+  S.huntsLeft++;
+  S.reputation=Math.max(0,S.reputation-1);
+  log(S,"けがをした"+w.name+"に、座ってできる軽い仕事を頼んだ。けがは長引きそうだ。");
+  save(); render();
+  showResult(w.name+"に無理を頼みました",
+    w.name+"が座って縄をよる軽い仕事を引き受けてくれたので、今日はあと1回出かけられます。"+
+    "ただしけがは長引き、あと"+w.injuredDays+"日仕事ができません。評判 -1。休ませる方が、村のためになります。",
+    ["出かけられる回数 +1"]);
+}
+function elderWisdom(idx){
+  ensureLife(S);
+  var w=S.workers[idx];
+  if(!w||!w.elder)return;
+  if(S.life.lastWisdomDay===S.day){toast("今日はもう長老の知恵を聞きました。明日また聞けます");return}
+  S.life.lastWisdomDay=S.day;
+  w.wisdomDay=S.day;
+  var teaching=ELDER_TEACHINGS[S.life.wisdomCount%ELDER_TEACHINGS.length];
+  S.life.wisdomCount++;
+  gainKenbun(2,null);
+  log(S,"長老の"+w.name+"の知恵を聞いた：「"+teaching+"」");
+  save(); render();
+  showResult("長老"+w.name+"の知恵",
+    "「"+teaching+"」"+
+    (festivalWindowOpen(S)?" 季節の祭りが開けます。長老が祭りのやり方を教えてくれるので、評判が余分に上がります。":"")+
+    " 見聞 +2。",
+    ["見聞 +2"]);
+}
+function holdFestival(withDish){
+  ensureLife(S);
+  if(festivalHeldThisSeason(S)){toast("今季の祭りは、もう開きました");return}
+  if(seasonDayOf(S.day)<6){
+    toast("祭りは季節の変わり目（各季節の6・7日目）に開けます。あと"+daysUntilFestival(S)+"日です");
+    return;
+  }
+  var dishId=null;
+  if(withDish){
+    dishId=Object.keys(S.dishes).filter(function(id){return S.dishes[id]>0})[0]||null;
+    if(!dishId){toast("供える料理がありません。先に料理を作りましょう");return}
+    S.dishes[dishId]--; if(S.dishes[dishId]<=0)delete S.dishes[dishId];
+  }
+  var form=FESTIVAL_FORMS[festivalFormIndex(S)];
+  var elders=elderWorkers(S);
+  var repGain=form.rep+(elders.length?1:0)+(dishId?2:0);
+  S.reputation=Math.min(100,S.reputation+repGain);
+  gainKenbun(form.kenbun,null);
+  gainWorkerExp(S,null,5);
+  var recoveredNames=[];
+  S.workers.forEach(function(w){
+    if(w.injuredDays>0){
+      w.injuredDays--;
+      if(w.injuredDays<=0){w.injuredDays=0;S.life.totalRecovered++;recoveredNames.push(w.name);}
+    }
+  });
+  S.life.festivalCount++;
+  S.life.lastFestivalSeason=seasonIndexOf(S.day);
+  S.life.lastFestivalDay=S.day;
+  S.life.festivalBoostDay=S.day+1;
+  log(S,seasonOf(S.day)+"の祭り「"+form.name+"」を開いた。評判が"+repGain+"上がった。");
+  save(); render();
+  showResult(seasonOf(S.day)+"の祭り ― "+form.name,
+    form.desc+
+    (elders.length?" 長老の"+elders[0].name+"が祭りのやり方を教えてくれました。":"")+
+    (dishId?" 「"+recipeById(dishId).name+"」を供え、みんなで分け合いました。":"")+
+    " 仲間が元気になり、評判 +"+repGain+"、見聞 +"+form.kenbun+"。明日はお客さんが1人多く来そうです。"+
+    (recoveredNames.length?" "+recoveredNames.join("、")+"のけがも治りました。":""),
+    ["評判 +"+repGain,"見聞 +"+form.kenbun]);
+}
+function advanceLifeOneDay(notes,seasonChanged){
+  ensureLife(S);
+  /* overnight recovery */
+  S.workers.forEach(function(w){
+    if(w.injuredDays>0){
+      w.injuredDays--;
+      if(w.injuredDays<=0){
+        w.injuredDays=0; S.life.totalRecovered++;
+        log(S,w.name+"のけがが治り、また働けるようになった。");
+        notes.push(w.name+"のけがが治り、また働けるようになりました。");
+      }
+    }
+  });
+  /* ageing at the turn of the season */
+  if(seasonChanged){
+    S.workers.forEach(function(w){
+      w.age++;
+      if(w.age>=ELDER_AGE&&!w.elder){
+        w.elder=true; S.life.elderCount++;
+        log(S,w.name+"（"+w.age+"歳）が長老になった。重い仕事の代わりに、知恵と祭りのやり方を伝える。");
+        notes.push(w.name+"が長老になりました。働けなくなるのではなく、役割が変わります。"+
+          "「命のめぐり」で知恵を聞けます。");
+      }
+    });
+  }
+  /* children grow */
+  S.life.children.forEach(function(c){
+    var st=childStage(c,S.day);
+    if(st>c.stageSeen){
+      c.stageSeen=st;
+      log(S,childDisplayName(c)+"が大きくなり、「"+CHILD_STAGES[st].name+"」になった。");
+      notes.push(childDisplayName(c)+"が大きくなって「"+CHILD_STAGES[st].name+"」になりました。"+
+        CHILD_STAGES[st].desc);
+    }
+  });
+  maybeBirth(S,notes);
+}
+function renderLife(){
+  ensureLife(S);
+  var el=document.getElementById("lifePanel");
+  if(!el)return;
+  var L=S.life;
+  var able=S.workers.filter(isAbleWorker).length;
+  var injured=injuredWorkers(S), elders=elderWorkers(S);
+  var formIdx=festivalFormIndex(S), form=FESTIVAL_FORMS[formIdx];
+  var html="<h2>命のめぐり ― 子ども・けが・長老・祭り</h2>"+
+    '<p class="muted">村は、建物だけでなく命でも育ちます。ゲームの時間は早回しで、'+
+    "季節が変わるごとに仲間は1歳年を取り、子どもは一段階大きくなります。</p>";
+  html+='<div class="life-summary" aria-label="命のめぐりのまとめ">'+
+    "<span>村の人数 "+(S.workers.length+L.children.length)+"人</span>"+
+    "<span>働ける人 "+able+"人</span>"+
+    "<span>子ども "+L.children.length+"人</span>"+
+    '<span class="'+(injured.length?"alert":"")+'">けが人 '+injured.length+"人</span>"+
+    "<span>長老 "+elders.length+"人</span>"+
+    '<span class="'+(festivalWindowOpen(S)?"ready":"")+'">祭り '+
+      (festivalWindowOpen(S)?"今日開けます":"あと"+daysUntilFestival(S)+"日")+
+      "（これまで"+L.festivalCount+"回）</span></div>";
+
+  /* children */
+  html+="<h3 style=\"margin-top:16px\">子どもたち</h3>";
+  if(!L.children.length){
+    html+='<p class="muted">'+(S.workers.length>=2?
+      "仲間が2人以上いるので、そのうち村に子どもが生まれます（あと約"+Math.max(0,L.nextBirthDay-S.day)+"日）。"+
+      "生まれたら名前を付けてあげてください。":
+      "仲間が2人以上になると、そのうち村に子どもが生まれます。")+"</p>";
+  }else{
+    html+='<div class="life-grid">'+L.children.map(function(c){
+      var st=childStage(c,S.day);
+      var daysInStage=(S.day-c.birthDay)%SEASON_DAYS;
+      var pct=st>=4?100:Math.round(daysInStage/SEASON_DAYS*100);
+      var card='<div class="life-card child"><h3>'+esc(childDisplayName(c))+
+        ' <span class="tag gold">'+CHILD_STAGES[st].name+"</span></h3>"+
+        "<p>"+CHILD_STAGES[st].desc+"</p>"+
+        '<p class="muted">'+c.birthDay+"日目に生まれました。"+
+        (st<4?"次の段階「"+CHILD_STAGES[st+1].name+"」まで、あと"+(SEASON_DAYS-daysInStage)+"日です。":
+          "役割を選んで仲間に迎えられます。")+"</p>"+
+        '<div class="growthbar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+
+          esc(childDisplayName(c))+'の成長"><i style="width:'+pct+'%"></i></div>';
+      if(!c.name){
+        card+='<div class="name-row"><label for="child-name-'+esc(c.id)+'"><b>名前を付ける</b></label>'+
+          '<input type="text" id="child-name-'+esc(c.id)+'" maxlength="12" placeholder="例：'+
+            esc(suggestedChildNames(S)[0]||"コハル")+'" aria-label="生まれた子の名前">'+
+          '<button class="moss small" data-child-name="'+esc(c.id)+'">この名前にする</button></div>'+
+          '<div class="row" style="margin-top:8px"><span class="muted">候補：</span>'+
+          suggestedChildNames(S).map(function(n){
+            return '<button class="sub small" data-child-suggest="'+esc(c.id)+":"+esc(n)+'">'+esc(n)+"</button>";
+          }).join("")+"</div>";
+      }
+      if(st>=4){
+        if(S.workers.length>=MAX_WORKERS){
+          card+='<p class="muted">仲間は最大の'+MAX_WORKERS+"人なので、今はお手伝いを続けます。</p>";
+        }else{
+          card+='<div class="row" style="margin-top:8px"><span><b>仲間に迎える：</b></span>'+
+            ["gather","serve","craft"].map(function(t){
+              return '<button class="small" data-child-join="'+esc(c.id)+":"+t+'">'+
+                WORKER_TYPES[t].name+"として迎える</button>";
+            }).join("")+"</div>";
+        }
+      }
+      return card+"</div>";
+    }).join("")+"</div>";
+  }
+
+  /* injured + elders */
+  html+="<h3 style=\"margin-top:16px\">けが人と長老</h3>";
+  var lifeCards=[];
+  S.workers.forEach(function(w,i){
+    if(w.injuredDays>0){
+      lifeCards.push('<div class="life-card injured"><h3>'+esc(w.name)+
+        ' <span class="tag">'+WORKER_TYPES[w.type].name+" Lv"+w.level+"・"+w.age+"歳</span>"+
+        ' <span class="badge b-debate">けが・あと'+w.injuredDays+"日</span></h3>"+
+        "<p>しばらく仕事ができません。代わりに他の仲間が仕事を担っています。"+
+        "看病すると治りが早まります。無理をさせると、けがが長引きます。</p>"+
+        '<div class="row"><button class="moss small" data-care="'+i+'" '+
+          (w.careDay===S.day?"disabled":"")+">"+
+          (w.careDay===S.day?"今日は看病しました":"看病する")+"</button>"+
+        '<button class="sub small" data-overwork="'+i+'" '+
+          (w.overworkDay===S.day?"disabled":"")+">今日だけ無理を頼む（けがが長引く）</button></div></div>");
+    }
+    if(w.elder){
+      lifeCards.push('<div class="life-card elder"><h3>長老 '+esc(w.name)+
+        ' <span class="tag gold">長老・'+w.age+"歳</span>"+
+        ' <span class="tag">元・'+WORKER_TYPES[w.type].name+" Lv"+w.level+"</span></h3>"+
+        "<p>重い仕事はしませんが、村の知恵と祭りのやり方を教えてくれます。"+
+        "働けなくなるのではなく、役割が変わりました。</p>"+
+        '<div class="row"><button class="small" data-wisdom="'+i+'" '+
+          (L.lastWisdomDay===S.day?"disabled":"")+">"+
+          (L.lastWisdomDay===S.day?"今日は知恵を聞きました":"長老の知恵を聞く（見聞 +2）")+"</button></div></div>");
+    }
+  });
+  if(lifeCards.length){
+    html+='<div class="life-grid">'+lifeCards.join("")+"</div>";
+  }else{
+    var oldest=S.workers.slice().sort(function(a,b){return b.age-a.age})[0];
+    html+='<p class="muted">けが人はいません。長老もまだいません。'+
+      (oldest?"いちばん年上の"+esc(oldest.name)+"は"+oldest.age+"歳で、あと"+
+        Math.max(0,ELDER_AGE-oldest.age)+"季節で長老になります（"+ELDER_AGE+"歳）。":"")+"</p>";
+  }
+  if(injured.length&&able===0){
+    html+='<p class="muted">今は働ける仲間がいません。あなたが狩り・料理・接客を担い、けが人の回復を待ちましょう。</p>';
+  }
+
+  /* festival */
+  html+="<h3 style=\"margin-top:16px\">季節の祭り ― 祭祀の始まり</h3>"+
+    '<div class="life-card festival"><h3>'+esc(form.name)+"</h3>"+
+    "<p>"+esc(form.desc)+"</p>"+
+    '<div class="festival-steps" aria-label="祭りの育ち方">'+FESTIVAL_FORMS.map(function(f,i){
+      var cls=i<formIdx?"done":(i===formIdx?"now":"");
+      return '<span class="'+cls+'">'+esc(f.name)+"<br><small>"+esc(f.need)+"</small></span>";
+    }).join("")+"</div>";
+  if(festivalHeldThisSeason(S)){
+    html+="<p>今季の祭りは開きました。次の祭りは、あと"+daysUntilFestival(S)+"日（次の季節の6日目）です。</p>";
+  }else if(festivalWindowOpen(S)){
+    var dishTotal=Object.keys(S.dishes).reduce(function(a,id){return a+S.dishes[id]},0);
+    html+="<p><b>今日は季節の変わり目です。祭りが開けます。</b>"+
+      "開くと評判 +"+(form.rep+(elders.length?1:0))+"、見聞 +"+form.kenbun+
+      "、仲間が元気になり、けが人の治りも早まります。明日はお客さんが1人多く来そうです。"+
+      (elders.length?"長老が祭りのやり方を教えてくれるので、評判が余分に上がります。":"")+"</p>"+
+      '<div class="row"><button class="moss" data-festival="simple">祭りを開く</button>'+
+      '<button data-festival="dish" '+(dishTotal>0?"":"disabled")+">料理を供えて開く（評判がさらに +2）</button></div>"+
+      (dishTotal>0?"":'<p class="muted">料理を供えるには、先に作り置きの料理が必要です。</p>');
+  }else{
+    html+="<p>祭りは季節の変わり目（各季節の6・7日目）に開けます。あと<b>"+daysUntilFestival(S)+
+      "日</b>です。今の村の祭りは「"+esc(form.name)+"」で、開くと評判 +"+
+      (form.rep+(elders.length?1:0))+"、見聞 +"+form.kenbun+"、仲間が元気になります。</p>";
+  }
+  html+="</div>";
+
+  /* sure / unknown */
+  html+='<div class="sure-unknown">'+
+    '<div><span class="badge b-sure">確実なこと</span><ul>'+
+    "<li>三内丸山遺跡では子どもの甕棺墓が500基以上見つかっており、集落に子どもたちがいたことは確かです。</li>"+
+    "<li>土偶がたくさん作られ、赤い顔料（ベンガラ）が墓の底や遺体に撒かれていたことが分かっています。</li>"+
+    "<li>環状の集落には、住居に囲まれた広場と考えられる空間があります。</li>"+
+    "<li>火焔型土器は数が少なく飾りが豪華で、内側の焦げから実際に煮炊きにも使われました。</li>"+
+    "</ul></div>"+
+    '<div><span class="badge b-debate">未解明・諸説あり</span><ul>'+
+    "<li>祭りの歌・踊り・言葉・順序は残っておらず、季節の祭りがこの形だったかは分かりません。</li>"+
+    "<li>土偶の用途（祈り・お守り・身代わりなど）と、赤い色の意味（魔除け説など）は推測の段階です。</li>"+
+    "<li>「長老」という役職や権威、長老が祭りを仕切ったかどうかは、直接には分かりません。</li>"+
+    "<li>子どもの名付けや成長の祝いの具体的な形も分かりません。このゲームの祭りと長老は、役割の変化と分け合いを描く工夫です。</li>"+
+    "</ul></div></div>";
+  el.innerHTML=html;
+}
+
 /* ================= customers & events ================= */
 function rollEvent(){
   var plaza=typeof S!=="undefined"&&S&&hasFacility(S,"plaza");
@@ -2839,6 +3387,7 @@ function makeCustomers(s){
   var season=seasonOf(s.day);
   var count=3+Math.floor(s.reputation/28);
   if(hasFacility(s,"plaza"))count+=1;
+  if(s.life&&s.life.festivalBoostDay===s.day)count+=1;
   if(s.eventId==="matsuri")count+=2;
   if(s.eventId==="storm")count-=1;
   if(season==="冬")count-=1;
@@ -2880,7 +3429,8 @@ function load(){
     if(!s||typeof s.day!=="number")return null;
     var base=newState();
     for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
-    sanitizeState(s); ensureStory(s); ensureVillage(s); ensureRegionLearn(s); ensureBodyLearn(s); ensureDeepLearn(s);
+    sanitizeState(s); ensureLife(s); ensureStory(s); ensureVillage(s); ensureLife(s);
+    ensureRegionLearn(s); ensureBodyLearn(s); ensureDeepLearn(s);
     return s;
   }catch(e){return null}
 }
@@ -2936,6 +3486,7 @@ function huntYield(method){
   if(season==="冬")n3-=1;
   var gatherLv=workerBonus(S,"gather");
   if(gatherLv>0)n3+=1+Math.floor((gatherLv-1)/3);
+  if(childGatherBonus(S)>=2)n3+=1;
   n3=Math.max(1,n3);
   var pool3=[];
   if(method==="river"){
@@ -2970,8 +3521,10 @@ function doHunt(method){
   Object.keys(res.loot).forEach(function(id){ addItem(S,id,res.loot[id]); names.push(PARTS[id].name+" ×"+res.loot[id]); });
   log(S,"狩り・採集で "+names.join("、")+" を手に入れた。");
   gainKenbun(1,null);
+  var injuryNote=maybeInjure(method);
   syncUnlocks(S,false); save(); render();
-  showResult("獲物が手に入りました",res.text+" 見聞 +1（地域の学びで使えます）。",names);
+  showResult("獲物が手に入りました",res.text+" 見聞 +1（地域の学びで使えます）。"+
+    (injuryNote?" "+injuryNote:""),names);
 }
 function canCook(r){
   return Object.keys(r.needs).every(function(id){return (S.inventory[id]||0)>=r.needs[id]});
@@ -3069,7 +3622,7 @@ function hire(idx){
   var before=S.workers.length;
   S.shells-=c.cost;
   S.candidates.splice(idx,1);
-  var w=addCompanion(S,c.name,c.type,c.level,"広場で誘った");
+  var w=addCompanion(S,c.name,c.type,c.level,"広場で誘った",{age:c.age});
   var extra=makeCandidates(S);
   if(extra.length)S.candidates.push(extra[0]);
   save(); render();
@@ -3092,6 +3645,7 @@ function learnTech(id){
 function nextDay(){
   var notes=[];
   /* wages */
+  ensureLife(S);
   ensureVillage(S);
   var wage=wageTotal(S);
   if(wage>0){
@@ -3119,7 +3673,9 @@ function nextDay(){
   gainWorkerExp(S,null,6);
   var summary="貝貨の稼ぎ "+S.todayEarned+"枚、接客 "+S.todayServed+"人、狩り・採集 "+S.todayHunted+"回。";
   log(S,"1日が終わった。"+summary);
+  var seasonBefore=seasonIndexOf(S.day);
   S.day++;
+  advanceLifeOneDay(notes,seasonIndexOf(S.day)!==seasonBefore);
   S.huntsLeft=dailyOutings(S);
   S.todayEarned=0; S.todayServed=0; S.todayHunted=0;
   S.eventId=rollEvent();
@@ -4368,8 +4924,10 @@ function showResult(title,body,loot){
   }
 }
 function render(){
+  var lifeChanged=ensureLife(S);
   var villageChanged=ensureVillage(S);
-  if(ensureStory(S)||ensureRegionLearn(S)||ensureBodyLearn(S)||ensureDeepLearn(S)||villageChanged)save();
+  if(ensureLife(S))lifeChanged=true;
+  if(ensureStory(S)||ensureRegionLearn(S)||ensureBodyLearn(S)||ensureDeepLearn(S)||villageChanged||lifeChanged)save();
   var season=seasonOf(S.day);
   /* status */
   var stockTotal=Object.keys(S.inventory).reduce(function(a,id){return a+S.inventory[id]},0);
@@ -4380,6 +4938,8 @@ function render(){
     '<span class="stat"><span class="coin" aria-hidden="true"></span>貝貨 <b>'+S.shells+'</b><span class="unit">枚</span></span>'+
     '<span class="stat">評判 <b>'+S.reputation+'</b><span class="repbar"><i style="width:'+S.reputation+'%"></i></span></span>'+
     '<span class="stat">仲間 <b>'+S.workers.length+'</b><span class="unit">人</span><small>'+esc(VILLAGE_STAGES[villageStageIndex(S)].name)+"</small></span>"+
+    '<span class="stat">命 <small>子</small> <b>'+S.life.children.length+'</b><small>けが</small> <b>'+
+      injuredWorkers(S).length+'</b><small>長老</small> <b>'+elderWorkers(S).length+"</b></span>"+
     '<span class="stat">在庫 <b>'+stockTotal+'</b><span class="unit">個</span></span>'+
     '<span class="stat">作り置き <b>'+dishTotal0+'</b><span class="unit">品</span></span>'+
     '<span class="stat">見聞 <b>'+S.regionLearn.points+"</b></span>"+
@@ -4482,20 +5042,41 @@ function render(){
       "<p>"+(open?esc(k.body):"お店を営むうちに、少しずつ集まります。")+"</p></div>";
   }).join("");
   /* workers */
-  document.getElementById("workerGrid").innerHTML=S.workers.length?S.workers.map(function(w){
+  document.getElementById("workerGrid").innerHTML=S.workers.length?S.workers.map(function(w,i){
     var need=w.level*30;
+    var status=w.elder?'<span class="tag gold">長老</span>':
+      (w.injuredDays>0?'<span class="badge b-debate">けが・あと'+w.injuredDays+"日</span>":"");
+    var desc=w.elder?
+      "重い仕事はしませんが、村の知恵と祭りのやり方を教えてくれます（元・"+WORKER_TYPES[w.type].name+"）。":
+      (w.injuredDays>0?
+        "けがで休んでいます。代わりに他の仲間が仕事を担っています。看病すると早く治ります。":
+        WORKER_TYPES[w.type].desc+"。"+WORKER_TYPES[w.type].unlock);
+    var actions="";
+    if(w.injuredDays>0){
+      actions='<div class="row" style="margin-top:8px"><button class="moss small" data-care="'+i+'" '+
+        (w.careDay===S.day?"disabled":"")+">"+(w.careDay===S.day?"今日は看病しました":"看病する")+"</button>"+
+        '<button class="sub small" data-overwork="'+i+'" '+(w.overworkDay===S.day?"disabled":"")+
+        ">今日だけ無理を頼む</button></div>";
+    }else if(w.elder){
+      actions='<div class="row" style="margin-top:8px"><button class="small" data-wisdom="'+i+'" '+
+        (S.life.lastWisdomDay===S.day?"disabled":"")+">"+
+        (S.life.lastWisdomDay===S.day?"今日は知恵を聞きました":"長老の知恵を聞く（見聞 +2）")+"</button></div>";
+    }
     return '<div class="item"><h3>'+esc(w.name)+' <span class="tag moss">'+WORKER_TYPES[w.type].name+" Lv"+w.level+"</span>"+
+      '<span class="tag">'+w.age+"歳</span>"+status+
       (w.origin?'<span class="tag">'+esc(w.origin)+"</span>":"")+"</h3>"+
-      "<p>"+WORKER_TYPES[w.type].desc+"。"+WORKER_TYPES[w.type].unlock+
-      "1日の終わりのお礼は貝貨"+wageEach(S,w)+"枚。</p>"+
-      '<p class="muted">経験 '+w.exp+" / "+need+'</p><div class="expbar"><i style="width:'+Math.min(100,w.exp/need*100)+'%"></i></div></div>';
+      "<p>"+desc+"1日の終わりのお礼は貝貨"+wageEach(S,w)+"枚。</p>"+
+      '<p class="muted">経験 '+w.exp+" / "+need+'</p><div class="expbar"><i style="width:'+Math.min(100,w.exp/need*100)+'%"></i></div>'+
+      actions+"</div>";
   }).join(""):'<p class="muted">仲間はまだいません。</p>';
   document.getElementById("candidateGrid").innerHTML=S.candidates.length?S.candidates.map(function(c,i){
-    return '<div class="item"><h3>'+esc(c.name)+' <span class="tag">'+WORKER_TYPES[c.type].name+" Lv"+c.level+"</span></h3>"+
+    return '<div class="item"><h3>'+esc(c.name)+' <span class="tag">'+WORKER_TYPES[c.type].name+" Lv"+c.level+"</span>"+
+      (c.age?'<span class="tag">'+c.age+"歳</span>":"")+"</h3>"+
       "<p>"+WORKER_TYPES[c.type].desc+"。"+WORKER_TYPES[c.type].unlock+"</p>"+
       '<button data-hire="'+i+'" '+(S.shells>=c.cost&&S.workers.length<MAX_WORKERS?"":"disabled")+">貝貨"+c.cost+"枚で仲間に誘う</button></div>";
   }).join(""):'<p class="muted">今日は誰も来ていません。明日また見てみましょう。</p>';
   renderVillage();
+  renderLife();
   renderTechTree();
   renderStory();
   renderRegions();
@@ -4520,6 +5101,11 @@ function render(){
     "<tr><th>村の段階と開拓</th><td>"+esc(VILLAGE_STAGES[villageStageIndex(S)].name)+"（仲間"+S.workers.length+"人）／開拓した施設："+
       (S.village.built.length?S.village.built.map(function(id){return esc(facilityById(id).name)}).join("、"):"まだありません")+
       (choicesAvailable(S)>0?"／開拓を選べます（あと"+choicesAvailable(S)+"つ）":"")+"</td></tr>"+
+    "<tr><th>命のめぐり</th><td>子ども "+S.life.children.length+"人"+
+      (S.life.children.length?"（"+S.life.children.map(function(c){
+        return esc(childDisplayName(c))+"・"+CHILD_STAGES[childStage(c,S.day)].name}).join("、")+"）":"")+
+      "／けが人 "+injuredWorkers(S).length+"人／長老 "+elderWorkers(S).length+"人"+
+      "／生まれた子 通算"+S.life.totalBorn+"人／祭り 通算"+S.life.festivalCount+"回</td></tr>"+
     "<tr><th>物語</th><td>"+(S.story.completed.length>=CHAPTERS.length?"全"+CHAPTERS.length+"章を完結（季節の挑戦 "+S.story.endlessCount+"回達成）":"第"+(S.story.chapter+1)+"章「"+esc(CHAPTERS[S.story.chapter].title)+"」（完結した章 "+S.story.completed.length+" / "+CHAPTERS.length+"）")+"／依頼の達成 "+S.stats2.sideDone+"件</td></tr>"+
     "<tr><th>地域の学び</th><td>見聞 "+S.regionLearn.points+"／吸収した知識 "+totalUnlockedCards(S)+" / "+totalCards()+"枚／地域の試し "+REGIONS.filter(function(r){return S.regionLearn.quizzes[r.id]}).length+" / "+REGIONS.length+"</td></tr>"+
     "<tr><th>からだの文化</th><td>吸収した知識 "+totalBodyUnlocked(S)+" / "+totalBodyCards()+"枚／からだの試し "+BODY_GROUPS.filter(function(g){return S.bodyLearn.quizzes[g.id]}).length+" / "+BODY_GROUPS.length+"</td></tr>"+
@@ -4655,6 +5241,37 @@ function buildTodo(){
     season+"の恵みを収穫できます（1日1回）。採集の仲間が多いほど増えます。","収穫する",'data-harvest="1"');
   if(canCraftToday(S))row("can","縄と土器を作れる",
     (hasFacility(S,"workshop")?"作業場でまとめて作れます。":"職人が作ります。")+"作った縄と土器は、蔵で交換して貝貨にできます（1日1回）。","作る",'data-craft="1"');
+  ensureLife(S);
+  var unnamed=S.life.children.filter(function(c){return !c.name});
+  if(unnamed.length)row("can","生まれた子に名前を付けられる",
+    "村に子どもが生まれました。名前を付けると評判が上がり、村みんなで育てます。",
+    "命のめぐりへ",'data-goto-tab="village"');
+  var readyChild=S.life.children.filter(function(c){return childStage(c,S.day)>=4&&c.name});
+  if(readyChild.length&&S.workers.length<MAX_WORKERS)row("can",
+    readyChild[0].name+"が大きくなりました（仲間に迎えられます）",
+    "採集・接客・職人の役割を選んで、仲間として迎えられます。",
+    "命のめぐりへ",'data-goto-tab="village"');
+  var injuredNow=injuredWorkers(S);
+  if(injuredNow.length){
+    var careable=injuredNow.some(function(w){return w.careDay!==S.day});
+    row(careable?"can":"soon",
+      "けが人がいます（"+injuredNow.map(function(w){return w.name+"・あと"+w.injuredDays+"日"}).join("、")+"）",
+      careable?"看病すると治りが早まります。無理をさせると長引きます。代わりに他の仲間が仕事を担っています。":
+        "今日は看病済みです。休ませるほど早く治ります。",
+      "命のめぐりへ",'data-goto-tab="village"');
+  }
+  if(elderWorkers(S).length&&S.life.lastWisdomDay!==S.day)row("can",
+    "長老の知恵を聞ける（見聞 +2）",
+    "長老は重い仕事の代わりに、村の知恵と祭りのやり方を教えてくれます。",
+    "命のめぐりへ",'data-goto-tab="village"');
+  if(festivalWindowOpen(S))row("can",
+    "季節の祭りが開けます（"+FESTIVAL_FORMS[festivalFormIndex(S)].name+"）",
+    "季節の変わり目です。開くと評判と見聞が上がり、仲間が元気になって、けが人の治りも早まります。",
+    "祭りを開く",'data-festival="simple"');
+  else if(!festivalHeldThisSeason(S))row("soon",
+    "季節の祭りまであと"+daysUntilFestival(S)+"日",
+    "各季節の6・7日目に開けます。今の村の祭りは「"+FESTIVAL_FORMS[festivalFormIndex(S)].name+"」です。",
+    "命のめぐりを見る",'data-goto-tab="village"');
   var learnable=TECHS.filter(function(t){return !hasTech(S,t.id)&&t.check(S)&&S.shells>=t.cost});
   if(learnable.length)row("can","技術を覚えられる（"+learnable.map(function(t){return t.name}).join("、")+"）",
     "覚えると村の俯瞰マップにも姿が現れ、できることが増えます。","作業場へ",'data-goto-tab="team"');
@@ -4715,7 +5332,19 @@ function renderMapState(){
   FACILITIES.forEach(function(f){ map.classList.toggle("has-"+f.id,hasFacility(S,f.id)); });
   map.classList.toggle("stage-ring",villageStageIndex(S)>=4);
   var housesEl=document.getElementById("mapHouses");
-  if(housesEl)housesEl.textContent="住居 ×"+(2+Math.floor(S.workers.length/2))+"・仲間"+S.workers.length+"人";
+  ensureLife(S);
+  if(housesEl)housesEl.textContent="住居 ×"+(2+Math.floor(S.workers.length/2))+"・仲間"+S.workers.length+"人"+
+    (S.life.children.length?"・子ども"+S.life.children.length+"人":"");
+  var lifeBits=[];
+  if(S.life.children.length)lifeBits.push("子ども"+S.life.children.length+"人");
+  if(injuredWorkers(S).length)lifeBits.push("けが人"+injuredWorkers(S).length+"人");
+  if(elderWorkers(S).length)lifeBits.push("長老"+elderWorkers(S).length+"人");
+  map.classList.toggle("has-life",lifeBits.length>0);
+  var lifeEl=document.getElementById("mapLife");
+  if(lifeEl)lifeEl.textContent=lifeBits.join("・");
+  map.classList.toggle("festival-ready",festivalWindowOpen(S));
+  var festEl=document.getElementById("mapFestival");
+  if(festEl)festEl.textContent=season+"の祭りが開けます";
   var waiting=S.customers.filter(function(c){return !c.done}).length;
   var dishTotal=Object.keys(S.dishes).reduce(function(a,id){return a+S.dishes[id]},0);
   var cookable=RECIPES.some(function(r){return S.unlockedRecipes.indexOf(r.id)>=0&&canCook(r)});
@@ -4946,6 +5575,22 @@ document.addEventListener("click",function(e){
     CHAPTERS.forEach(function(ch,i){storyModeOpen[i]=t.dataset.storymodeAll==="open"});
     renderStoryMode();
   }
+  else if(t.dataset.childName){
+    var nameInput=document.getElementById("child-name-"+t.dataset.childName);
+    nameChild(t.dataset.childName,nameInput?nameInput.value:"");
+  }
+  else if(t.dataset.childSuggest){
+    var cs=t.dataset.childSuggest.split(":");
+    nameChild(cs[0],cs.slice(1).join(":"));
+  }
+  else if(t.dataset.childJoin){
+    var cj=t.dataset.childJoin.split(":");
+    joinChild(cj[0],cj[1]);
+  }
+  else if(t.dataset.care!==undefined&&t.dataset.care!=="")careWorker(+t.dataset.care);
+  else if(t.dataset.overwork!==undefined&&t.dataset.overwork!=="")overworkWorker(+t.dataset.overwork);
+  else if(t.dataset.wisdom!==undefined&&t.dataset.wisdom!=="")elderWisdom(+t.dataset.wisdom);
+  else if(t.dataset.festival)holdFestival(t.dataset.festival==="dish");
   else if(t.dataset.visitorAccept)acceptVisitor();
   else if(t.dataset.visitorDecline)declineVisitor();
   else if(t.dataset.build)confirmBuildFacility(t.dataset.build);
@@ -5008,7 +5653,8 @@ function importJson(text){
     if(!s||typeof s.day!=="number"||typeof s.shells!=="number")throw new Error("bad");
     var base=newState();
     for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
-    S=sanitizeState(s); syncUnlocks(S,true); ensureStory(S); ensureVillage(S); ensureRegionLearn(S); ensureBodyLearn(S); ensureDeepLearn(S); save(); render();
+    S=sanitizeState(s); ensureLife(S); syncUnlocks(S,true); ensureStory(S); ensureVillage(S); ensureLife(S);
+    ensureRegionLearn(S); ensureBodyLearn(S); ensureDeepLearn(S); save(); render();
     showResult("記録を読み込みました",S.day+"日目から続きを遊べます。",[]);
     toast("記録を読み込みました");
   }catch(e){ toast("読み込めませんでした。JSONの形を確認してください"); }
@@ -5037,7 +5683,9 @@ document.getElementById("resetBtn").addEventListener("click",function(){
 });
 
 S=load()||newState();
+ensureLife(S);
 ensureVillage(S);
+ensureLife(S);
 syncUnlocks(S,true);
 save(); render();
 </script>
