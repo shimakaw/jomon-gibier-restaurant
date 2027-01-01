@@ -964,6 +964,167 @@ details.more[open]>summary::after{content:" ▴"}
 @media (prefers-reduced-motion: reduce){
   .map-photo,.scene-strip img,.place-scene img,.birds,.particles span,.hearth-glow{animation:none !important}
 }
+
+/* ===== 体感シーン：竪穴住居の夜／森の気配／採取の発見／炉の調理 ===== */
+.feel-panel{margin-top:12px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel2);box-shadow:var(--shadow)}
+.feel-panel .feel-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:11px 14px 4px}
+.feel-panel .feel-head h3{margin:0;font-size:1.08rem}
+.feel-panel .feel-sub{padding:0 14px;color:var(--sub);font-size:.9rem;font-weight:700}
+.feel-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px}
+.feel-actions button{flex:1 1 150px}
+.feel-note{padding:0 14px 12px;color:var(--sub);font-size:.86rem}
+.feel-scene{position:relative;overflow:hidden}
+.feel-scene svg{display:block;width:100%;height:auto}
+.feel-caption{position:absolute;left:12px;top:10px;right:auto;max-width:min(58%,520px);z-index:3;pointer-events:none;
+  background:rgba(38,26,16,.74);color:#fdf3e2;border:1.5px solid rgba(253,243,226,.38);
+  border-radius:13px;padding:7px 13px;backdrop-filter:blur(3px)}
+.feel-caption b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.04rem;line-height:1.35}
+.feel-caption small{opacity:.94;font-size:.85rem}
+.feel-sway,.feel-flame,.feel-pop,.feel-burst,.feel-cheer,.feel-stirring{transform-box:fill-box}
+@keyframes feelSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+.feel-sway{transform-origin:50% 100%;animation:feelSway 5.5s ease-in-out infinite}
+.feel-sway.s2{animation-duration:7s;animation-delay:-2s}
+.feel-sway.s3{animation-duration:4.6s;animation-delay:-1s}
+@keyframes feelBird{0%{transform:translate(-60px,6px)}100%{transform:translate(760px,-26px)}}
+.feel-birds{animation:feelBird 26s linear infinite}
+@keyframes feelPeek{0%,55%,100%{transform:translateX(26px);opacity:0}66%,88%{transform:translateX(0);opacity:1}}
+.feel-peek{animation:feelPeek 11s ease-in-out infinite}
+@keyframes feelTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.feel-star{animation:feelTwinkle 2.8s ease-in-out infinite}
+.feel-star.s2{animation-delay:-.9s}.feel-star.s3{animation-delay:-1.7s}.feel-star.s4{animation-delay:-2.3s}
+@keyframes feelFlame{0%,100%{transform:scale(1,1) rotate(-1.5deg)}30%{transform:scale(.94,1.14) rotate(2deg)}60%{transform:scale(1.07,.9) rotate(-2.5deg)}}
+.feel-flame{transform-origin:50% 100%;animation:feelFlame .85s ease-in-out infinite}
+.feel-flame.f2{animation-duration:.62s;animation-delay:-.3s}
+.feel-flame.f3{animation-duration:1.15s;animation-delay:-.6s}
+@keyframes feelGlow{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.feel-glow{transform-origin:center;animation:feelGlow 1.7s ease-in-out infinite}
+@keyframes feelSmoke{0%{opacity:0;transform:translate(0,10px) scale(.7)}30%{opacity:.75}100%{opacity:0;transform:translate(16px,-64px) scale(1.5)}}
+.feel-smoke{animation:feelSmoke 4.2s ease-out infinite}
+.feel-smoke.m2{animation-delay:1.4s}.feel-smoke.m3{animation-delay:2.8s}
+@keyframes feelSteam{0%{opacity:0;transform:translateY(8px) scale(.8)}35%{opacity:.95}100%{opacity:0;transform:translateY(-52px) scale(1.35)}}
+.feel-steam{animation:feelSteam 2.6s ease-out infinite}
+.feel-steam.t2{animation-delay:.85s}.feel-steam.t3{animation-delay:1.7s}
+@keyframes feelSpark{0%{opacity:0;transform:translate(0,0)}18%{opacity:1}100%{opacity:0;transform:translate(12px,-72px)}}
+.feel-spark{animation:feelSpark 2.2s ease-out infinite}
+.feel-spark.k2{animation-delay:.7s}.feel-spark.k3{animation-delay:1.3s}.feel-spark.k4{animation-delay:1.8s}
+@keyframes feelBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.feel-bob{animation:feelBob 3.4s ease-in-out infinite}
+@keyframes feelCheer{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.feel-cheer{animation:feelCheer .9s ease-in-out infinite}
+.feel-cheer.c2{animation-delay:-.3s}.feel-cheer.c3{animation-delay:-.6s}
+@keyframes feelShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.feel-danger{animation:feelShake .5s ease-in-out infinite}
+@keyframes feelPop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+.feel-pop{animation:feelPop .5s ease both;transform-origin:center}
+@keyframes feelBurst{0%{transform:scale(.5) rotate(0deg);opacity:1}100%{transform:scale(1.7) rotate(40deg);opacity:0}}
+.feel-burst{animation:feelBurst 1.1s ease-out both;transform-origin:center}
+@keyframes feelStir{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+.feel-stirring{transform-origin:50% 12%;animation:feelStir .8s ease-in-out infinite}
+@keyframes feelAroma{0%{opacity:0;transform:translateY(6px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-30px)}}
+.feel-aroma{animation:feelAroma 2.4s ease-out infinite}
+.feel-aroma.a2{animation-delay:.8s}.feel-aroma.a3{animation-delay:1.6s}
+
+/* 元気・安心メーター */
+.feel-meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 2px}
+.feel-meter{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:9px 13px}
+.feel-meter .fm-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.feel-meter .fm-top b{font-size:1.3rem}
+.feel-meter .fm-bar{height:12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.feel-meter .fm-bar i{display:block;height:100%;border-radius:99px;transition:width .8s ease}
+.feel-meter.energy .fm-bar i{background:linear-gradient(90deg,#e8a81c,#d95f26)}
+.feel-meter.calm .fm-bar i{background:linear-gradient(90deg,#7db8c9,#3e7d8c)}
+.feel-meter small{color:var(--sub);font-weight:700}
+.feel-narration{margin:10px 14px 0;background:var(--panel);border:1.5px dashed var(--gold);border-radius:13px;
+  padding:9px 14px;font-weight:700;min-height:48px}
+.feel-narration:empty{display:none}
+
+/* 採取スポット */
+.feel-spots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px 14px 4px}
+.feel-spot{position:relative;min-height:96px;border-radius:15px;border:2px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,#bfe0ea,#e8f0d8 58%,#c9d68a);color:#33241a;padding:6px;box-shadow:none}
+.feel-spot.river{background:linear-gradient(180deg,#a8d4e6,#d8ecdf 55%,#9fc98a)}
+.feel-spot.sea{background:linear-gradient(180deg,#9fd0e8,#cfe8dd 52%,#e8d9ae)}
+.feel-spot svg{display:block;width:100%;height:64px}
+.feel-spot .spot-label{display:block;font-size:.8rem;font-weight:800;color:#5a4632}
+.feel-spot.found{border-color:var(--gold);background:linear-gradient(180deg,#fff3cf,#ffe9b0)}
+.feel-spot.found.rare{border-color:#c9971c;box-shadow:0 0 0 3px rgba(233,201,60,.55),0 6px 18px rgba(180,130,20,.35)}
+.feel-spot.empty{opacity:.72}
+.feel-spot .spot-kanji{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff8ee;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:800;font-size:1.05rem;box-shadow:var(--shadow)}
+.feel-spot:disabled{cursor:default;color:#33241a}
+.feel-found-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 0}
+.feel-found-row span{background:var(--panel);border:1.5px solid var(--gold);border-radius:99px;padding:3px 12px;font-weight:800}
+.feel-found-row span.rare{background:#fff3cf;border-color:#c9971c;color:#7a5a10}
+
+/* 体感オーバーレイ */
+.feel-overlay{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;
+  background:rgba(26,18,10,.66);padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.feel-overlay.show{display:flex}
+.feel-sheet{background:var(--panel);border-radius:20px;width:min(880px,100%);max-height:92dvh;overflow-y:auto;
+  box-shadow:0 16px 48px rgba(0,0,0,.45);border:2px solid var(--line)}
+.feel-sheet .feel-scene{border-radius:18px 18px 0 0}
+.feel-sheet-body{padding:13px 16px 16px}
+.feel-sheet-body h2{margin:0 0 4px;font-size:1.28rem}
+.feel-sheet-body .feel-narration{margin:8px 0 0}
+.feel-choices{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.feel-choices button{flex:1 1 170px;min-height:52px;font-size:1rem}
+.feel-choices button small{display:block;font-size:.78rem;font-weight:700;opacity:.92}
+.feel-loot{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.feel-loot span{background:var(--panel2);border:2px solid var(--gold);border-radius:99px;padding:5px 15px;
+  font-weight:800;font-size:1.02rem;animation:feelPop .5s ease both}
+.feel-loot span:nth-child(2){animation-delay:.1s}.feel-loot span:nth-child(3){animation-delay:.2s}
+.feel-loot span:nth-child(4){animation-delay:.3s}.feel-loot span:nth-child(5){animation-delay:.4s}
+.feel-gain{margin-top:10px;font-weight:800;color:var(--moss2)}
+.feel-cheer-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.feel-cheer-row .cheer{background:var(--panel2);border:1.5px solid var(--line);border-radius:13px;padding:6px 12px;font-weight:700}
+.feel-cheer-row .cheer b{color:var(--clay2)}
+
+/* 狩りのタイミング */
+.feel-timing{margin-top:13px;background:var(--panel2);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px}
+.feel-timing .tm-track{position:relative;height:30px;border-radius:99px;overflow:hidden;
+  background:linear-gradient(90deg,#8a9a7a,#c9d68a 30%,#f2d98a 50%,#c9d68a 70%,#8a9a7a);border:1.5px solid var(--line)}
+.feel-timing .tm-zone{position:absolute;top:0;bottom:0;background:rgba(217,95,38,.5);border-left:2px dashed #8f3f1e;border-right:2px dashed #8f3f1e}
+.feel-timing .tm-marker{position:absolute;top:2px;bottom:2px;width:9px;border-radius:99px;background:#33241a;
+  box-shadow:0 0 0 2px #fff8ee;transform:translateX(-50%)}
+.feel-timing p{margin:7px 0 0;color:var(--sub);font-weight:700;font-size:.9rem}
+
+/* 調理ゲージ */
+.feel-cook-gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.feel-gauge{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:10px 13px}
+.feel-gauge .g-top{display:flex;justify-content:space-between;font-weight:800}
+.feel-gauge .g-track{position:relative;height:20px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin-top:5px}
+.feel-gauge .g-zone{position:absolute;top:0;bottom:0;background:rgba(92,122,58,.4)}
+.feel-gauge .g-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .35s ease}
+.feel-gauge.fire .g-fill{background:linear-gradient(90deg,#f2c14e,#d95f26,#a83e1e)}
+.feel-gauge.prog .g-fill{background:linear-gradient(90deg,#7db8c9,#3e7d8c)}
+.feel-gauge small{color:var(--sub);font-weight:700}
+.feel-cook-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.feel-cook-btns button{flex:1 1 130px;min-height:54px;font-size:1rem}
+.feel-cook-btns button small{display:block;font-size:.78rem;opacity:.92;font-weight:700}
+
+@media (max-width:760px){
+  .feel-caption{left:8px;right:auto;max-width:62%;padding:5px 10px}
+  .feel-caption small{display:none}
+  .feel-meter .fm-top{flex-wrap:wrap;gap:0 6px}
+  .feel-meter .fm-top b{font-size:1.08rem;white-space:nowrap}
+  .feel-meters{grid-template-columns:1fr 1fr;gap:8px;padding:10px 10px 2px}
+  .feel-spots{gap:7px;padding:10px 10px 2px}
+  .feel-spot{min-height:86px}
+  .feel-spot svg{height:54px}
+  .feel-cook-gauges{grid-template-columns:1fr}
+  .feel-overlay{padding:8px}
+  .feel-sheet{max-height:94dvh}
+  .feel-caption b{font-size:.94rem}
+  .feel-caption small{font-size:.78rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .feel-sway,.feel-birds,.feel-peek,.feel-star,.feel-flame,.feel-glow,.feel-smoke,.feel-steam,
+  .feel-spark,.feel-bob,.feel-cheer,.feel-danger,.feel-pop,.feel-burst,.feel-stirring,.feel-aroma,
+  .feel-loot span{animation:none !important}
+  .feel-peek{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -1056,6 +1217,8 @@ details.more[open]>summary::after{content:" ▴"}
         <button class="sub" data-goto-tab="deep">交易の道（深める）</button>
         <button class="sub" data-goto-tab="museum">博物館への道</button>
         <button class="sub" data-goto-tab="story">季節の挑戦</button>
+        <button class="sub" data-place="home">住居に入る（炉のそば）</button>
+        <button class="sub" data-place="craft">ものづくり工房</button>
         <button class="sub" data-goto-tab="record">記録と設定</button>
       </div>
       <button class="next-day-btn big-next">夜になったら ― 次の日へ進む</button>
@@ -1248,6 +1411,7 @@ details.more[open]>summary::after{content:" ▴"}
       <p><b>箸について：</b>箸は確実な出土例がなく、あったかどうかは未解明・諸説ありです。だからこの店では箸を出さず、手と木の匙で食べます。匙にあたるものは、鳥浜貝塚の「しゃもじ状の木製品」や石製の石匙が知られています。<span class="badge b-debate">未解明・諸説あり</span></p>
 
 
+      <div id="feelCookBanner"></div>
       <div class="grid" id="cookGrid"></div>
     </div>
     <div class="card">
@@ -1994,6 +2158,7 @@ details.more[open]>summary::after{content:" ▴"}
     <div class="card">
       <div id="teamVillagePanel"></div>
     </div>
+    <div class="card"><h2>ものづくり工房</h2><p class="muted">黒曜石のナイフ、土器、家、縄、弓、罠、漆を、工程を踏んで作ります。</p><div class="dest-links"><button class="moss" data-place="craft">工房へ行く</button><button class="sub" data-place="home">住居に入る</button></div></div>
     <div class="card">
       <h2>働く仲間</h2>
       <p class="muted">仲間は毎日少しずつ経験を積み、レベルが上がると得意な仕事が上手くなります。1日の終わりに、レベルに応じた貝貨をお礼として渡します。</p>
@@ -2064,6 +2229,7 @@ details.more[open]>summary::after{content:" ▴"}
     <div class="card">
       <div class="row between"><h2>森 ― 狩りと罠</h2><button class="sub small" data-goto-tab="village">村の俯瞰へ戻る</button></div>
       <p class="muted" id="forestInfo"></p>
+      <div id="feelForest"></div>
       <div class="place-scene" role="img" aria-label="森の復元図。木の弓に小さな石の矢じりをつけた狩人と子ども、小さな猟犬がシカを狙い、手前には深さ1.5から1.6メートルで底に杭を立てた陥し穴の断面が見えます。">
         <img data-img="forest" alt="">
         <div class="place-caption">陥し穴は深さ1.5〜1.6m、底に杭を立て枝葉で隠しました。弓は木製、矢じりは小さな石製、猟犬は今より小さく鼻先が長い姿です。<span class="badge b-guess">衣服は推定</span></div>
@@ -2090,6 +2256,7 @@ details.more[open]>summary::after{content:" ▴"}
     <div class="card">
       <div class="row between"><h2>川 ― 採集と川漁</h2><button class="sub small" data-goto-tab="village">村の俯瞰へ戻る</button></div>
       <p class="muted" id="riverInfo"></p>
+      <div id="feelRiver"></div>
       <div class="place-scene" role="img" aria-label="川の復元図。落葉広葉樹の森から川が海へ流れ、岸辺に干し場と村が見えます。">
         <img data-img="village" alt="" style="object-position:72% 12%">
         <div class="place-caption">川は森と海をつなぐ道でした。春は山菜と湖・川の魚、夏は川魚、秋はクリ・クルミ・ドングリと、川をのぼるサケ（地域差があり諸説あり）。</div>
@@ -2102,6 +2269,7 @@ details.more[open]>summary::after{content:" ▴"}
     <div class="card">
       <div class="row between"><h2>海 ― 採集と貝採り</h2><button class="sub small" data-goto-tab="village">村の俯瞰へ戻る</button></div>
       <p class="muted" id="seaInfo"></p>
+      <div id="feelSea"></div>
       <div class="place-scene" role="img" aria-label="海辺の村の復元図。竪穴住居、干し魚の棚、貝塚、丸木舟、深鉢で煮炊きする人々が見えます。">
         <img data-img="umibe" alt="">
         <div class="place-caption">海辺では貝と海の魚が食卓の中心でした。貝殻は貝塚に積もります。<span class="badge b-guess">屋根と衣服は推定</span></div>
@@ -2124,9 +2292,62 @@ details.more[open]>summary::after{content:" ▴"}
     </div>
   </section>
 
+    <section class="tabpage" id="tab-home">
+    <div class="card">
+      <div class="row between"><h2>竪穴住居の中 ― 炉のそば</h2><button class="sub small" data-goto-tab="village">村の俯瞰へ戻る</button></div>
+      <p class="muted" id="homeIntro">住居に入りました。外は静かで、中は炉の火がゆらゆらと燃えています。炉のそばで休むと元気が戻り、安心感が増えます。</p>
+      <div class="feel-panel" style="margin-top:6px">
+        <div class="feel-scene" id="homeScene" role="img" aria-label="竪穴住居の内側。掘り下げた床の中央で炉の火が燃え、家族や仲間が炉を囲んで座っています。屋根の煙出しからは星空が見え、入り口の外は静かな夜です。"></div>
+        <div class="feel-meters" aria-label="元気と安心感">
+          <div class="feel-meter energy"><div class="fm-top"><span>元気</span><b id="homeEnergyNum">-</b></div>
+            <div class="fm-bar"><i id="homeEnergyBar" style="width:0%"></i></div>
+            <small>狩り・採集・料理で減り、炉のそばの休息と睡眠で戻ります</small></div>
+          <div class="feel-meter calm"><div class="fm-top"><span>安心感</span><b id="homeCalmNum">-</b></div>
+            <div class="fm-bar"><i id="homeCalmBar" style="width:0%"></i></div>
+            <small>火の暖かさ、星空、仲間の話、祭りで増えます</small></div>
+        </div>
+        <p class="feel-narration" id="homeNarration" aria-live="polite"></p>
+        <div class="feel-actions">
+          <button data-feel-home="rest">炉のそばで休む</button>
+          <button class="sub" data-feel-home="wood">薪をくべる</button>
+          <button class="river" data-feel-home="stars">外へ出て星を見る</button>
+          <button class="moss" data-feel-home="talk">仲間の話を聞く</button>
+        </div>
+        <p class="feel-note" id="homeNote"></p>
+      </div>
+      <details class="more"><summary>詳しく（確実なこと・未解明・諸説あり）</summary>
+        <div class="fact-box"><b>確実なこと：</b>竪穴住居は地面を掘り下げ、柱を立てて屋根をかけ、中央に炉がありました。炉の跡や焼けた土が各地の遺跡で見つかっています。三内丸山遺跡の復元では、土葺き・茅葺き・樹皮葺きの屋根が作り分けられています。</div>
+        <div class="unknown-box"><b>未解明・諸説あり：</b>屋根の形と葺き材、煙出しの形、誰がどこで寝たか、家族の人数や座る場所は、穴と柱の跡からは決められません。この画面の炉を囲む姿は、暮らしを想像するための復元の絵です。</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="tabpage" id="tab-craft">
+    <div class="card">
+      <div class="row between"><h2>ものづくり工房</h2><button class="sub small" data-goto-tab="village">村の俯瞰へ戻る</button></div>
+      <p class="muted">黒曜石のナイフ、土器、竪穴住居、縄、弓、罠、漆。工程を段階ごとに操作して、丁寧に作ります。できたものは狩り・調理・盛り付け・村の姿に使えます。</p>
+      <div id="feelCraft"></div>
+      <details class="more"><summary>詳しく（確実なこと・未解明・諸説あり）</summary>
+        <div class="fact-box"><b>確実なこと：</b>黒曜石は産地が限られ、産地同定によって遠くまで交易で運ばれたことが分かっています。深鉢の焦げや煮こぼれは煮炊きの証拠で、竪穴住居は掘り下げた床と中央の炉が確実です。漆は鳥浜貝塚や垣ノ島Bなど、古い時代から使われていました。</div>
+        <div class="unknown-box"><b>未解明・諸説あり：</b>住居の屋根の形と葺き材、誰がどこで寝たか、漆の椀が個人用か共用かは決められません。この工房の工程は、遺物と復元から想像した体験です。</div>
+      </details>
+    </div>
+  </section>
+
   <footer>Jomon GIBIER Restaurant 単体版 ― 縄文の村で、狩って、煮て、もてなす。</footer>
 </div>
 
+<div class="feel-overlay" id="feelOverlay" role="dialog" aria-modal="true" aria-labelledby="feelTitle">
+  <div class="feel-sheet">
+    <div class="feel-scene" id="feelScene"></div>
+    <div class="feel-sheet-body">
+      <h2 id="feelTitle"></h2>
+      <p class="feel-narration" id="feelNarration" aria-live="polite"></p>
+      <div id="feelExtra"></div>
+      <div class="feel-choices" id="feelChoices"></div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-back" id="modalBack">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2857,6 +3078,8 @@ function newState(){
     stats2:{matchServed:0,gather:0,trap:0,bow:0,sell:0,sideDone:0,cookedBy:{}},
     story:{chapter:0,phase:"intro",baseline:0,choices:[],completed:[],side:[],sideDay:0,notified:-1,endless:null,endlessCount:0},
     village:{built:[],choicesUsed:0,repMilestone:0,visitor:null,visitorNextDay:0,storyJoined:{},lastHarvestDay:0,lastCraftDay:0,companionCount:1,stage:0},
+    feel:{energy:78,calm:55,restDay:0,starDay:0,talkDay:0,woodDay:0,retreatDay:0,retreatCount:0,cookFeel:true,foundRare:0,restCount:0,huntFeel:0,gatherFeel:0,cookFeelCount:0},
+    craft:{knife:0,knifeQuality:0,potDeep:0,potShallow:0,potFlame:0,bow:0,trapKit:0,ropeMade:0,urushiBowls:0,housesBuilt:0,houseRoofs:[],obsidian:2,clay:2,wood:3,fiber:3,gatherDay:{},madeCount:0,lastRoof:""},
     log:[{day:1,text:"竪穴式住居の一角で、ジビエレストランを開いた。"}]
   };
   s.candidates=makeCandidates(s);
@@ -3870,7 +4093,7 @@ function load(){
     var base=newState();
     for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
     sanitizeState(s); ensureLife(s); ensureStory(s); ensureVillage(s); ensureLife(s);
-    ensureRegionLearn(s); ensureBodyLearn(s); ensureDeepLearn(s);
+    ensureRegionLearn(s); ensureBodyLearn(s); ensureDeepLearn(s); ensureFeel(s); ensureCraft(s);
     return s;
   }catch(e){return null}
 }
@@ -3969,7 +4192,7 @@ function doHunt(method){
 function canCook(r){
   return Object.keys(r.needs).every(function(id){return (S.inventory[id]||0)>=r.needs[id]});
 }
-function doCook(recipeId){
+function doCook(recipeId,quality){
   var r=recipeById(recipeId);
   if(!r||!canCook(r))return;
   Object.keys(r.needs).forEach(function(id){ S.inventory[id]-=r.needs[id]; if(S.inventory[id]<=0)delete S.inventory[id]; });
@@ -3977,12 +4200,13 @@ function doCook(recipeId){
   var cookLv=workerBonus(S,"cook");
   if(cookLv>0&&Math.random()<Math.min(0.6,cookLv*0.12)){made=2;}
   if(r.preserved&&hasFacility(S,"drying")&&Math.random()<0.5){made++;}
+  if(quality!==undefined&&quality>=85&&Math.random()<0.55){made++;}
   S.dishes[r.id]=(S.dishes[r.id]||0)+made;
   ensureStory(S);
   S.cookedCount+=made;
   S.stats2.cookedBy[r.id]=(S.stats2.cookedBy[r.id]||0)+made;
   gainWorkerExp(S,"cook",5);
-  log(S,"「"+r.name+"」を"+made+"品作った。");
+  log(S,"「"+r.name+"」を"+made+"品作った。"+(quality!==undefined?"（炉の調理の仕上がり "+quality+" / 100）":""));
   save(); render();
   var vesselNote=hasTech(S,"urushi")?"赤漆の椀と高坏も用意しました。祭りや大切な客の日に映える、ハレの器です。":(hasTech(S,"asabachi")?"深鉢で煮て、浅鉢に盛り付けました。みんなで囲んで手に取って食べる形です。":"まだ深鉢のまま出す形です。技術「浅鉢の盛り付け」を覚えると、盛り付けて囲む食卓になります。");
   showResult("料理ができました","「"+r.name+"」が"+made+"品できました。"+vesselNote+(made>1?"料理人の手際や干し場のおかげで、余分にできました。":""),[r.name+" ×"+made]);
@@ -5367,6 +5591,7 @@ function showResult(title,body,loot){
   }
 }
 function render(){
+  ensureFeel(S);ensureCraft(S);
   var lifeChanged=ensureLife(S);
   var villageChanged=ensureVillage(S);
   if(ensureLife(S))lifeChanged=true;
@@ -5387,6 +5612,7 @@ function render(){
     '<span class="stat">作り置き <b>'+dishTotal0+'</b><span class="unit">品</span></span>'+
     '<span class="stat">見聞 <b>'+S.regionLearn.points+"</b></span>"+
     '<span class="stat">狩り残り <b>'+S.huntsLeft+'</b><span class="unit">回</span></span>'+
+    '<span class="stat">元気 <b>'+S.feel.energy+'</b> 安心 <b>'+S.feel.calm+'</b></span>'+
     '<span class="stat"><small>罠</small> Lv'+S.trapLevel+' <small>狩り</small> Lv'+S.huntLevel+"</span>";
   var hero=document.getElementById("hero");
   hero.setAttribute("data-season",season);
@@ -5780,7 +6006,7 @@ function renderMapState(){
   map.classList.toggle("stage-ring",villageStageIndex(S)>=4);
   var housesEl=document.getElementById("mapHouses");
   ensureLife(S);
-  if(housesEl)housesEl.textContent="住居 ×"+(2+Math.floor(S.workers.length/2))+"・仲間"+S.workers.length+"人"+
+  if(housesEl)housesEl.textContent="住居 ×"+(2+Math.floor(S.workers.length/2)+((S.craft&&S.craft.housesBuilt)||0))+"・仲間"+S.workers.length+"人"+
     (S.life.children.length?"・子ども"+S.life.children.length+"人":"");
   var lifeBits=[];
   if(S.life.children.length)lifeBits.push("子ども"+S.life.children.length+"人");
@@ -6101,7 +6327,7 @@ function importJson(text){
     var base=newState();
     for(var k in base){ if(s[k]===undefined&&k!=="regionLearn")s[k]=base[k]; }
     S=sanitizeState(s); ensureLife(S); syncUnlocks(S,true); ensureStory(S); ensureVillage(S); ensureLife(S);
-    ensureRegionLearn(S); ensureBodyLearn(S); ensureDeepLearn(S); save(); render();
+    ensureRegionLearn(S); ensureBodyLearn(S); ensureDeepLearn(S); ensureFeel(S); ensureCraft(S); save(); render();
     showResult("記録を読み込みました",S.day+"日目から続きを遊べます。",[]);
     toast("記録を読み込みました");
   }catch(e){ toast("読み込めませんでした。JSONの形を確認してください"); }
@@ -6303,7 +6529,7 @@ function collapseCards(){
 }
 
 /* パラメーターと「今できること」を、アイコンと数字で */
-var STAT_ICONS=[["貝貨","貝"],["評判","評"],["仲間","仲"],["命","命"],["在庫","蔵"],
+var STAT_ICONS=[["元気","元"],["貝貨","貝"],["評判","評"],["仲間","仲"],["命","命"],["在庫","蔵"],
   ["作り置き","品"],["見聞","聞"],["狩り残り","狩"],["罠","罠"]];
 function transformStatus(){
   document.querySelectorAll("#statusInner .stat").forEach(function(st){
@@ -6368,6 +6594,7 @@ function phaseActionsHtml(){
   if(uiPhase==="asa")return '<span class="phase-note">朝の村を眺めて、今日の行き先を1つ選ぶ</span>'+
     '<button class="moss" data-place="forest">森へ出る</button>'+
     '<button class="river" data-place="river">川へ出る</button>'+
+    '<button class="sub" data-place="home">住居に入る</button>'+
     '<button class="sub" data-subview-go="village">村と命を見る</button>';
   if(uiPhase==="hiru")return '<span class="phase-note">昼の仕事。狩り・採集はあと'+S.huntsLeft+'回</span>'+
     '<button class="moss" data-place="forest">森 ― 狩りと罠</button>'+
@@ -6379,8 +6606,9 @@ function phaseActionsHtml(){
           '<button class="sub" data-goto-tab="stock">蔵を見る</button>')+
     '<button class="sub" data-goto-tab="story">広場 ― 物語・依頼</button>';
   return '<span class="phase-note">夜。炉の火と、明日の準備</span>'+
-    '<button data-goto-tab="story">物語を読む</button>'+
-    '<button class="sub" data-goto-tab="region">学びのカード</button>'+
+    '<button data-place="home">住居に入る ― 炉のそばで休む</button>'+
+    '<button class="sub" data-goto-tab="story">物語を読む</button>'+
+    '<button class="sub" data-place="craft">ものづくり</button>'+
     '<button class="moss" id="phaseNextDay">眠って、次の日へ</button>';
 }
 function updateScene(){
@@ -6469,6 +6697,1784 @@ window.addEventListener("load",function(){
   ["villageSpring","villageAutumn","villageWinter"].forEach(function(k){
     if(IMG_URLS[k]){var im=new Image();im.src=IMG_URLS[k];}
   });
+});
+
+
+/* ===== 体感シーン層：竪穴住居の夜／森の気配と狩り／採取の発見／炉の調理 =====
+   既存の内容・機能・セーブ形式は変えず、S.feel を足すだけ。
+   古いセーブは ensureFeel が初期値で補うので、そのまま引き継げる。 */
+function ensureFeel(s){
+  if(!s.feel||typeof s.feel!=="object")s.feel={};
+  var d={energy:78,calm:55,restDay:0,starDay:0,talkDay:0,woodDay:0,retreatDay:0,retreatCount:0,
+    cookFeel:true,foundRare:0,restCount:0,huntFeel:0,gatherFeel:0,cookFeelCount:0};
+  for(var k in d){if(s.feel[k]===undefined)s.feel[k]=d[k];}
+  s.feel.energy=Math.max(0,Math.min(100,Math.round(Number(s.feel.energy)||0)));
+  s.feel.calm=Math.max(0,Math.min(100,Math.round(Number(s.feel.calm)||0)));
+  return s.feel;
+}
+function addFeel(dE,dC){
+  var f=ensureFeel(S);
+  f.energy=Math.max(0,Math.min(100,f.energy+(dE||0)));
+  f.calm=Math.max(0,Math.min(100,f.calm+(dC||0)));
+  return f;
+}
+function feelWorkers(){return S.workers.slice();}
+function feelAble(){return S.workers.filter(isAbleWorker);}
+function feelNameList(n){
+  var names=feelWorkers().map(function(w){return w.name});
+  if(S.life&&S.life.children)S.life.children.forEach(function(c){if(c.name)names.push(c.name);});
+  return names.slice(0,n||4);
+}
+
+/* ---- 小さな絵（SVG） ---- */
+function feelPerson(x,y,sc,color,flip,cheer){
+  var cls=cheer?' class="feel-cheer'+(cheer>1?" c"+cheer:"")+'"':"";
+  return '<g transform="translate('+x+','+y+') scale('+(flip?-sc:sc)+','+sc+')"><g'+cls+'>'+
+    '<ellipse cx="0" cy="34" rx="21" ry="5" fill="rgba(40,24,12,.35)"/>'+
+    '<path d="M-16 32 Q-14 8 -5 2 L7 2 Q15 9 16 32 Q0 38 -16 32Z" fill="'+color+'"/>'+
+    '<path d="M-18 33 Q0 26 18 33 L14 38 Q0 34 -14 38Z" fill="#5a4632"/>'+
+    '<circle cx="1" cy="-8" r="9.5" fill="#c98d5f"/>'+
+    '<path d="M-8 -11 Q1 -21 10 -11 L10 -6 Q1 -12 -8 -6Z" fill="#33241a"/>'+
+    '<path d="M6 8 Q16 16 19 26" fill="none" stroke="#c98d5f" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M-6 8 Q-15 16 -17 25" fill="none" stroke="#c98d5f" stroke-width="5" stroke-linecap="round"/></g></g>';
+}
+function feelDeer(x,y,sc,flip){
+  return '<g transform="translate('+x+','+y+') scale('+(flip?-sc:sc)+','+sc+')">'+
+    '<ellipse cx="0" cy="52" rx="46" ry="7" fill="rgba(40,30,16,.3)"/>'+
+    '<g stroke="#7a5230" stroke-width="6" stroke-linecap="round">'+
+    '<path d="M-30 22 L-34 50"/><path d="M-18 24 L-14 50"/><path d="M24 22 L20 50"/><path d="M34 20 L40 50"/></g>'+
+    '<ellipse cx="0" cy="8" rx="44" ry="21" fill="#a8764e"/>'+
+    '<g fill="#f2e4c8"><circle cx="-22" cy="2" r="3.4"/><circle cx="-4" cy="12" r="3.4"/><circle cx="14" cy="0" r="3.4"/><circle cx="26" cy="12" r="3"/></g>'+
+    '<path d="M36 -2 L56 -26 L66 -18 L48 10Z" fill="#a8764e"/>'+
+    '<ellipse cx="62" cy="-22" rx="13" ry="8" fill="#b98a5c" transform="rotate(-24 62 -22)"/>'+
+    '<circle cx="66" cy="-25" r="2.4" fill="#33241a"/><ellipse cx="73" cy="-18" rx="3.4" ry="2.6" fill="#4a3220"/>'+
+    '<path d="M52 -30 L44 -48 M44 -48 L34 -54 M44 -48 L46 -60 M56 -32 L56 -52 M56 -52 L46 -58 M56 -52 L64 -62" '+
+    'fill="none" stroke="#6d4a2f" stroke-width="3.6" stroke-linecap="round"/>'+
+    '<path d="M-43 0 Q-54 8 -50 20" fill="none" stroke="#8a6240" stroke-width="6" stroke-linecap="round"/></g>';
+}
+function feelBoar(x,y,sc,flip){
+  return '<g transform="translate('+x+','+y+') scale('+(flip?-sc:sc)+','+sc+')">'+
+    '<ellipse cx="0" cy="46" rx="48" ry="7" fill="rgba(40,30,16,.35)"/>'+
+    '<g stroke="#4a3826" stroke-width="7" stroke-linecap="round">'+
+    '<path d="M-28 20 L-30 44"/><path d="M-14 22 L-10 44"/><path d="M22 20 L18 44"/><path d="M34 18 L38 44"/></g>'+
+    '<ellipse cx="0" cy="4" rx="47" ry="25" fill="#5d4630"/>'+
+    '<path d="M-40 -14 Q0 -34 42 -12 L38 -4 Q0 -22 -36 -4Z" fill="#3e2e1e"/>'+
+    '<path d="M38 -6 L66 6 L62 20 L36 18Z" fill="#6d5238"/>'+
+    '<ellipse cx="64" cy="13" rx="7" ry="9" fill="#8a6a4a"/>'+
+    '<circle cx="48" cy="2" r="2.8" fill="#1d140c"/>'+
+    '<path d="M56 20 Q62 12 68 14 Q64 22 58 24Z" fill="#f2e4c8"/>'+
+    '<path d="M34 -14 L28 -26 L42 -20Z" fill="#4a3826"/>'+
+    '<path d="M-46 -2 Q-56 6 -52 16" fill="none" stroke="#4a3826" stroke-width="5" stroke-linecap="round"/></g>';
+}
+function feelRabbit(x,y,sc,flip){
+  return '<g transform="translate('+x+','+y+') scale('+(flip?-sc:sc)+','+sc+')">'+
+    '<ellipse cx="0" cy="30" rx="30" ry="5" fill="rgba(40,30,16,.3)"/>'+
+    '<ellipse cx="-2" cy="14" rx="27" ry="17" fill="#9c7a56"/>'+
+    '<circle cx="24" cy="2" r="12" fill="#a98a64"/>'+
+    '<path d="M18 -8 Q12 -34 20 -38 Q27 -32 24 -8Z" fill="#a98a64"/>'+
+    '<path d="M27 -9 Q27 -34 34 -36 Q39 -28 32 -7Z" fill="#8a6a45"/>'+
+    '<circle cx="28" cy="0" r="2.2" fill="#33241a"/><ellipse cx="35" cy="5" rx="3" ry="2.2" fill="#c98d8a"/>'+
+    '<circle cx="-28" cy="8" r="7" fill="#f2e4c8"/></g>';
+}
+function feelDog(x,y,sc,flip){
+  return '<g transform="translate('+x+','+y+') scale('+(flip?-sc:sc)+','+sc+')">'+
+    '<ellipse cx="0" cy="34" rx="30" ry="5" fill="rgba(40,30,16,.3)"/>'+
+    '<g stroke="#6d5233" stroke-width="5" stroke-linecap="round">'+
+    '<path d="M-18 16 L-20 32"/><path d="M-8 17 L-5 32"/><path d="M16 16 L13 32"/><path d="M24 14 L28 32"/></g>'+
+    '<ellipse cx="2" cy="6" rx="29" ry="14" fill="#8a6a45"/>'+
+    '<path d="M24 -2 L42 -14 L48 -6 L32 8Z" fill="#8a6a45"/>'+
+    '<ellipse cx="45" cy="-9" rx="9" ry="6" fill="#9c7a56" transform="rotate(-20 45 -9)"/>'+
+    '<circle cx="44" cy="-12" r="2" fill="#33241a"/>'+
+    '<path d="M34 -16 L30 -27 L41 -20Z" fill="#6d5233"/>'+
+    '<path d="M-26 0 Q-38 -8 -36 -18" fill="none" stroke="#6d5233" stroke-width="5" stroke-linecap="round"/></g>';
+}
+function feelTree(x,y,sc,leaf,trunkCls){
+  return '<g transform="translate('+x+','+y+') scale('+sc+')"><g class="feel-sway '+(trunkCls||"")+'">'+
+    '<path d="M-5 0 L-2 -64 L3 -64 L6 0Z" fill="#5a4632"/>'+
+    '<path d="M0 -52 L-26 -78 M0 -58 L24 -84 M0 -64 L0 -92" stroke="#5a4632" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+    '<circle cx="-24" cy="-88" r="27" fill="'+leaf+'"/><circle cx="22" cy="-94" r="30" fill="'+leaf+'"/>'+
+    '<circle cx="0" cy="-116" r="33" fill="'+leaf+'"/><circle cx="-8" cy="-104" r="22" fill="rgba(255,255,255,.14)"/></g></g>';
+}
+function feelFlames(cx,cy,sc){
+  return '<g transform="translate('+cx+','+cy+') scale('+sc+')">'+
+    '<ellipse class="feel-glow" cx="0" cy="-16" rx="74" ry="58" fill="rgba(255,176,72,.4)"/>'+
+    '<g fill="#5a4632"><rect x="-34" y="2" width="68" height="11" rx="5" transform="rotate(-7)"/>'+
+    '<rect x="-32" y="4" width="64" height="10" rx="5" transform="rotate(8)"/></g>'+
+    '<path class="feel-flame" d="M0 6 Q-26 -18 -13 -48 Q-4 -30 0 -58 Q6 -32 14 -50 Q27 -18 0 6Z" fill="#d95f26"/>'+
+    '<path class="feel-flame f2" d="M0 4 Q-16 -12 -8 -34 Q0 -20 3 -42 Q12 -18 9 -30 Q18 -8 0 4Z" fill="#f6a93b"/>'+
+    '<path class="feel-flame f3" d="M0 2 Q-8 -8 -3 -22 Q2 -12 4 -26 Q10 -8 0 2Z" fill="#ffe9a0"/>'+
+    '<circle class="feel-spark" cx="-12" cy="-34" r="2.6" fill="#ffd968"/>'+
+    '<circle class="feel-spark k2" cx="9" cy="-42" r="2.2" fill="#ffe9a0"/>'+
+    '<circle class="feel-spark k3" cx="2" cy="-28" r="2" fill="#f6a93b"/>'+
+    '<circle class="feel-spark k4" cx="-4" cy="-50" r="1.8" fill="#ffd968"/></g>';
+}
+function feelStars(n,w,h,seed){
+  var out="",x,y,r;
+  for(var i=0;i<n;i++){
+    x=((seed||7)*(i+3)*137)%w; y=((seed||7)*(i+5)*89)%h; r=1.2+((i*7)%3)*0.7;
+    out+='<circle class="feel-star s'+(1+(i%4))+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fdf6d8"/>';
+  }
+  return out;
+}
+function feelFootprints(x,y,dx,dy,n,color){
+  var out="";
+  for(var i=0;i<n;i++){
+    var px=x+dx*i, py=y+dy*i+(i%2?7:-7);
+    out+='<g transform="translate('+px+','+py+') rotate('+(dx>0?18:-18)+')" fill="'+(color||"rgba(74,50,32,.75)")+'">'+
+      '<ellipse cx="-4" cy="0" rx="3.4" ry="6"/><ellipse cx="4" cy="0" rx="3.4" ry="6"/></g>';
+  }
+  return out;
+}
+function feelSeasonLeaf(){
+  var s=seasonOf(S.day);
+  return {"春":"#7fb069","夏":"#3e7d3a","秋":"#c4622a","冬":"#6d8577"}[s];
+}
+function feelSeasonSky(){
+  var s=seasonOf(S.day);
+  return {"春":["#cfeaf2","#eaf6e2"],"夏":["#a8dcf2","#e2f2d8"],"秋":["#f2d9ae","#f6e8c8"],"冬":["#cfdde8","#eef2f4"]}[s];
+}
+
+/* ---- 竪穴住居の中 ---- */
+var feelHomeMsg="";
+function feelHomeSceneSvg(){
+  var phase=(typeof uiPhase!=="undefined")?uiPhase:"yoru";
+  var night=phase==="yoru", dusk=phase==="yu";
+  var sky=night?["#141c3e","#2a3560"]:dusk?["#7a4a5e","#d98a5a"]:["#a8d4e6","#e8f0d8"];
+  var names=feelNameList(7);
+  var colors=["#8a5a3a","#5c7a3a","#a85a33","#3e7d8c","#7a5a8c","#b4552d","#6d7a3a"];
+  var seats=[[238,318,1.05,false],[330,342,1.15,false],[452,342,1.15,true],[548,318,1.05,true],
+             [168,292,.9,false],[622,292,.9,true],[392,368,1.25,false]];
+  var people="";
+  for(var i=0;i<Math.max(2,Math.min(names.length+1,seats.length));i++){
+    var st=seats[i];
+    people+=feelPerson(st[0],st[1],st[2],colors[i%colors.length],st[3],0);
+    if(names[i])people+='<text x="'+st[0]+'" y="'+(st[1]+58*st[2])+'" text-anchor="middle" font-size="14" font-weight="700" fill="#f2e4c8">'+esc(names[i])+'</text>';
+  }
+  var injured=injuredWorkers(S), elders=elderWorkers(S);
+  var cap=night?"夜の竪穴住居 ― 外は静か、中は炉の暖かさ":
+          dusk?"夕の竪穴住居 ― 炉に火が入り、みんなが集まる":"竪穴住居の中 ― 中央の炉を囲む暮らし";
+  var sub=injured.length?injured[0].name+"は炉のそばで休んでいます。看病は「命のめぐり」でできます":
+          elders.length?elders[0].name+"（長老）が火のそばで昔話をしています":
+          seasonOf(S.day)+"の"+seasonDayOf(S.day)+"日目。掘り下げた床、中央の炉、土器と貯蔵の壺";
+  return '<svg viewBox="0 0 800 440" aria-hidden="true">'+
+    '<defs><linearGradient id="homeSky" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient>'+
+    '<radialGradient id="homeGlow" cx=".5" cy=".72" r=".55">'+
+    '<stop offset="0" stop-color="rgba(255,196,96,.95)"/><stop offset=".45" stop-color="rgba(255,150,60,.45)"/>'+
+    '<stop offset="1" stop-color="rgba(255,140,50,0)"/></radialGradient></defs>'+
+    '<rect width="800" height="440" fill="#3a2a1c"/>'+
+    /* 煙出しから見える空 */
+    '<path d="M352 6 L448 6 L472 92 L328 92Z" fill="url(#homeSky)"/>'+
+    (night?feelStars(26,130,80,11).replace(/cx="(\d+)"/g,function(m,v){return 'cx="'+(335+Number(v))+'"'}):"")+
+    (night?'<circle cx="428" cy="34" r="15" fill="#f2efdc"/><circle cx="436" cy="29" r="13" fill="'+sky[0]+'"/>':
+      '<circle cx="400" cy="40" r="17" fill="#ffd968"/>')+
+    /* 屋根の骨組み */
+    '<path d="M60 392 L400 66 L740 392 L668 392 L400 128 L132 392Z" fill="#6d5233"/>'+
+    '<g stroke="#6d5233" stroke-width="9" stroke-linecap="round">'+
+    '<path d="M150 330 L400 96"/><path d="M262 262 L400 96"/><path d="M538 262 L400 96"/><path d="M650 330 L400 96"/></g>'+
+    '<g stroke="rgba(20,12,6,.5)" stroke-width="4"><path d="M118 356 L682 356"/><path d="M196 282 L604 282"/><path d="M286 206 L514 206"/></g>'+
+    /* 柱 */
+    '<g fill="#5a4632"><rect x="196" y="238" width="17" height="158" rx="6"/><rect x="587" y="238" width="17" height="158" rx="6"/>'+
+    '<rect x="318" y="196" width="14" height="200" rx="6"/><rect x="468" y="196" width="14" height="200" rx="6"/></g>'+
+    /* 入り口：外の静けさ */
+    '<path d="M676 396 L676 268 Q706 240 736 268 L736 396Z" fill="url(#homeSky)"/>'+
+    (night?feelStars(10,54,90,5).replace(/cx="(\d+)"/g,function(m,v){return 'cx="'+(680+Number(v))+'"'}).replace(/cy="(\d+)"/g,function(m,v){return 'cy="'+(252+Number(v))+'"'}):"")+
+    '<path d="M676 396 L692 330 L706 396 L720 322 L736 396Z" fill="#1e2a1e" opacity=".85"/>'+
+    /* 掘り下げた床 */
+    '<path d="M40 440 L96 392 L704 392 L760 440Z" fill="#6d5233"/>'+
+    '<ellipse cx="400" cy="404" rx="330" ry="34" fill="#7a5c3a"/>'+
+    '<ellipse cx="400" cy="398" rx="250" ry="26" fill="#8a6a45"/>'+
+    /* 寝床と貯蔵壺 */
+    '<g><rect x="96" y="366" width="118" height="20" rx="9" fill="#a98a5c"/><rect x="104" y="358" width="102" height="14" rx="7" fill="#c4a878"/>'+
+    '<rect x="590" y="366" width="104" height="20" rx="9" fill="#a98a5c"/></g>'+
+    '<g><path d="M128 356 Q116 318 138 306 L160 306 Q182 318 170 356Z" fill="#9c552f"/><rect x="134" y="298" width="30" height="10" rx="4" fill="#7d3f1e"/>'+
+    '<path d="M626 358 Q616 328 634 318 L652 318 Q670 328 660 358Z" fill="#a85a33"/><rect x="632" y="311" width="22" height="9" rx="4" fill="#7d3f1e"/></g>'+
+    /* 炉の明かりと影 */
+    '<rect width="800" height="440" fill="url(#homeGlow)"/>'+
+    '<g opacity=".55"><path class="feel-smoke" d="M392 268 Q384 226 398 196 Q410 226 402 268Z" fill="rgba(240,238,230,.5)"/>'+
+    '<path class="feel-smoke m2" d="M406 268 Q400 232 412 206 Q422 232 414 268Z" fill="rgba(240,238,230,.42)"/>'+
+    '<path class="feel-smoke m3" d="M398 268 Q390 238 400 214 Q410 238 406 268Z" fill="rgba(240,238,230,.36)"/></g>'+
+    /* 炉と深鉢 */
+    '<ellipse cx="400" cy="372" rx="86" ry="20" fill="#4a3826"/>'+
+    '<ellipse cx="400" cy="366" rx="72" ry="16" fill="#33241a"/>'+
+    feelFlames(400,366,1.25)+
+    '<g class="feel-bob"><path d="M362 306 L438 306 L428 344 Q400 356 372 344Z" fill="#9c552f"/>'+
+    '<rect x="358" y="298" width="84" height="12" rx="5" fill="#7d3f1e"/>'+
+    '<path d="M366 318 l68 0 M370 330 l60 0" stroke="rgba(90,45,20,.55)" stroke-width="3" stroke-dasharray="6 5"/></g>'+
+    '<path d="M400 298 L400 196" stroke="#33241a" stroke-width="4" stroke-dasharray="7 6"/>'+
+    '<g><path class="feel-steam" d="M382 292 Q376 272 384 258" fill="none" stroke="rgba(255,252,245,.9)" stroke-width="5" stroke-linecap="round"/>'+
+    '<path class="feel-steam t2" d="M402 292 Q396 270 404 254" fill="none" stroke="rgba(255,252,245,.9)" stroke-width="5" stroke-linecap="round"/>'+
+    '<path class="feel-steam t3" d="M420 292 Q414 274 422 260" fill="none" stroke="rgba(255,252,245,.85)" stroke-width="5" stroke-linecap="round"/></g>'+
+    people+
+    feelDog(292,382,.72,false)+
+    '</svg>'+
+    '<div class="feel-caption"><b>'+esc(cap)+'</b><small>'+esc(sub)+'</small></div>';
+}
+function feelHomeLines(kind){
+  var f=ensureFeel(S), season=seasonOf(S.day);
+  var injured=injuredWorkers(S), elders=elderWorkers(S);
+  var pool={
+    rest:["炉のそばに座ると、火の暖かさが指先まで戻ってきました。外では風の音だけがします。",
+      "パチパチと薪のはぜる音。みんなの寝息が、火の明かりの中でゆっくりと重なります。",
+      "深鉢の湯気と、火のゆらぎ。今日の疲れが、少しずつほどけていきます。"],
+    wood:["薪をくべると、炎がふわりと大きくなり、影が壁で踊りました。",
+      "火が安定して、住居の中が一段と暖かくなりました。煙は煙出しへ、ゆっくりと上ります。"],
+    stars:["外に出ると、星が空いっぱいに広がっていました。村は静かで、遠くでフクロウの声がします。",
+      "冷たい夜気と、背中の炉の暖かさ。星の並びが、季節を教えてくれます。"],
+    talk:["「今日の森は、シカの足跡が多かったよ」炉を囲んで、今日の話が始まりました。",
+      "「秋のクリは、今年もよく実りそうだ」明日の仕事の話で、少し笑い声が上がりました。",
+      "子どもが火のそばで、今日見つけた石を見せてくれました。"]
+  };
+  if(kind==="rest"&&injured.length)return injured[0].name+"のそばで休みました。温かい汁物を分け合い、けがの痛みも少し和らいだようです。";
+  if(kind==="talk"&&elders.length)return elders[0].name+"（長老）の話を聞きました。「火は、村の心だ。火が絶えなければ、人は集まる」";
+  if(kind==="stars"&&season==="冬")return "冬の星空は澄んで、星が近く見えます。雪の村は静まり返り、炉の煙だけが上っていました。";
+  if(kind==="rest"&&f.energy>=92)return "もう十分に休めました。体が軽く、明日への力が満ちています。";
+  return pick(pool[kind]||pool.rest);
+}
+function feelHomeAction(kind){
+  var f=ensureFeel(S);
+  if(kind==="rest"){
+    if(f.restDay===S.day){addFeel(6,5);feelHomeMsg=feelHomeLines("rest")+"（元気 +6、安心感 +5）";}
+    else{
+      f.restDay=S.day;f.restCount++;addFeel(35,18);
+      var bonus="";
+      if(f.calm>=80){gainKenbun(1,null);bonus=" 心が澄んで、見聞 +1。";}
+      feelHomeMsg=feelHomeLines("rest")+"（元気 +35、安心感 +18）"+bonus;
+      log(S,"炉のそばで休み、元気と安心感を取り戻した。");
+    }
+  }else if(kind==="wood"){
+    if(f.woodDay===S.day){feelHomeMsg="火はよく燃えています。薪は、明日の分も残しておきましょう。";}
+    else{f.woodDay=S.day;addFeel(2,6);feelHomeMsg=feelHomeLines("wood")+"（安心感 +6）";}
+  }else if(kind==="stars"){
+    if(f.starDay===S.day){feelHomeMsg="星は相変わらず、静かに光っています。";}
+    else{f.starDay=S.day;addFeel(0,7);feelHomeMsg=feelHomeLines("stars")+"（安心感 +7）";}
+  }else if(kind==="talk"){
+    if(f.talkDay===S.day){feelHomeMsg="話は尽きませんが、そろそろ眠る時間です。火のそばで、静かに過ごしましょう。";}
+    else{f.talkDay=S.day;addFeel(3,8);feelHomeMsg=feelHomeLines("talk")+"（元気 +3、安心感 +8）";}
+  }
+  save();render();
+  var n=document.getElementById("homeNarration");if(n)n.textContent=feelHomeMsg;
+}
+function updateFeelHome(){
+  var scene=document.getElementById("homeScene");if(!scene||!S)return;
+  var f=ensureFeel(S);
+  scene.innerHTML=feelHomeSceneSvg();
+  var en=document.getElementById("homeEnergyNum"),cn=document.getElementById("homeCalmNum");
+  if(en)en.textContent=f.energy+" / 100";
+  if(cn)cn.textContent=f.calm+" / 100";
+  var eb=document.getElementById("homeEnergyBar"),cb=document.getElementById("homeCalmBar");
+  if(eb)eb.style.width=f.energy+"%";
+  if(cb)cb.style.width=f.calm+"%";
+  var note=document.getElementById("homeNote");
+  if(note)note.textContent=f.energy<25?"元気が少なめです。炉のそばで休むか、眠って次の日へ進むと回復します。無理をしなくて大丈夫です。":
+    f.calm>=80?"安心感が高い夜です。炉のそばで休むと、心が澄んで見聞が増えます。":
+    "夜は、物語を読む・学びのカードを見る・炉のそばで休む、のどれか1つで大丈夫です。";
+  var intro=document.getElementById("homeIntro");
+  if(intro){
+    var phase=(typeof uiPhase!=="undefined")?uiPhase:"yoru";
+    intro.textContent=phase==="yoru"?"夜の住居に入りました。外は静かで星が見え、中は炉の火がゆらゆらと燃えて暖かい。家族や仲間が炉を囲んでいます。炉のそばで休むと元気が回復し、安心感が増えます。":
+      phase==="yu"?"夕方の住居です。炉に火が入り、深鉢の湯気が上がり、みんなが集まってきました。":
+      "住居の中です。掘り下げた床の中央に炉があり、土器と貯蔵の壺が並んでいます。夜になると、星と炉の暖かさが際立ちます。";
+  }
+}
+
+/* ---- 森の体感パネル ---- */
+function feelForestSceneSvg(sign){
+  var leaf=feelSeasonLeaf(), sky=feelSeasonSky(), season=seasonOf(S.day);
+  var ground={"春":"#a8c686","夏":"#79b96a","秋":"#d9a75e","冬":"#eef2f4"}[season];
+  return '<svg viewBox="0 0 800 340" aria-hidden="true">'+
+    '<defs><linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>'+
+    '<rect width="800" height="340" fill="url(#forestSky)"/>'+
+    '<circle cx="690" cy="52" r="30" fill="#ffd968" opacity=".9"/>'+
+    '<g class="feel-birds" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round" opacity=".8">'+
+    '<path d="M40 62 q9 -9 18 0 q9 -9 18 0"/><path d="M110 44 q8 -8 16 0 q8 -8 16 0"/><path d="M170 74 q7 -7 14 0 q7 -7 14 0"/></g>'+
+    '<path d="M0 252 Q200 214 420 240 Q640 264 800 232 L800 340 L0 340Z" fill="'+ground+'"/>'+
+    '<path d="M300 340 Q380 282 470 258 Q560 282 640 340Z" fill="rgba(122,92,58,.55)"/>'+
+    feelTree(70,268,1.25,leaf,"")+feelTree(168,252,1.0,leaf,"s2")+feelTree(648,258,1.15,leaf,"s3")+
+    feelTree(748,272,1.35,leaf,"s2")+feelTree(262,240,.78,leaf,"s3")+feelTree(552,242,.82,leaf,"")+
+    '<g class="feel-peek">'+feelDeer(596,238,.82,true)+'</g>'+
+    feelFootprints(330,318,34,-13,5)+
+    '<g><ellipse cx="196" cy="306" rx="52" ry="15" fill="rgba(90,64,40,.65)"/>'+
+    '<path d="M158 302 q14 -12 28 0 M196 310 q14 -12 28 0" stroke="rgba(60,40,22,.7)" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<text x="196" y="338" text-anchor="middle" font-size="14" font-weight="800" fill="#4a3826">イノシシが掘り返した土</text></g>'+
+    '<g><rect x="452" y="176" width="15" height="86" rx="6" fill="#5a4632"/>'+
+    '<path d="M456 196 l8 22 M462 192 l-6 26" stroke="#c9a878" stroke-width="4" stroke-linecap="round"/>'+
+    '<text x="460" y="338" text-anchor="middle" font-size="14" font-weight="800" fill="#4a3826">木に残る獣の傷</text></g>'+
+    (season==="秋"?'<g fill="#c4551e"><circle cx="120" cy="300" r="5"/><circle cx="700" cy="312" r="5"/><circle cx="640" cy="292" r="4"/></g>':"")+
+    (season==="春"?'<g fill="#f2a7bf"><circle cx="110" cy="150" r="6"/><circle cx="180" cy="118" r="5"/><circle cx="690" cy="140" r="6"/></g>':"")+
+    '</svg>'+
+    '<div class="feel-caption"><b>森の気配 ― 木々のざわめき、鳥の動き、獣の足跡</b><small>'+esc(sign||"足跡をたどると、シカがふと現れることがあります。イノシシの気配には、緊張が走ります。")+'</small></div>';
+}
+function updateFeelForest(){
+  var box=document.getElementById("feelForest");if(!box||!S)return;
+  var left=S.huntsLeft, f=ensureFeel(S), c=ensureCraft(S);
+  var sign=S.eventId==="deer"?"今日はシカの大群が近くを通っています。足跡が、たくさん残っています。":
+    S.eventId==="storm"?"雨風で森がざわめいています。今日の狩りは、少し危険です。":
+    seasonOf(S.day)==="秋"?"秋の森は、木の実とイノシシの季節。掘り返した土が、あちこちにあります。":
+    seasonOf(S.day)==="冬"?"雪の上に、獣の足跡がはっきりと残っています。":
+    "足跡をたどると、シカがふと現れることがあります。イノシシの気配には、緊張が走ります。";
+  box.innerHTML='<div class="feel-panel"><div class="feel-head"><h3>森に入って体感する</h3>'+
+    '<span class="tag '+(left>0?"moss":"")+'">出かけられる回数 あと'+left+'回</span></div>'+
+    '<p class="feel-sub">気配を探り、獲物と向き合い、仕留めた喜びを味わいます。元気 '+f.energy+' / 100'+
+    (c.knife>0?"・黒曜石のナイフ ×"+c.knife:"")+(c.bow>0?"・手作りの弓":"")+(c.trapKit>0?"・仕掛け罠 ×"+c.trapKit:"")+'</p>'+
+    '<div class="feel-scene" role="img" aria-label="森の様子。木々がざわめき、鳥が飛び、獣の足跡とイノシシが掘り返した土、木の傷が見えます。木の陰からシカが顔をのぞかせています。">'+feelForestSceneSvg(sign)+'</div>'+
+    '<div class="feel-actions">'+
+    '<button class="moss" data-feel-forest="bow" '+(left<=0?"disabled":"")+'>弓を持って森に入る</button>'+
+    '<button data-feel-forest="trap" '+(left<=0?"disabled":"")+'>罠を見回る</button>'+
+    '<button class="sub" data-place="craft">ものづくり工房へ</button></div>'+
+    '<p class="feel-note">さっと済ませたい時は、下の「罠を仕掛ける」「弓で狩る」ボタンでも大丈夫です。体感の狩りでは、獲物との出会いと選択があります。</p></div>';
+}
+
+/* ---- 採取の発見 ---- */
+var feelGatherState={};
+function feelGatherPool(place){
+  var season=seasonOf(S.day), pool;
+  if(place==="river"){
+    pool={"春":["greens","greens","koifuna","nuts"],"夏":["fish","fish","koifuna","greens","kajitsu"],
+      "秋":["kuri","donguri","nuts","mushroom","tochinomi","sake"],"冬":["nuts","kuri","mushroom"]}[season];
+  }else{
+    pool={"春":["shellfish","shellfish","umizakana","greens"],"夏":["umizakana","umizakana","shellfish","kajitsu"],
+      "秋":["sake","shellfish","umizakana","kuri"],"冬":["shellfish","umizakana","nuts"]}[season];
+  }
+  if(!hasTech(S,"kawa"))pool=pool.filter(function(id){return ["fish","shellfish","umizakana","koifuna","sake"].indexOf(id)<0;});
+  if(!pool.length)pool=["nuts","greens"];
+  return pool;
+}
+function feelRareName(id){
+  return {kuri:"大きなクリ",mushroom:"立派なきのこ",shellfish:"珍しい貝殻の貝",kajitsu:"甘いヤマブドウの房",
+    greens:"やわらかい山菜の芽",nuts:"大きなクルミ",sake:"大きなサケ",fish:"大きな川魚",umizakana:"大きな海の魚",
+    koifuna:"大きなコイ",donguri:"よく実ったドングリ",tochinomi:"大きなトチノミ"}[id]||("めずらしい"+PARTS[id].name);
+}
+function feelGatherKey(place){return place+":"+S.day+":"+S.huntsLeft;}
+function feelGatherSetup(place){
+  var key=feelGatherKey(place);
+  if(feelGatherState[place]&&feelGatherState[place].key===key)return feelGatherState[place];
+  var season=seasonOf(S.day);
+  var quota=season==="冬"?2:3;
+  var pool=feelGatherPool(place);
+  var spots=[], itemSpots=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,quota+1);
+  var rareIdx=(Math.random()<0.3)?pick(itemSpots):-1;
+  var kinds=place==="river"?["草むら","石の陰","水際","木の根元","倒木のそば","茂み","浅瀬","岩の上","木陰"]:
+                             ["干潟","岩の陰","波打ち際","貝殻の山","海藻のそば","砂のくぼみ","岩場","浅い水たまり","浜の草むら"];
+  for(var i=0;i<9;i++){
+    var has=itemSpots.indexOf(i)>=0;
+    spots.push({kind:kinds[i],item:has?pick(pool):null,rare:i===rareIdx,revealed:false});
+  }
+  feelGatherState[place]={key:key,quota:quota,spots:spots,found:[],msg:"",claimed:false};
+  return feelGatherState[place];
+}
+function feelSpotSvg(place,spot){
+  if(spot.revealed&&spot.item){
+    var p=PARTS[spot.item];
+    return '<svg viewBox="0 0 120 70" aria-hidden="true">'+
+      (spot.rare?'<g class="feel-burst"><circle cx="60" cy="34" r="26" fill="none" stroke="#e9c93c" stroke-width="4" stroke-dasharray="8 7"/></g>':"")+
+      '<circle class="feel-pop" cx="60" cy="34" r="24" fill="'+p.color+'"/>'+
+      '<text x="60" y="44" text-anchor="middle" font-size="26" font-weight="800" fill="#fff8ee" font-family="Hiragino Mincho ProN,Yu Mincho,serif">'+p.kanji+'</text>'+
+      '<g fill="#5c7a3a"><path d="M18 66 Q26 44 38 52 Q30 66 18 66Z"/><path d="M102 66 Q94 44 82 52 Q90 66 102 66Z"/></g></svg>';
+  }
+  if(spot.revealed){
+    return '<svg viewBox="0 0 120 70" aria-hidden="true"><g fill="#8a9a7a">'+
+      '<path d="M24 66 Q34 38 48 50 Q40 66 24 66Z"/><path d="M96 66 Q86 38 72 50 Q80 66 96 66Z"/></g>'+
+      '<ellipse cx="60" cy="58" rx="20" ry="8" fill="#b9a68d"/></svg>';
+  }
+  if(place==="sea"){
+    return '<svg viewBox="0 0 120 70" aria-hidden="true">'+
+      '<path d="M6 48 Q24 38 42 48 Q60 58 78 48 Q96 38 114 48 L114 70 L6 70Z" fill="#7db8c9" opacity=".85"/>'+
+      '<path d="M14 42 Q30 34 46 42 M66 40 Q82 32 98 40" fill="none" stroke="#fff8ee" stroke-width="3.4" stroke-linecap="round"/>'+
+      '<ellipse cx="60" cy="30" rx="24" ry="13" fill="#c9b48a"/><path d="M42 28 q18 -10 36 0" fill="none" stroke="#a98a5c" stroke-width="3.4"/></svg>';
+  }
+  return '<svg viewBox="0 0 120 70" aria-hidden="true">'+
+    '<g fill="#5c7a3a"><path d="M14 68 Q20 30 38 40 Q34 68 14 68Z"/><path d="M106 68 Q100 30 82 40 Q86 68 106 68Z"/>'+
+    '<path d="M38 68 Q46 22 60 34 Q66 22 76 68Z" fill="#6d9c52"/></g>'+
+    '<circle cx="60" cy="46" r="4" fill="#c4551e" opacity=".8"/></svg>';
+}
+function updateFeelGather(place){
+  var box=document.getElementById(place==="river"?"feelRiver":"feelSea");if(!box||!S)return;
+  var left=S.huntsLeft, season=seasonOf(S.day), f=ensureFeel(S);
+  var title=place==="river"?"川辺で探して見つける":"海辺で探して見つける";
+  var seasonNote={"春":"春は山菜と貝が隠れています","夏":"夏は魚と液果が隠れています",
+    "秋":"秋はクリ・ドングリ・きのこが隠れています","冬":"冬は蓄えた木の実が、少しだけ隠れています"}[season];
+  if(left<=0){
+    box.innerHTML='<div class="feel-panel"><div class="feel-head"><h3>'+title+'</h3><span class="tag">今日は終わり</span></div>'+
+      '<p class="feel-sub">今日の出かけは終わりました。次の日になると、また探せます。</p>'+
+      '<div class="feel-actions"><button class="sub" data-goto-tab="village">村の俯瞰へ戻る</button></div></div>';
+    return;
+  }
+  var st=feelGatherSetup(place);
+  var foundCount=st.found.length;
+  var spotsHtml=st.spots.map(function(spot,i){
+    var cls="feel-spot "+place+(spot.revealed?(spot.item?" found"+(spot.rare?" rare":""):" empty"):"");
+    var label=spot.revealed?(spot.item?(spot.rare?feelRareName(spot.item):PARTS[spot.item].name):"葉っぱだけ"):spot.kind+"を探す";
+    return '<button class="'+cls+'" data-feel-spot="'+place+':'+i+'" '+(spot.revealed?"disabled":"")+
+      ' aria-label="'+esc(label)+'">'+feelSpotSvg(place,spot)+
+      '<span class="spot-label">'+esc(label)+'</span></button>';
+  }).join("");
+  var foundHtml=st.found.length?'<div class="feel-found-row" aria-label="見つけたもの">'+
+    st.found.map(function(fd){return '<span'+(fd.rare?' class="rare"':"")+'>'+esc(fd.rare?feelRareName(fd.id):PARTS[fd.id].name)+(fd.rare?"（めずらしい）":"")+'</span>';}).join("")+"</div>":"";
+  var canClaim=foundCount>=st.quota;
+  box.innerHTML='<div class="feel-panel"><div class="feel-head"><h3>'+title+'</h3>'+
+    '<span class="tag moss">見つけた '+foundCount+' / '+st.quota+'</span></div>'+
+    '<p class="feel-sub">'+seasonNote+'。気になる場所を押して探してください。元気 '+f.energy+' / 100</p>'+
+    '<div class="feel-spots">'+spotsHtml+'</div>'+foundHtml+
+    '<p class="feel-narration" aria-live="polite">'+esc(st.msg||"どこに隠れているかな。草むらや石の陰、水際をそっと探してみましょう。")+'</p>'+
+    '<div class="feel-actions">'+
+    '<button class="river" data-feel-claim="'+place+'" '+(canClaim?"":"disabled")+'>'+
+    (canClaim?"見つけたものを持って帰る（出かけ1回分）":"あと"+(st.quota-foundCount)+"つ見つけると持って帰れます")+'</button></div>'+
+    '<p class="feel-note">さっと済ませたい時は、下の「集める」ボタンでも大丈夫です。めずらしいものを見つけると、特別な演出と見聞が増えます。</p></div>';
+}
+function feelGatherTap(place,idx){
+  if(S.huntsLeft<=0)return;
+  var st=feelGatherSetup(place), spot=st.spots[idx];
+  if(!spot||spot.revealed)return;
+  spot.revealed=true;
+  if(spot.item){
+    st.found.push({id:spot.item,rare:spot.rare});
+    if(spot.rare){
+      st.msg="めずらしいものを見つけた！ "+feelRareName(spot.item)+"です。仲間が歓声を上げました。持って帰ると、見聞も増えます。";
+      toast("めずらしいものを見つけた！ "+feelRareName(spot.item));
+    }else{
+      st.msg=pick(["見つけた！ ","あった！ ","やった、見つけた！ "])+PARTS[spot.item].name+"です。"+spot.kind+"に隠れていました。";
+    }
+    addFeel(0,spot.rare?6:2);
+  }else{
+    st.msg=pick(["ここは葉っぱだけでした。次を探してみましょう。","石の陰には何もありませんでした。気配は、もう少し先です。",
+      "鳥が飛び立ちました。ここは空っぽのようです。","風で草が揺れただけでした。"]);
+  }
+  save();updateFeelGather(place);
+  var eb=document.getElementById("homeEnergyNum");if(eb)updateFeelHome();
+}
+function feelGatherClaim(place){
+  if(S.huntsLeft<=0){toast("今日はもう出られません");return;}
+  var st=feelGatherSetup(place);
+  if(st.found.length<st.quota)return;
+  ensureStory(S);
+  S.huntsLeft--;S.huntCount++;S.todayHunted++;S.stats2.gather++;
+  var loot={},rareCount=0;
+  st.found.forEach(function(fd){
+    loot[fd.id]=(loot[fd.id]||0)+1;
+    if(fd.rare){loot[fd.id]+=1;rareCount++;}
+  });
+  var gatherLv=workerBonus(S,"gather");
+  if(gatherLv>0&&Math.random()<0.6){var extraId=pick(feelGatherPool(place));loot[extraId]=(loot[extraId]||0)+1;}
+  var names=[];
+  Object.keys(loot).forEach(function(id){addItem(S,id,loot[id]);names.push(PARTS[id].name+" ×"+loot[id]);});
+  gainSkillExp(S,"trap",6);gainSkillExp(S,"hunt",6);gainWorkerExp(S,"gather",5);
+  gainKenbun(1+rareCount,null);
+  ensureFeel(S).gatherFeel++;ensureFeel(S).foundRare+=rareCount;
+  addFeel(-10,rareCount?8:4);
+  var injuryNote=maybeInjure(place);
+  log(S,(place==="sea"?"海辺":"川辺")+"で探して、"+names.join("、")+"を見つけた。");
+  delete feelGatherState[place];
+  syncUnlocks(S,false);save();render();
+  showResult(rareCount?"めずらしいものを持って帰りました":"見つけたものを持って帰りました",
+    "探して見つける喜びと一緒に、"+names.join("、")+"が在庫に増えました。見聞 +"+(1+rareCount)+"。"+
+    (injuryNote?" "+injuryNote:""),names);
+}
+
+/* ---- 体感オーバーレイ共通 ---- */
+var feelSession=null, feelTimer=null;
+function feelOpen(title,sceneHtml,narration,extraHtml,choicesHtml){
+  var ov=document.getElementById("feelOverlay");if(!ov)return;
+  document.getElementById("feelTitle").textContent=title;
+  document.getElementById("feelScene").innerHTML=sceneHtml||"";
+  document.getElementById("feelNarration").textContent=narration||"";
+  document.getElementById("feelExtra").innerHTML=extraHtml||"";
+  document.getElementById("feelChoices").innerHTML=choicesHtml||"";
+  var wasShown=ov.classList.contains("show");
+  ov.classList.add("show");
+  if(!wasShown){
+    var sheet=ov.querySelector(".feel-sheet");if(sheet)sheet.scrollTop=0;
+    var first=ov.querySelector("#feelChoices button:not(:disabled)");
+    if(first)first.focus();
+  }
+}
+function feelClose(){
+  if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+  feelSession=null;
+  var ov=document.getElementById("feelOverlay");if(ov)ov.classList.remove("show");
+}
+function feelSetNarration(t){var n=document.getElementById("feelNarration");if(n)n.textContent=t;}
+function feelChoiceBtn(act,label,sub,cls){
+  return '<button class="'+(cls||"")+'" data-feel-act="'+act+'">'+esc(label)+
+    (sub?"<small>"+esc(sub)+"</small>":"")+"</button>";
+}
+function feelCheerHtml(lines){
+  var names=feelNameList(4);
+  var defaults=["やった！","すごい！","今夜はごちそうだ！","ありがとう！"];
+  return '<div class="feel-cheer-row" aria-label="仲間の歓声">'+names.map(function(n,i){
+    return '<span class="cheer"><b>'+esc(n)+'</b>「'+esc((lines&&lines[i])||defaults[i%defaults.length])+'」</span>';
+  }).join("")+"</div>";
+}
+function feelLootHtml(loot,line){
+  var names=Object.keys(loot).map(function(id){return PARTS[id].name+" ×"+loot[id];});
+  var value=Object.keys(loot).reduce(function(a,id){return a+PARTS[id].sell*loot[id]*(hasTech(S,"koeki")?2:1);},0);
+  var total=Object.keys(loot).reduce(function(a,id){return a+loot[id];},0);
+  return {names:names,html:'<div class="feel-loot">'+names.map(function(n){return "<span>"+esc(n)+"</span>";}).join("")+"</div>"+
+    '<p class="feel-gain">'+esc(line||("食料が在庫に +"+total+"個増えました（交換すると貝貨 約"+value+"枚分）。蔵で確認できます。"))+'</p>'};
+}
+function feelResolveOuting(method,loot,text,opts){
+  opts=opts||{};
+  ensureStory(S);
+  S.huntsLeft--;S.huntCount++;S.todayHunted++;
+  if(method==="trap")S.stats2.trap++;else if(method==="bow")S.stats2.bow++;else S.stats2.gather++;
+  var names=[];
+  Object.keys(loot).forEach(function(id){if(loot[id]>0){addItem(S,id,loot[id]);names.push(PARTS[id].name+" ×"+loot[id]);}});
+  gainKenbun(1,null);
+  ensureFeel(S).huntFeel++;
+  addFeel(opts.energy!==undefined?opts.energy:-12,opts.calm||0);
+  var injuryNote=opts.injuryNote||"";
+  if(!opts.skipInjury&&!injuryNote)injuryNote=maybeInjure(method);
+  log(S,text+(names.length?" "+names.join("、")+"を手に入れた。":""));
+  syncUnlocks(S,false);save();render();
+  showResult(opts.title||"獲物が手に入りました",text+" 見聞 +1。"+(injuryNote?" "+injuryNote:""),names);
+  return names;
+}
+function feelCelebrate(animal,title,narration,loot,cheerLines){
+  var leaf=feelSeasonLeaf(), sky=feelSeasonSky();
+  var art=animal==="boar"?feelBoar(400,196,1.7,false):
+          animal==="rabbit"?feelRabbit(400,220,1.9,false):
+          animal==="deer"?feelDeer(400,190,1.65,false):"";
+  var people=feelNameList(5).map(function(n,i){
+    var xs=[120,225,575,680,330][i], ys=[268,292,292,268,306][i];
+    return feelPerson(xs,ys,1.05,["#8a5a3a","#5c7a3a","#a85a33","#3e7d8c","#7a5a8c"][i],xs>400,1+(i%3));
+  }).join("");
+  var scene='<svg viewBox="0 0 800 360" aria-hidden="true">'+
+    '<defs><linearGradient id="celSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/>'+
+    '<stop offset="1" stop-color="#f6e8c8"/></linearGradient></defs>'+
+    '<rect width="800" height="360" fill="url(#celSky)"/>'+
+    '<circle cx="400" cy="150" r="118" fill="rgba(255,233,160,.75)"/>'+
+    '<circle class="feel-burst" cx="400" cy="180" r="104" fill="none" stroke="#e9c93c" stroke-width="5" stroke-dasharray="12 10"/>'+
+    '<path d="M0 288 Q220 252 430 276 Q640 298 800 268 L800 360 L0 360Z" fill="#a8c686"/>'+
+    feelTree(64,300,1.05,leaf,"")+feelTree(736,300,1.05,leaf,"s2")+
+    '<g class="feel-pop">'+art+'</g>'+people+feelDog(488,306,.8,true)+
+    '<g fill="#e9c93c"><circle class="feel-spark" cx="300" cy="120" r="4"/><circle class="feel-spark k2" cx="500" cy="104" r="4"/>'+
+    '<circle class="feel-spark k3" cx="400" cy="76" r="4"/><circle class="feel-spark k4" cx="252" cy="180" r="3.4"/></g></svg>'+
+    '<div class="feel-caption"><b>'+esc(title)+'</b><small>仲間の歓声と一緒に、村へ持ち帰ります</small></div>';
+  var lootInfo=feelLootHtml(loot);
+  feelOpen(title,scene,narration,lootInfo.html+feelCheerHtml(cheerLines),
+    feelChoiceBtn("close","村へ持ち帰る","在庫と貝貨換算を確認できます","moss")+
+    feelChoiceBtn("goto-home","住居で休む","炉のそばで元気を回復","sub"));
+}
+
+/* ---- 森の出会い ---- */
+function feelForestSceneBig(inner,cap,sub,danger){
+  var leaf=feelSeasonLeaf(), sky=feelSeasonSky(), season=seasonOf(S.day);
+  var ground={"春":"#a8c686","夏":"#79b96a","秋":"#d9a75e","冬":"#eef2f4"}[season];
+  return '<svg viewBox="0 0 800 360" aria-hidden="true"'+(danger?' class="feel-danger"':"")+'>'+
+    '<defs><linearGradient id="encSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/>'+
+    '<stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>'+
+    '<rect width="800" height="360" fill="url(#encSky)"/>'+
+    '<g class="feel-birds" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round" opacity=".75">'+
+    '<path d="M30 58 q9 -9 18 0 q9 -9 18 0"/><path d="M104 40 q8 -8 16 0 q8 -8 16 0"/></g>'+
+    '<path d="M0 272 Q220 236 440 260 Q640 282 800 250 L800 360 L0 360Z" fill="'+ground+'"/>'+
+    feelTree(66,292,1.3,leaf,"")+feelTree(176,276,1.0,leaf,"s2")+feelTree(636,278,1.1,leaf,"s3")+
+    feelTree(742,294,1.4,leaf,"s2")+feelTree(272,262,.8,leaf,"s3")+feelTree(540,264,.84,leaf,"")+
+    inner+'</svg>'+
+    '<div class="feel-caption"><b>'+esc(cap)+'</b><small>'+esc(sub)+'</small></div>';
+}
+function feelStartForest(method){
+  if(S.huntsLeft<=0){toast("今日はもう狩りに出られません。料理と接客をしましょう");return;}
+  if(ensureFeel(S).energy<15)toast("元気が少なめです。無理をせず、見送る選択もあります");
+  feelSession={kind:"forest",method:method,stage:"track"};
+  if(method==="trap"){
+    var c=ensureCraft(S);
+    feelOpen("罠を見回る",
+      feelForestSceneBig(feelFootprints(300,330,36,-14,5)+
+        '<g><ellipse cx="520" cy="292" rx="86" ry="20" fill="#5c422a"/>'+
+        '<path d="M452 284 l136 16 M464 302 l112 -18" stroke="#7a5a38" stroke-width="6" stroke-linecap="round"/>'+
+        '<path d="M466 272 q54 -26 108 0" fill="none" stroke="#5d9c52" stroke-width="8" stroke-linecap="round"/></g>'+
+        feelPerson(238,282,1.1,"#8a5a3a",false,0)+feelDog(320,312,.85,false),
+        "獣道の罠 ― 枝葉の下に陥し穴","深さ1.5〜1.6m、底に杭。縄のくくり罠も仕掛けてあります"),
+      "獣道に仕掛けた罠を見回ります。枝葉の様子が、いつもと少し違います。犬が鼻をひくひくさせています。"+
+      (c.trapKit>0?" 手作りの仕掛け罠も使えます（残り"+c.trapKit+"つ）。":""),
+      "",
+      feelChoiceBtn("trap-check","そっと近づいて確かめる","獲物がかかっているかも","moss")+
+      feelChoiceBtn("close","今日は見送る","出かけ回数は減りません","sub"));
+    return;
+  }
+  feelOpen("森に入る ― 気配を探る",
+    feelForestSceneBig(feelFootprints(250,332,38,-15,6)+feelPerson(170,286,1.12,"#5c7a3a",false,0)+
+      feelDog(258,316,.85,false)+'<g class="feel-peek">'+feelDeer(612,252,.86,true)+"</g>",
+      "木々のざわめきと、獣の足跡","鳥の動き、木の傷、掘り返した土。気配の先を選んでください"),
+    "弓を手に、犬と一緒に森へ入りました。木々がざわめき、鳥が枝を移ります。足跡は3つの方向へ続いています。どこをたどりますか。",
+    "",
+    feelChoiceBtn("track-deer","新しい足跡をたどる","シカの気配が濃い","moss")+
+    feelChoiceBtn("track-nuts","木の実の木の下へ","獲物も集まる場所","")+
+    feelChoiceBtn("track-boar","掘り返した土の先へ","イノシシの気配。危険もある","river")+
+    feelChoiceBtn("close","今日は見送る","出かけ回数は減りません","sub"));
+}
+function feelEncounter(kind){
+  feelSession={kind:"forest",method:"bow",stage:kind};
+  if(kind==="deer"){
+    feelOpen("シカが現れた",
+      feelForestSceneBig(feelDeer(520,238,1.35,true)+feelPerson(196,288,1.12,"#5c7a3a",false,0)+
+        feelDog(282,318,.85,false)+feelFootprints(330,330,32,-10,4),
+        "シカが、ふと顔を上げた","息を止めて。弓を引くか、そっと近づくか"),
+      "木の陰からシカが現れました。耳がこちらを向いています。心臓の音が大きく聞こえます。どうしますか。",
+      "",
+      feelChoiceBtn("deer-bow","弓を引く","タイミングを合わせて放つ","moss")+
+      feelChoiceBtn("deer-approach","そっと近づく","成功すれば大きな獲物。逃げられることも","")+
+      feelChoiceBtn("retreat","見送る","今日は命を見送る。安心感が増える","sub"));
+  }else if(kind==="boar"){
+    addFeel(0,-4);
+    feelOpen("イノシシの気配 ― 危険",
+      feelForestSceneBig(feelBoar(520,252,1.45,true)+feelPerson(196,288,1.12,"#8a5a3a",false,0)+
+        feelDog(286,318,.9,false)+
+        '<g><ellipse cx="452" cy="322" rx="70" ry="15" fill="rgba(90,64,40,.7)"/></g>',
+        "イノシシが、こちらを見ている","突進の危険。選択を間違えると、けがをします",true),
+      "ガサッと藪が揺れ、大きなイノシシが現れました。鼻を鳴らし、地面を掘っています。犬がうなっています。緊張が走ります。どうしますか。",
+      "",
+      feelChoiceBtn("boar-climb","近くの木に登る","安全にやり過ごす。獲物は少し","moss")+
+      feelChoiceBtn("boar-fight","槍と犬で立ち向かう","大きな獲物か、けがか","")+
+      feelChoiceBtn("retreat","静かに退く","出かけ回数は減りません","sub"));
+    save();
+  }else{
+    feelOpen("ウサギの気配",
+      feelForestSceneBig(feelRabbit(520,268,1.5,true)+feelPerson(196,288,1.12,"#5c7a3a",false,0)+
+        feelDog(282,318,.85,false),
+        "草むらから、ウサギが顔を出した","小さな獲物。子どもたちが喜びます"),
+      "草むらが揺れて、ウサギが顔を出しました。耳を立てて、こちらを見ています。",
+      "",
+      feelChoiceBtn("rabbit-bow","弓を引く","タイミングを合わせて放つ","moss")+
+      feelChoiceBtn("retreat","見送る","今日は見送る","sub"));
+  }
+}
+function feelTimingGame(animal){
+  var c=ensureCraft(S);
+  var zoneW=Math.min(34,17+S.huntLevel*2+(c.bow>0?5:0)+(animal==="rabbit"?-3:0));
+  feelSession={kind:"timing",animal:animal,pos:0,dir:1,zoneW:zoneW};
+  var art=animal==="rabbit"?feelRabbit(520,268,1.5,true):feelDeer(520,238,1.35,true);
+  feelOpen(animal==="rabbit"?"ウサギを狙う":"シカを狙う",
+    feelForestSceneBig(art+feelPerson(196,288,1.12,"#5c7a3a",false,0)+feelDog(282,318,.85,false),
+      "息を止めて、狙いを定める","真ん中の色の帯で放つと、命中します"),
+    "弓を引き絞りました。狙いの印が左右に揺れています。真ん中の帯に入った瞬間に放ってください。"+
+    (c.bow>0?" 手作りの弓は、狙いが安定しています。":""),
+    '<div class="feel-timing"><div class="tm-track"><div class="tm-zone" style="left:'+(50-zoneW/2)+'%;width:'+zoneW+'%"></div>'+
+    '<div class="tm-marker" id="feelMarker" style="left:0%"></div></div>'+
+    '<p>帯の真ん中に近いほど、大きな獲物になります。外れても、帰り道に木の実を拾えます。</p></div>',
+    feelChoiceBtn("shoot","今、弓を放つ","タイミングが大事","moss")+
+    feelChoiceBtn("retreat","弓を下ろして見送る","出かけ回数は減りません","sub"));
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var speed=reduced?0.55:1.15;
+  if(feelTimer)clearInterval(feelTimer);
+  feelTimer=setInterval(function(){
+    if(!feelSession||feelSession.kind!=="timing"){clearInterval(feelTimer);feelTimer=null;return;}
+    feelSession.pos+=feelSession.dir*speed;
+    if(feelSession.pos>=100){feelSession.pos=100;feelSession.dir=-1;}
+    if(feelSession.pos<=0){feelSession.pos=0;feelSession.dir=1;}
+    var m=document.getElementById("feelMarker");
+    if(m)m.style.left=feelSession.pos+"%";
+  },30);
+}
+function feelDeerLoot(grade){
+  var loot={};
+  function add(id,n){loot[id]=(loot[id]||0)+n;}
+  var pool=["momo","loin","shank","liver"];
+  if(S.unlockedParts.indexOf("rib")>=0)pool.push("rib");
+  if(grade==="hit"){
+    var n=2+(S.huntLevel>=3?1:0)+(Math.random()<0.45?1:0);
+    for(var i=0;i<n;i++)add(pick(pool),1);
+    if(ensureCraft(S).knife>0&&Math.random()<0.6)add(pick(pool),1);
+    if(S.unlockedParts.indexOf("hide")>=0&&Math.random()<0.5)add("hide",1);
+    gainSkillExp(S,"hunt",16);gainWorkerExp(S,"hunt",6);
+  }else if(grade==="graze"){
+    add(pick(pool),1);if(Math.random()<0.5)add(pick(pool),1);
+    gainSkillExp(S,"hunt",10);gainWorkerExp(S,"hunt",5);
+  }else{
+    add(seasonOf(S.day)==="春"?"greens":"nuts",1);
+    gainSkillExp(S,"hunt",5);gainWorkerExp(S,"hunt",3);
+  }
+  return loot;
+}
+function feelShoot(){
+  if(!feelSession||feelSession.kind!=="timing")return;
+  var animal=feelSession.animal, pos=feelSession.pos, zoneW=feelSession.zoneW;
+  if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+  var dist=Math.abs(pos-50);
+  var grade=dist<=zoneW/2?"hit":dist<=zoneW?"graze":"miss";
+  if(animal==="rabbit"){
+    if(grade==="miss"){
+      var lootM=feelDeerLoot("miss");
+      feelResolveOuting("bow",lootM,"ウサギは草むらへ跳ねて逃げました。帰り道に、少しだけ拾いものをしました。",
+        {title:"逃げられました",calm:2});
+      feelOpen("逃げられました",
+        feelForestSceneBig(feelRabbit(640,268,1.2,false)+feelPerson(220,288,1.12,"#5c7a3a",false,0),
+          "ウサギは、跳ねて消えた","森の命は、簡単には獲れません"),
+        "矢は草をかすめ、ウサギは跳ねて消えました。でも、帰り道の拾いものが在庫に増えています。",
+        feelLootHtml(lootM).html,feelChoiceBtn("close","村へ帰る","","moss"));
+      return;
+    }
+    var lootR={rabbit:grade==="hit"?2:1};
+    gainSkillExp(S,"hunt",grade==="hit"?15:10);gainWorkerExp(S,"hunt",5);
+    feelResolveOuting("bow",lootR,"ウサギを仕留めました。子どもたちが喜ぶ、あっさりした肉です。",
+      {title:"ウサギを仕留めた",calm:8});
+    feelCelebrate("rabbit","ウサギを仕留めた！",
+      "矢が命中し、ウサギを仕留めました。村に帰ると、子どもたちが駆け寄ってきました。",lootR,
+      ["ウサギだ！","今夜は焼き物だね","すごい、すごい！","ありがとう！"]);
+    return;
+  }
+  var loot=feelDeerLoot(grade);
+  if(grade==="hit"){
+    feelResolveOuting("bow",loot,"シカを仕留めました。森の恵みに感謝して、村へ運びました。",
+      {title:"シカを仕留めた",calm:10});
+    feelCelebrate("deer","シカを仕留めた！",
+      "矢が命中し、シカを仕留めました。犬が誇らしげに吠え、村では仲間が歓声を上げて迎えてくれました。食料が、はっきりと増えました。",
+      loot,["やった！シカだ！","今夜はごちそうだ！","すごい腕前だね","ありがとう、森の恵みだ"]);
+  }else if(grade==="graze"){
+    feelResolveOuting("bow",loot,"矢がかすり、シカは逃げましたが、獲物を少し得ました。",
+      {title:"かすめた獲物",calm:4});
+    feelOpen("かすめた獲物",
+      feelForestSceneBig(feelDeer(630,238,1.1,false)+feelPerson(220,288,1.12,"#5c7a3a",false,0)+feelDog(310,318,.85,false),
+        "シカは森へ消えた","それでも、食料は増えました"),
+      "矢がかすり、シカは森へ消えました。それでも獲物を得て、村へ帰りました。仲間がねぎらってくれました。",
+      feelLootHtml(loot).html+feelCheerHtml(["おつかれさま","次は仕留めよう","食料が増えたね","ありがとう"]),
+      feelChoiceBtn("close","村へ帰る","","moss"));
+  }else{
+    feelResolveOuting("bow",loot,"シカは跳ねて逃げました。帰り道に、少しだけ拾いものをしました。",
+      {title:"逃げられました",calm:2});
+    feelOpen("逃げられました",
+      feelForestSceneBig(feelDeer(650,238,1.05,false)+feelPerson(220,288,1.12,"#5c7a3a",false,0)+feelDog(310,318,.85,false),
+        "シカは、跳ねて消えた","森の命は、簡単には獲れません"),
+      "矢は木に当たり、シカは跳ねて消えました。悔しいけれど、森の命の速さを体で覚えました。帰り道の拾いものが在庫に増えています。",
+      feelLootHtml(loot).html,feelChoiceBtn("close","村へ帰る","","moss"));
+  }
+}
+function feelForestChoice(act){
+  var c=ensureCraft(S);
+  if(act==="track-deer"){
+    var r=Math.random();
+    if(r<0.62)feelEncounter("deer");
+    else if(r<0.82)feelEncounter("rabbit");
+    else feelEncounter("boar");
+  }else if(act==="track-nuts"){
+    var r2=Math.random();
+    if(r2<0.45)feelEncounter("deer");
+    else if(r2<0.7)feelEncounter("rabbit");
+    else{
+      var loot={};loot[seasonOf(S.day)==="秋"?"kuri":"nuts"]=2;
+      if(seasonOf(S.day)==="秋"&&Math.random()<0.6)loot.mushroom=1;
+      gainSkillExp(S,"trap",6);gainWorkerExp(S,"gather",5);
+      feelResolveOuting("bow",loot,"木の実の木の下で、実りを集めました。獲物の姿はありませんでしたが、食料が増えました。",
+        {title:"木の実を集めた",calm:5,energy:-9});
+      feelOpen("木の実を集めた",
+        feelForestSceneBig(feelPerson(360,288,1.12,"#5c7a3a",false,0)+feelDog(460,318,.85,false),
+          "木の実の実り","獲物は来なかったけれど、恵みはありました"),
+        "木の下には、よく実った木の実が落ちていました。かごいっぱいに集めて、村へ帰りました。",
+        feelLootHtml(loot).html+feelCheerHtml(["木の実だ！","甘そうだね","ありがとう","冬の蓄えになるね"]),
+        feelChoiceBtn("close","村へ帰る","","moss"));
+    }
+  }else if(act==="track-boar"){
+    if(Math.random()<0.72)feelEncounter("boar");else feelEncounter("deer");
+  }else if(act==="deer-bow"||act==="rabbit-bow"){
+    feelTimingGame(act==="rabbit-bow"?"rabbit":"deer");
+  }else if(act==="shoot"){
+    feelShoot();
+  }else if(act==="deer-approach"){
+    if(Math.random()<0.58){
+      var lootA=feelDeerLoot("hit");
+      if(S.unlockedParts.indexOf("horn")>=0)lootA.horn=(lootA.horn||0)+1;
+      else lootA.momo=(lootA.momo||0)+1;
+      feelResolveOuting("bow",lootA,"息を殺して近づき、シカを仕留めました。大きな獲物です。",
+        {title:"シカを仕留めた",calm:12});
+      feelCelebrate("deer","近づいて、シカを仕留めた！",
+        "足音を消して近づき、シカを仕留めました。村では仲間が歓声を上げ、食料が大きく増えました。",lootA,
+        ["すごい！大きなシカだ！","近づけたんだね","今夜は祭りみたいだ","ありがとう！"]);
+    }else{
+      var lootB=feelDeerLoot("graze");
+      feelResolveOuting("bow",lootB,"近づく途中でシカに気づかれ、逃げられました。少しだけ獲物を得ました。",
+        {title:"気づかれました",calm:3});
+      feelOpen("気づかれました",
+        feelForestSceneBig(feelDeer(640,238,1.1,false)+feelPerson(240,288,1.12,"#5c7a3a",false,0),
+          "シカは、跳ねて消えた","近づく難しさを、体で覚えました"),
+        "枝を踏む音で、シカが跳ねて消えました。それでも少し獲物を得て、村へ帰りました。",
+        feelLootHtml(lootB).html,feelChoiceBtn("close","村へ帰る","","moss"));
+    }
+  }else if(act==="boar-climb"){
+    var lootC={nuts:1};if(seasonOf(S.day)==="秋")lootC.kuri=1;
+    gainSkillExp(S,"hunt",6);gainWorkerExp(S,"hunt",4);
+    feelResolveOuting("bow",lootC,"木に登ってイノシシの突進をやり過ごしました。けがはありません。",
+      {title:"木の上でやり過ごした",calm:6,skipInjury:true});
+    feelOpen("木の上でやり過ごした",
+      feelForestSceneBig(feelBoar(540,266,1.3,false)+feelPerson(238,196,1.05,"#8a5a3a",false,0)+feelDog(330,318,.85,false),
+        "イノシシは、藪へ消えた","無事でよかった。森の危険を体で覚えました"),
+      "イノシシが木の下を突進し、藪へ消えました。心臓がどきどきしています。無事に帰れて、仲間がほっとしました。",
+      feelLootHtml(lootC).html+feelCheerHtml(["無事でよかった","怖かったね","おつかれさま","帰ってきてくれてありがとう"]),
+      feelChoiceBtn("close","村へ帰る","","moss"));
+  }else if(act==="boar-fight"){
+    var chance=0.58+S.huntLevel*0.04+(c.knife>0?0.08:0)+(workerBonus(S,"hunt")>0?0.06:0);
+    if(Math.random()<chance){
+      var lootD={boar:2,momo:1};
+      if(S.unlockedParts.indexOf("hide")>=0&&Math.random()<0.5)lootD.hide=1;
+      gainSkillExp(S,"hunt",20);gainWorkerExp(S,"hunt",7);
+      feelResolveOuting("bow",lootD,"イノシシと向き合い、仕留めました。脂ののった大きな獲物です。",
+        {title:"イノシシを仕留めた",calm:12});
+      feelCelebrate("boar","イノシシを仕留めた！",
+        "突進を受け止め、イノシシを仕留めました。村では大歓声。脂ののった肉で、今夜は鍋です。食料が大きく増えました。",
+        lootD,["イノシシだ！すごい！","無事でよかった！","今夜は鍋だ！","ありがとう！"]);
+    }else{
+      var lootE={boar:1};
+      var injuryNote="";
+      var pool=feelAble();
+      if(pool.length){
+        var w=pick(pool);w.injuredDays=rand(2,3);S.life.totalInjured++;
+        injuryNote=w.name+"がイノシシに倒されてけがをし、あと"+w.injuredDays+"日仕事ができません。「命のめぐり」で看病できます。";
+        log(S,w.name+"がイノシシの狩りでけがをした。");
+      }
+      gainSkillExp(S,"hunt",10);gainWorkerExp(S,"hunt",5);
+      feelResolveOuting("bow",lootE,"イノシシに倒されながらも、なんとか追い払い、肉を得ました。",
+        {title:"危険な狩りでした",calm:-8,injuryNote:injuryNote,skipInjury:true});
+      feelOpen("危険な狩りでした",
+        feelForestSceneBig(feelBoar(620,266,1.15,false)+feelPerson(260,292,1.12,"#8a5a3a",false,0)+feelDog(360,318,.85,false),
+          "イノシシは藪へ消えた","けがをした仲間を、みんなで支えます",true),
+        "イノシシの突進で倒されましたが、犬と仲間が追い払い、肉を得ました。"+injuryNote+"炉のそばで休むと、安心感が戻ります。",
+        feelLootHtml(lootE).html+feelCheerHtml(["大丈夫？","無事に帰れてよかった","看病するね","ゆっくり休んで"]),
+        feelChoiceBtn("goto-home","住居で休む","炉のそばで安心感を回復","moss")+
+        feelChoiceBtn("close","村へ帰る","","sub"));
+    }
+  }else if(act==="trap-check"){
+    var res=huntYield("trap");
+    var lootF=res.loot;
+    if(c.trapKit>0){c.trapKit--;lootF.momo=(lootF.momo||0)+1;}
+    var animal=lootF.boar?"boar":lootF.rabbit?"rabbit":"deer";
+    feelResolveOuting("trap",lootF,"罠にかかった獲物を持ち帰りました。"+res.text,
+      {title:"罠に獲物がかかった",calm:9,energy:-8});
+    feelCelebrate(animal,"罠に獲物がかかった！",
+      "枝葉をどけると、獲物がかかっていました。仕掛けて待つ知恵が、食料になりました。村では仲間が歓声を上げました。",
+      lootF,["かかってた！","罠の知恵だね","今夜はごちそうだ","ありがとう！"]);
+  }else if(act==="retreat"){
+    var f=ensureFeel(S);
+    if(f.retreatDay!==S.day){f.retreatDay=S.day;f.retreatCount=0;}
+    f.retreatCount++;
+    if(f.retreatCount<=2)addFeel(0,4);
+    feelClose();save();render();
+    toast("今日は見送りました。出かけ回数は減っていません。安心感が少し増えました");
+  }
+}
+
+/* ---- 炉の調理 ---- */
+function feelCookTarget(r){
+  var m=recipeMeta(r).method||"";
+  if(m.indexOf("煮")>=0||m.indexOf("鍋")>=0)return {lo:38,hi:66,label:"中火で、ことこと煮る"};
+  if(m.indexOf("焼")>=0)return {lo:58,hi:86,label:"強めの火で、香ばしく焼く"};
+  if(m.indexOf("蒸")>=0)return {lo:48,hi:76,label:"焼け石の熱で、じっくり蒸す"};
+  if(m.indexOf("燻")>=0)return {lo:22,hi:48,label:"弱火の煙で、ゆっくり燻す"};
+  if(m.indexOf("干")>=0)return {lo:12,hi:38,label:"弱い火と風で、乾かす"};
+  return {lo:35,hi:70,label:"火加減を見ながら仕上げる"};
+}
+function feelDishColors(r){
+  var needs=Object.keys(r.needs);
+  var cols=needs.map(function(id){return PARTS[id].color;});
+  while(cols.length<4)cols.push(["#c4622a","#5c7a3a","#e8c25a","#a85a33"][cols.length%4]);
+  return cols;
+}
+function feelCookSceneSvg(r,fire,progress,stirring){
+  var cols=feelDishColors(r);
+  var steamN=fire<25?1:fire<60?2:3;
+  var steam="";
+  for(var i=0;i<steamN;i++){
+    steam+='<path class="feel-steam t'+(i+1)+'" d="M'+(368+i*32)+' 176 Q'+(360+i*32)+' 146 '+(372+i*32)+' 126" '+
+      'fill="none" stroke="rgba(255,252,245,.92)" stroke-width="6" stroke-linecap="round"/>';
+  }
+  var aroma=progress>45?'<g fill="#e9c93c"><circle class="feel-aroma" cx="340" cy="150" r="4"/>'+
+    '<circle class="feel-aroma a2" cx="400" cy="138" r="4"/><circle class="feel-aroma a3" cx="460" cy="150" r="4"/></g>':"";
+  var bubbles=progress>25?'<g fill="rgba(255,240,210,.85)"><circle class="feel-bob" cx="362" cy="196" r="6"/>'+
+    '<circle class="feel-bob" cx="402" cy="190" r="7"/><circle class="feel-bob" cx="438" cy="198" r="5"/></g>':"";
+  return '<svg viewBox="0 0 800 360" aria-hidden="true">'+
+    '<defs><linearGradient id="cookBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1c"/>'+
+    '<stop offset="1" stop-color="#6d4a2f"/></linearGradient>'+
+    '<radialGradient id="cookGlow" cx=".5" cy=".78" r=".55"><stop offset="0" stop-color="rgba(255,196,96,.9)"/>'+
+    '<stop offset="1" stop-color="rgba(255,140,50,0)"/></radialGradient></defs>'+
+    '<rect width="800" height="360" fill="url(#cookBg)"/>'+
+    '<path d="M70 360 L400 40 L730 360 L650 360 L400 110 L150 360Z" fill="#2c2016" opacity=".8"/>'+
+    '<ellipse cx="400" cy="332" rx="330" ry="30" fill="#7a5c3a"/>'+
+    '<rect width="800" height="360" fill="url(#cookGlow)"/>'+
+    feelPerson(196,262,1.18,"#a85a33",false,0)+feelPerson(604,262,1.18,"#5c7a3a",true,0)+
+    feelDog(292,316,.78,false)+
+    /* 深鉢 */
+    '<g><path d="M306 196 L494 196 L466 282 Q400 306 334 282Z" fill="#9c552f"/>'+
+    '<rect x="298" y="186" width="204" height="18" rx="7" fill="#7d3f1e"/>'+
+    '<ellipse cx="400" cy="196" rx="92" ry="13" fill="#6d3a1e"/>'+
+    '<ellipse cx="400" cy="194" rx="84" ry="11" fill="#b46a35"/>'+
+    '<g><circle cx="356" cy="192" r="13" fill="'+cols[0]+'"/><circle cx="398" cy="188" r="15" fill="'+cols[1]+'"/>'+
+    '<circle cx="440" cy="193" r="12" fill="'+cols[2]+'"/><circle cx="378" cy="198" r="9" fill="'+cols[3]+'"/></g>'+
+    bubbles+
+    '<path d="M322 232 l156 0 M334 256 l132 0" stroke="rgba(90,45,20,.55)" stroke-width="4" stroke-dasharray="9 7"/></g>'+
+    /* 木の匙 */
+    '<g transform="translate(452,118) rotate(24)"><g class="'+(stirring?"feel-stirring":"")+'">'+
+    '<rect x="-5" y="0" width="10" height="92" rx="5" fill="#a98a5c"/>'+
+    '<ellipse cx="0" cy="100" rx="17" ry="12" fill="#c4a878"/></g></g>'+
+    steam+aroma+
+    feelFlames(400,318,0.55+fire/90)+
+    '<g font-size="15" font-weight="800" fill="#f2e4c8">'+
+    '<text x="196" y="356" text-anchor="middle">火を見る人</text>'+
+    '<text x="604" y="356" text-anchor="middle">味見を待つ人</text></g></svg>'+
+    '<div class="feel-caption"><b>'+esc(r.name)+' ― 炉の前で仕上げる</b><small>'+
+    esc(feelCookTarget(r).label)+'。湯気と香りが、できあがりを知らせます</small></div>';
+}
+function feelPlatingSvg(r){
+  var cols=feelDishColors(r);
+  var lacquer=hasTech(S,"urushi"), shallow=hasTech(S,"asabachi")||ensureCraft(S).potShallow>0;
+  var bowl=lacquer?
+    '<path d="M238 238 Q400 316 562 238 L536 286 Q400 344 264 286Z" fill="#a83226"/>'+
+    '<ellipse cx="400" cy="238" rx="162" ry="30" fill="#c0452f"/>'+
+    '<path d="M352 322 L448 322 L462 348 L338 348Z" fill="#7d241a"/>':
+    shallow?
+    '<path d="M226 242 Q400 322 574 242 L540 292 Q400 350 260 292Z" fill="#9c552f"/>'+
+    '<ellipse cx="400" cy="242" rx="174" ry="31" fill="#b46a35"/>'+
+    '<path d="M252 262 l296 0" stroke="rgba(90,45,20,.5)" stroke-width="4" stroke-dasharray="10 8"/>':
+    '<path d="M292 210 L508 210 L478 306 Q400 334 322 306Z" fill="#9c552f"/>'+
+    '<rect x="284" y="198" width="232" height="20" rx="8" fill="#7d3f1e"/>'+
+    '<ellipse cx="400" cy="210" rx="108" ry="16" fill="#b46a35"/>';
+  var foodY=lacquer||shallow?236:206;
+  var people=feelNameList(5).map(function(n,i){
+    var xs=[104,196,604,696,400][i], ys=[262,300,300,262,318][i];
+    if(i===4)return "";
+    return feelPerson(xs,ys,1.08,["#8a5a3a","#5c7a3a","#a85a33","#3e7d8c"][i],xs>400,1+(i%3));
+  }).join("");
+  return '<svg viewBox="0 0 800 380" aria-hidden="true">'+
+    '<defs><linearGradient id="plateBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3421"/>'+
+    '<stop offset="1" stop-color="#8a6240"/></linearGradient>'+
+    '<radialGradient id="plateGlow" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="rgba(255,220,150,.95)"/>'+
+    '<stop offset="1" stop-color="rgba(255,180,90,0)"/></radialGradient></defs>'+
+    '<rect width="800" height="380" fill="url(#plateBg)"/>'+
+    '<ellipse cx="400" cy="344" rx="350" ry="32" fill="#6d5233"/>'+
+    '<rect width="800" height="380" fill="url(#plateGlow)"/>'+
+    '<circle class="feel-burst" cx="400" cy="238" r="150" fill="none" stroke="#e9c93c" stroke-width="5" stroke-dasharray="12 10"/>'+
+    people+
+    '<g class="feel-pop">'+bowl+
+    '<g><circle cx="330" cy="'+foodY+'" r="27" fill="'+cols[0]+'"/><circle cx="400" cy="'+(foodY-12)+'" r="32" fill="'+cols[1]+'"/>'+
+    '<circle cx="468" cy="'+foodY+'" r="26" fill="'+cols[2]+'"/><circle cx="366" cy="'+(foodY+8)+'" r="19" fill="'+cols[3]+'"/>'+
+    '<circle cx="434" cy="'+(foodY+9)+'" r="18" fill="'+cols[0]+'"/>'+
+    '<g fill="#5c7a3a"><path d="M352 '+(foodY-24)+' q14 -16 28 -6 q-12 14 -28 6Z"/>'+
+    '<path d="M424 '+(foodY-28)+' q16 -12 28 0 q-14 12 -28 0Z"/></g></g></g>'+
+    '<g><path class="feel-steam" d="M352 '+(foodY-44)+' Q344 '+(foodY-76)+' 356 '+(foodY-98)+'" fill="none" stroke="rgba(255,252,245,.95)" stroke-width="7" stroke-linecap="round"/>'+
+    '<path class="feel-steam t2" d="M402 '+(foodY-52)+' Q394 '+(foodY-86)+' 406 '+(foodY-110)+'" fill="none" stroke="rgba(255,252,245,.95)" stroke-width="7" stroke-linecap="round"/>'+
+    '<path class="feel-steam t3" d="M450 '+(foodY-44)+' Q442 '+(foodY-74)+' 454 '+(foodY-96)+'" fill="none" stroke="rgba(255,252,245,.9)" stroke-width="7" stroke-linecap="round"/></g>'+
+    '<g fill="#e9c93c"><circle class="feel-aroma" cx="318" cy="'+(foodY-70)+'" r="4.4"/>'+
+    '<circle class="feel-aroma a2" cx="400" cy="'+(foodY-92)+'" r="4.4"/>'+
+    '<circle class="feel-aroma a3" cx="482" cy="'+(foodY-70)+'" r="4.4"/></g>'+
+    '<text x="400" y="86" text-anchor="middle" font-size="34" font-weight="800" fill="#fdf3e2" '+
+    'font-family="Hiragino Mincho ProN,Yu Mincho,serif">'+esc(r.name)+'</text></svg>'+
+    '<div class="feel-caption"><b>できあがり ― '+(lacquer?"赤漆の椀と高坏、ハレの器":shallow?"浅鉢に盛って、みんなで囲む":"深鉢のまま、みんなで囲む")+'</b>'+
+    '<small>手と木の匙で取り分けて食べます。箸は確実な出土例がなく、未解明です</small></div>';
+}
+function feelStartCook(recipeId){
+  var r=recipeById(recipeId);
+  if(!r||!canCook(r))return false;
+  var target=feelCookTarget(r);
+  feelSession={kind:"cook",recipeId:recipeId,fire:50,progress:0,quality:50,stirs:0,ticks:0,inZone:0,stirring:false};
+  feelRenderCook("材料を深鉢に入れました。火加減を調節して、かき混ぜながら仕上げてください。湯気と香りが合図です。");
+  if(feelTimer)clearInterval(feelTimer);
+  feelTimer=setInterval(feelCookTick,450);
+  return true;
+}
+function feelRenderCook(msg){
+  var s=feelSession;if(!s||s.kind!=="cook")return;
+  var r=recipeById(s.recipeId), target=feelCookTarget(r);
+  var fireState=s.fire<target.lo?"火が弱いようです":s.fire>target.hi?"火が強すぎます。焦げないよう注意":"ちょうどよい火加減です";
+  feelOpen("炉の調理 ― "+r.name,
+    feelCookSceneSvg(r,s.fire,s.progress,s.stirring),
+    msg||fireState+"。仕上がり "+Math.round(s.progress)+"%、かき混ぜ "+s.stirs+"回。",
+    '<div class="feel-cook-gauges">'+
+    '<div class="feel-gauge fire"><div class="g-top"><span>火加減</span><span id="cookFireNum">'+Math.round(s.fire)+'</span></div>'+
+    '<div class="g-track"><div class="g-zone" style="left:'+target.lo+'%;width:'+(target.hi-target.lo)+'%"></div>'+
+    '<div class="g-fill" id="cookFireFill" style="width:'+s.fire+'%"></div></div><small>緑の帯が、'+esc(target.label)+'目安です</small></div>'+
+    '<div class="feel-gauge prog"><div class="g-top"><span>仕上がり</span><span id="cookProgNum">'+Math.round(s.progress)+'%</span></div>'+
+    '<div class="g-track"><div class="g-fill" id="cookProgFill" style="width:'+Math.min(100,s.progress)+'%"></div></div>'+
+    '<small>'+(s.progress>=70?"仕上げられます。もう少しかき混ぜると、香りが立ちます":"かき混ぜると早く仕上がります")+'</small></div></div>',
+    '<div class="feel-cook-btns" style="flex:1 1 100%">'+
+    '<button class="sub" data-feel-act="cook-weak">火を弱める<small>薪を引く・灰をかける</small></button>'+
+    '<button data-feel-act="cook-strong">薪をくべる<small>火を強くする</small></button>'+
+    '<button class="moss" data-feel-act="cook-stir">かき混ぜる<small>木の匙で、底から返す</small></button>'+
+    '<button data-feel-act="cook-finish" '+(s.progress>=70?"":"disabled")+'>仕上げる<small>'+(s.progress>=70?"盛り付けへ":"仕上がり70%で押せます")+'</small></button>'+
+    '<button class="sub" data-feel-act="cook-cancel">やめる<small>材料は減りません</small></button></div>');
+}
+function feelCookTick(){
+  var s=feelSession;
+  if(!s||s.kind!=="cook"){if(feelTimer){clearInterval(feelTimer);feelTimer=null;}return;}
+  var r=recipeById(s.recipeId), target=feelCookTarget(r);
+  s.ticks++;
+  s.fire=Math.max(5,s.fire-1.6);
+  var inZone=s.fire>=target.lo&&s.fire<=target.hi;
+  if(inZone){s.inZone++;s.progress+=3.4;s.quality=Math.min(100,s.quality+1.6);}
+  else if(s.fire>target.hi){s.progress+=2.2;s.quality=Math.max(0,s.quality-2.4);}
+  else{s.progress+=1.1;s.quality=Math.max(0,s.quality-0.7);}
+  if(ensureCraft(S).potDeep>0)s.progress+=0.5;
+  if(ensureCraft(S).knife>0)s.quality=Math.min(100,s.quality+0.3);
+  s.stirring=false;
+  if(s.progress>=100){s.progress=100;feelFinishCook();return;}
+  var fn=document.getElementById("cookFireNum"),ff=document.getElementById("cookFireFill");
+  var pn=document.getElementById("cookProgNum"),pf=document.getElementById("cookProgFill");
+  if(fn)fn.textContent=Math.round(s.fire);
+  if(ff)ff.style.width=s.fire+"%";
+  if(pn)pn.textContent=Math.round(s.progress)+"%";
+  if(pf)pf.style.width=Math.min(100,s.progress)+"%";
+  var fb=document.querySelector('[data-feel-act="cook-finish"]');
+  if(fb&&s.progress>=70&&fb.disabled){
+    fb.disabled=false;
+    fb.innerHTML="仕上げる<small>盛り付けへ</small>";
+  }
+  if(s.ticks%8===0){
+    var sc=document.getElementById("feelScene");
+    if(sc)sc.innerHTML=feelCookSceneSvg(r,s.fire,s.progress,false);
+  }
+  if(s.ticks%6===0){
+    feelSetNarration(s.fire>target.hi?"煙が濃くなってきました。火を弱めてください。焦げの香りがします。":
+      inZone&&s.progress>55?"香りが立ってきました。湯気が、炉のまわりに広がります。":
+      inZone?"ことことと煮えています。ちょうどよい火加減です。仕上がり "+Math.round(s.progress)+"%です。":
+      "火が弱く、湯気が細くなっています。薪をくべてください。");
+  }
+}
+function feelCookAction(act){
+  var s=feelSession;if(!s||s.kind!=="cook")return;
+  if(act==="cook-weak"){s.fire=Math.max(5,s.fire-16);feelRenderCook("薪を引いて、火を弱めました。炎が落ち着きました。");}
+  else if(act==="cook-strong"){s.fire=Math.min(100,s.fire+16);feelRenderCook("薪をくべました。炎がふわりと大きくなり、湯気が増えました。");}
+  else if(act==="cook-stir"){
+    s.stirs++;s.stirring=true;s.progress=Math.min(100,s.progress+7);
+    s.quality=Math.min(100,s.quality+2);
+    if(s.progress>=100){feelFinishCook();return;}
+    feelRenderCook(pick(["木の匙で底から返しました。香りが、ふわりと立ちました。",
+      "かき混ぜると、湯気と一緒にいい香りが広がりました。仲間がのぞき込みます。",
+      "具材が均一に火を通しています。色が、だんだん良くなってきました。"]));
+  }
+  else if(act==="cook-finish"){if(s.progress>=70)feelFinishCook();}
+  else if(act==="cook-cancel"){
+    if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+    feelClose();toast("調理をやめました。材料は減っていません");
+  }
+}
+function feelFinishCook(){
+  var s=feelSession;if(!s||s.kind!=="cook")return;
+  if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+  var r=recipeById(s.recipeId);
+  var quality=Math.round(Math.max(0,Math.min(100,s.quality+(s.stirs>=4?8:s.stirs>=2?4:0))));
+  feelSession=null;
+  if(!canCook(r)){feelClose();toast("材料が足りなくなったので、調理をやめました");return;}
+  var before=S.dishes[r.id]||0;
+  window.doCook(r.id,quality);
+  var made=(S.dishes[r.id]||0)-before;
+  if(made<1)made=1;
+  ensureFeel(S).cookFeelCount++;
+  addFeel(0,quality>=80?9:quality>=60?6:3);
+  save();render();
+  var grade=quality>=85?"上出来です":quality>=65?"おいしくできました":"素朴な味に仕上がりました";
+  feelOpen("できあがり ― "+r.name,feelPlatingSvg(r),
+    grade+"（仕上がり "+quality+" / 100）。"+r.name+"が"+made+"品できて、作り置きに増えました。"+
+    "みんなで囲んで、手と木の匙で取り分けます。「いただきます」の声が上がりました。",
+    '<div class="feel-loot"><span>'+esc(r.name)+' ×'+made+'</span><span>仕上がり '+quality+'</span></div>'+
+    feelCheerHtml(["いただきます！","いい香り！","おいしい！","ありがとう！"]),
+    feelChoiceBtn("goto-today","食卓へ戻る","お客さんに出せます","moss")+
+    feelChoiceBtn("goto-home","住居で休む","炉のそばで安心感を回復","sub")+
+    feelChoiceBtn("close","閉じる","","sub"));
+}
+function updateFeelCookBanner(){
+  var box=document.getElementById("feelCookBanner");if(!box||!S)return;
+  var f=ensureFeel(S), c=ensureCraft(S);
+  box.innerHTML='<div class="feel-panel" style="margin-top:4px"><div class="feel-head"><h3>炉の前で体感調理</h3>'+
+    '<span class="tag '+(f.cookFeel?"moss":"")+'">'+(f.cookFeel?"体感調理：入り":"体感調理：切り")+'</span></div>'+
+    '<p class="feel-sub">「作る」を押すと、火加減を調節し、かき混ぜて、湯気と香りで仕上がりを見る調理が始まります。'+
+    (c.potDeep>0?"手作りの深鉢 ×"+c.potDeep+"を使っています。":"")+
+    (c.potShallow>0?"手作りの浅鉢 ×"+c.potShallow+"に盛り付けます。":"")+
+    (c.knife>0?"黒曜石のナイフで下ごしらえが進みます。":"")+'</p>'+
+    '<div class="feel-actions"><button class="'+(f.cookFeel?"sub":"moss")+'" data-feel-cook-toggle="1">'+
+    (f.cookFeel?"さっと作る形に切り替える":"体感調理に戻す")+'</button>'+
+    '<button class="sub" data-place="craft">ものづくり工房で土器を作る</button></div></div>';
+}
+
+/* ---- ものづくり工房 ---- */
+function ensureCraft(s){
+  if(!s.craft||typeof s.craft!=="object")s.craft={};
+  var d={knife:0,knifeQuality:0,potDeep:0,potShallow:0,potFlame:0,bow:0,trapKit:0,ropeMade:0,
+    urushiBowls:0,housesBuilt:0,houseRoofs:[],obsidian:2,clay:2,wood:3,fiber:3,
+    gatherDay:{},madeCount:0,lastRoof:""};
+  for(var k in d){if(s.craft[k]===undefined)s.craft[k]=d[k];}
+  if(!Array.isArray(s.craft.houseRoofs))s.craft.houseRoofs=[];
+  if(!s.craft.gatherDay||typeof s.craft.gatherDay!=="object")s.craft.gatherDay={};
+  return s.craft;
+}
+function feelCraftDefs(){
+  var c=ensureCraft(S), able=feelAble().length;
+  return [
+    {id:"knife",name:"黒曜石のナイフづくり",kanji:"刃",color:"#33241a",energy:8,
+     desc:"石を選ぶ→打って割る→形を整える→刃を付ける。失敗すると欠けることもあります。",
+     effect:"できたナイフは狩りと調理で使えます（獲物・仕上がりが良くなります）。",
+     material:"黒曜石 ×1（今 "+c.obsidian+"個）",can:c.obsidian>=1||true,
+     note:"黒曜石は産地が限られ、遠くまで交易で運ばれました。産地同定で、信州・北海道などの石が各地の遺跡で見つかっています。"},
+    {id:"pottery",name:"土器づくり",kanji:"器",color:"#9c552f",energy:10,
+     desc:"粘土をこねる→ひも状にして積み上げる→形を整える→文様を付ける→乾かす→焼く。",
+     effect:"深鉢は調理に、浅鉢は盛り付けに使えます。土器は交換して貝貨にもできます。",
+     material:"粘土 ×1（今 "+c.clay+"個）",can:c.clay>=1,
+     note:"縄目文様や深鉢の焦げ・煮こぼれが、煮炊きの証拠です。形と文様は時代・地域で変わります。"},
+    {id:"house",name:"竪穴住居を建てる",kanji:"家",color:"#8a5a3a",energy:18,
+     desc:"地面を掘る→柱を立てる→梁を渡す→屋根を葺く（土・茅・樹皮）→炉を作る。みんなでやる仕事です。",
+     effect:"建てた家は俯瞰マップの住居の数に現れます。仲間が多いほど、少ない回数で建ちます（今は"+(able>0?"あなたと働ける仲間"+able+"人":"あなたひとり")+"）。",
+     material:"木 ×2・繊維 ×1（今 木"+c.wood+"・繊維"+c.fiber+"）",can:c.wood>=2&&c.fiber>=1,
+     note:"残るのは穴と柱の跡だけなので、屋根の形と葺き材は復元の推定です。三内丸山では土・茅・樹皮が作り分けられています。"},
+    {id:"rope",name:"縄をなう",kanji:"縄",color:"#7a5a24",energy:6,
+     desc:"植物の繊維をほぐす→よる→仕上げる。縄文の名前の由来の技術です。",
+     effect:"縄が在庫に増えます。罠や交換に使えます。",
+     material:"繊維 ×1（今 "+c.fiber+"個）",can:c.fiber>=1,
+     note:"土器の縄目文様は、縄を転がして付けられました。アンギン（編布）にも繊維が使われました。"},
+    {id:"bow",name:"弓を作る",kanji:"弓",color:"#5c7a3a",energy:8,
+     desc:"木を選ぶ→削る→弦を張る→試し引きする。",
+     effect:"手作りの弓は、狩りの狙いの帯が広くなります。",
+     material:"木 ×1・繊維 ×1（今 木"+c.wood+"・繊維"+c.fiber+"）",can:c.wood>=1&&c.fiber>=1,
+     note:"弓はイヌガヤなどの木、矢じりは小さな石製でした。小さく鼻先の長い猟犬も一緒に狩りをしました。"},
+    {id:"trapkit",name:"罠を作る",kanji:"罠",color:"#43602a",energy:7,
+     desc:"枝を集める→くくり輪を作る→仕掛けを組む。",
+     effect:"仕掛け罠を持っていると、罠の見回りで獲物が増えます（1回で1つ使います）。",
+     material:"木 ×1（今 "+c.wood+"個）",can:c.wood>=1&&c.trapKit<5,
+     note:"陥し穴は深さ1.5〜1.6mで底に杭を立て、枝葉で隠しました。くくり罠も使われたと考えられます。"},
+    {id:"urushi",name:"漆を塗る",kanji:"漆",color:"#a83226",energy:9,
+     desc:"樹液を集める→下地を塗る→赤漆・黒漆を塗る→湿気で乾かす。",
+     effect:"漆の椀が増え、祭りやもてなしのハレの器になります。",
+     material:"技術「漆のハレの器」が必要",can:hasTech(S,"urushi"),
+     note:"鳥浜貝塚のウルシ木片は約12,600年前、垣ノ島Bの漆工芸品は約9,000年前とされます。個人用か共用かは未解明です。"}
+  ];
+}
+function updateFeelCraft(){
+  var box=document.getElementById("feelCraft");if(!box||!S)return;
+  var c=ensureCraft(S), f=ensureFeel(S);
+  var tradeCost=hasTech(S,"koeki")?12:18;
+  var collection=[
+    ["黒曜石のナイフ",c.knife+"本"],["深鉢",c.potDeep+"個"],["浅鉢",c.potShallow+"個"],
+    ["火焔型風の器",c.potFlame+"個"],["手作りの弓",c.bow+"張"],["仕掛け罠",c.trapKit+"つ"],
+    ["漆の椀",c.urushiBowls+"個"],["建てた住居",c.housesBuilt+"軒"+(c.lastRoof?"（"+c.lastRoof+"葺き）":"")]
+  ];
+  box.innerHTML='<div class="feel-panel"><div class="feel-head"><h3>ものづくり工房 ― 工程を丁寧に体感する</h3>'+
+    '<span class="tag moss">元気 '+f.energy+' / 100</span></div>'+
+    '<p class="feel-sub">材料：黒曜石 '+c.obsidian+'・粘土 '+c.clay+'・木 '+c.wood+'・繊維 '+c.fiber+
+    '。工程は段階ごとに操作します。失敗することもありますが、材料が無駄になるだけでは終わりません。</p>'+
+    '<div class="feel-found-row" aria-label="作ったもの">'+collection.map(function(x){
+      return "<span>"+esc(x[0])+" "+esc(x[1])+"</span>";}).join("")+"</div>"+
+    '<div class="feel-actions">'+
+    '<button class="sub" data-feel-material="obsidian">交易で黒曜石を手に入れる<small style="display:block">貝貨'+tradeCost+'枚'+(hasTech(S,"koeki")?"（交易の技術で安い）":"")+'</small></button>'+
+    '<button class="sub" data-feel-material="clay">川岸で粘土を取る<small style="display:block">1日1回・粘土+2・元気-4</small></button>'+
+    '<button class="sub" data-feel-material="woodfiber">森で木と繊維を集める<small style="display:block">1日1回・木+2・繊維+2・元気-4</small></button></div>'+
+    '<div class="grid" style="padding:0 14px 14px">'+feelCraftDefs().map(function(d){
+      return '<div class="item"><div class="row"><div class="part-art" style="background:'+d.color+'">'+d.kanji+'</div>'+
+        '<div class="grow"><h3>'+esc(d.name)+'</h3><span class="tag">材料：'+esc(d.material)+'</span>'+
+        '<span class="tag">元気 -'+d.energy+'</span></div></div>'+
+        '<p>'+esc(d.desc)+'</p><p><b>できると：</b>'+esc(d.effect)+'</p>'+
+        '<p><button data-feel-craft="'+d.id+'" aria-label="工程を始める（'+esc(d.name)+'）" '+(d.can?"":"disabled")+'>工程を始める</button>'+
+        (d.can?"":'<span class="muted"> 材料か技術が足りません</span>')+'</p>'+
+        '<details class="more"><summary>詳しく（確実なこと・未解明）</summary><p>'+esc(d.note)+'</p></details></div>';
+    }).join("")+"</div></div>";
+}
+function feelMaterial(kind){
+  var c=ensureCraft(S);
+  if(kind==="obsidian"){
+    var cost=hasTech(S,"koeki")?12:18;
+    if(S.shells<cost){toast("貝貨が足りません（あと"+(cost-S.shells)+"枚）");return;}
+    S.shells-=cost;c.obsidian++;
+    log(S,"交易で黒曜石を手に入れた。遠くの産地から運ばれた石だ。");
+    toast("黒曜石を手に入れました（今 "+c.obsidian+"個）");
+  }else if(kind==="clay"){
+    if(c.gatherDay.clay===S.day){toast("今日の粘土取りは終わりました。明日また取れます");return;}
+    c.gatherDay.clay=S.day;c.clay+=2;addFeel(-4,2);
+    log(S,"川岸で粘土を取った。");
+    toast("粘土 +2（今 "+c.clay+"個）");
+  }else if(kind==="woodfiber"){
+    if(c.gatherDay.woodfiber===S.day){toast("今日の木と繊維集めは終わりました。明日また集められます");return;}
+    c.gatherDay.woodfiber=S.day;c.wood+=2;c.fiber+=2;addFeel(-4,2);
+    log(S,"森で木と植物の繊維を集めた。");
+    toast("木 +2・繊維 +2");
+  }
+  save();render();
+}
+
+/* 工程の場面絵 */
+function feelCraftSceneSvg(craftId,step,data){
+  data=data||{};
+  var leaf=feelSeasonLeaf();
+  var bg='<rect width="800" height="360" fill="#e8dcc2"/>'+
+    '<path d="M0 292 Q240 262 460 282 Q640 298 800 274 L800 360 L0 360Z" fill="#c9b48a"/>'+
+    feelTree(70,300,.95,leaf,"")+feelTree(736,300,.95,leaf,"s2");
+  var inner="",cap="",sub="";
+  if(craftId==="knife"){
+    var stage=step; /* 0石 1割る 2整える 3刃 4柄 */
+    var blade=stage<1?'<path d="M330 252 L420 168 L486 196 L452 276 L366 288Z" fill="#2c2622"/>'+
+        '<path d="M420 168 L452 276 M366 288 L486 196" stroke="rgba(255,255,255,.28)" stroke-width="4"/>':
+      stage<3?'<path d="M318 258 L448 150 L492 178 L420 282 L348 286Z" fill="#241e1a"/>'+
+        '<path d="M448 150 L420 282" stroke="rgba(255,255,255,.35)" stroke-width="4"/>'+
+        (data.chipped?'<path d="M462 196 l22 8 l-18 16Z" fill="#e8dcc2"/>':""):
+      '<path d="M300 272 L478 128 L510 156 L386 292 L326 292Z" fill="#1d1815"/>'+
+      '<path d="M478 128 L386 292" stroke="rgba(255,255,255,.5)" stroke-width="5"/>'+
+      (data.chipped?'<path d="M452 196 l24 8 l-20 18Z" fill="#e8dcc2"/>':"")+
+      (stage>=4?'<rect x="272" y="258" width="86" height="34" rx="14" fill="#8a5a3a" transform="rotate(-32 315 275)"/>'+
+        '<path d="M286 246 l44 44 M306 236 l44 44" stroke="#5a4632" stroke-width="5"/>':"");
+    var chips=stage>=1?'<g fill="#3a322c"><path class="feel-pop" d="M520 286 l26 -8 l8 18Z"/><path d="M286 302 l22 -6 l6 15Z"/>'+
+      '<path d="M556 262 l20 -14 l12 14Z"/></g>':"";
+    inner=blade+chips+feelPerson(196,262,1.15,"#8a5a3a",false,0)+feelPerson(618,262,1.05,"#5c7a3a",true,0)+
+      (stage===1||stage===3?'<g class="feel-bob"><ellipse cx="548" cy="150" rx="34" ry="24" fill="#8a7a68"/>'+
+        '<text x="548" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3826">たたく石</text></g>':"");
+    cap=["黒曜石を選ぶ","打って割る","形を整える","刃を付ける","柄を付ける"][stage]||"黒曜石のナイフ";
+    sub=stage===0?"産地の違う石が、交易で運ばれてきました":stage===1?"強すぎると欠けます。狙いの帯で打ってください":
+        stage===3?"細かく打って、鋭い刃にします":"手のひらに合う形へ、少しずつ整えます";
+  }else if(craftId==="pottery"){
+    var layers=data.layers||0, shape=data.shape||"deep", pattern=data.pattern||"rope";
+    var pot="";
+    if(step===0){
+      pot='<ellipse cx="400" cy="272" rx="104" ry="42" fill="#a8764e"/>'+
+        '<ellipse cx="400" cy="252" rx="82" ry="34" fill="#b98a5c"/>'+
+        '<path d="M340 240 q60 -26 120 0" fill="none" stroke="#8a6240" stroke-width="7" stroke-linecap="round"/>';
+    }else{
+      var h=shape==="shallow"?54:shape==="flame"?118:104;
+      var w=shape==="shallow"?150:104;
+      var topY=292-h;
+      pot='<path d="M'+(400-w)+' '+topY+' L'+(400+w)+' '+topY+' L'+(400+w-24)+' 292 Q400 312 '+(400-w+24)+' 292Z" fill="'+(step>=5?"#9c552f":"#a8764e")+'"/>';
+      for(var i=1;i<=layers;i++){
+        var y=292-(h/Math.max(1,layers+1))*i;
+        pot+='<path d="M'+(400-w+8)+' '+y+' Q400 '+(y+14)+' '+(400+w-8)+' '+y+'" fill="none" stroke="rgba(90,55,30,.55)" stroke-width="5"/>';
+      }
+      if(pattern==="rope"&&step>=3)pot+='<path d="M'+(400-w+14)+' '+(topY+34)+' l'+(2*w-28)+' 0 M'+(400-w+20)+' '+(topY+58)+' l'+(2*w-40)+' 0" stroke="rgba(70,40,20,.6)" stroke-width="5" stroke-dasharray="9 7"/>';
+      if(pattern==="swirl"&&step>=3)pot+='<g fill="none" stroke="rgba(70,40,20,.65)" stroke-width="5"><circle cx="352" cy="'+(topY+48)+'" r="17"/><circle cx="448" cy="'+(topY+48)+'" r="17"/></g>';
+      if(shape==="flame"&&step>=2)pot+='<g fill="#9c552f"><path d="M318 '+topY+' q-16 -42 12 -58 q10 30 22 58Z"/><path d="M482 '+topY+' q16 -42 -12 -58 q-10 30 -22 58Z"/></g>';
+      if(step===4)pot+='<circle cx="648" cy="82" r="34" fill="#ffd968"/>';
+      if(step>=5)pot=feelFlames(400,326,1.15)+pot;
+    }
+    inner=pot+feelPerson(196,262,1.15,"#9c552f",false,0)+feelPerson(618,262,1.05,"#3e7d8c",true,0);
+    cap=["粘土をこねる","形を選ぶ","ひも状にして積み上げる","文様を付ける","乾かす","焼く"][step]||"土器づくり";
+    sub=step===0?"空気を抜いて、ひび割れを防ぎます":step===2?"粘土のひもを、少しずつ積み上げます":
+        step===5?"火加減を見ながら焼きます。強すぎるとひびが入ります":"手の感触で、形を整えます";
+  }else if(craftId==="house"){
+    var roof=data.roof||"茅";
+    var roofColor=roof==="土"?"#6d5233":roof==="樹皮"?"#8a6240":"#c4a45c";
+    var built="";
+    if(step>=0)built+='<ellipse cx="400" cy="304" rx="218" ry="34" fill="#8a6a45"/><ellipse cx="400" cy="296" rx="188" ry="27" fill="#6d5233"/>';
+    if(step>=1)built+='<g fill="#5a4632"><rect x="268" y="176" width="18" height="126" rx="7"/><rect x="514" y="176" width="18" height="126" rx="7"/>'+
+      '<rect x="352" y="150" width="15" height="152" rx="7"/><rect x="433" y="150" width="15" height="152" rx="7"/></g>';
+    if(step>=2)built+='<g stroke="#6d5233" stroke-width="13" stroke-linecap="round"><path d="M252 196 L400 104 L548 196"/><path d="M300 232 L500 232"/></g>';
+    if(step>=3)built+='<path d="M214 300 L400 84 L586 300 L512 300 L400 146 L288 300Z" fill="'+roofColor+'"/>'+
+      '<g stroke="rgba(60,40,20,.45)" stroke-width="4"><path d="M268 248 L532 248"/><path d="M322 192 L478 192"/></g>'+
+      '<path d="M376 300 L376 236 Q400 218 424 236 L424 300Z" fill="#33241a"/>';
+    if(step>=4)built+=feelFlames(400,306,.82);
+    var workers=feelNameList(5).map(function(n,i){
+      var xs=[128,208,592,672,400][i], ys=[268,296,296,268,318][i];
+      if(step>=3&&i===4)return "";
+      return feelPerson(xs,ys,1.05,["#8a5a3a","#5c7a3a","#a85a33","#3e7d8c","#7a5a8c"][i],xs>400,step>=4?1+(i%3):0);
+    }).join("");
+    inner=built+workers;
+    cap=["地面を掘る","柱を立てる","梁を渡す","屋根を葺く","炉を作る"][step]||"家づくり";
+    var ableN=feelAble().length;
+    sub=(ableN>0?"あなたと働ける仲間 "+ableN+"人":"あなたひとり")+"で建てています。仲間が多いほど早く建ちます";
+  }else if(craftId==="rope"){
+    var twist=step>=1;
+    inner='<g><path d="M238 252 Q400 '+(twist?196:238)+' 562 252" fill="none" stroke="#a98a5c" stroke-width="17" stroke-linecap="round"/>'+
+      '<path d="M238 272 Q400 '+(twist?224:272)+' 562 272" fill="none" stroke="#8a6a45" stroke-width="15" stroke-linecap="round"/>'+
+      (twist?'<g stroke="#6d5233" stroke-width="5"><path d="M300 224 l22 34 M380 210 l22 38 M460 214 l22 36"/></g>':"")+'</g>'+
+      feelPerson(196,262,1.15,"#7a5a24",false,0)+feelPerson(618,262,1.05,"#5c7a3a",true,0);
+    cap=["繊維をほぐす","よる","仕上げる"][step]||"縄をなう";
+    sub="植物の繊維を、ねじり合わせて強くします";
+  }else if(craftId==="bow"){
+    inner='<path d="M330 96 Q470 196 330 310" fill="none" stroke="#8a5a3a" stroke-width="15" stroke-linecap="round"/>'+
+      (step>=2?'<path d="M330 96 L330 310" stroke="#5a4632" stroke-width="4"/>':"")+
+      (step>=3?'<path d="M330 203 L512 203 M512 203 l-26 -12 M512 203 l-26 12" stroke="#6d5233" stroke-width="6" fill="none"/>'+
+        '<path d="M512 191 l22 12 l-22 12Z" fill="#33241a"/>':"")+
+      feelPerson(196,262,1.15,"#5c7a3a",false,0)+feelDog(620,306,.85,true);
+    cap=["木を選ぶ","削る","弦を張る","試し引きする"][step]||"弓を作る";
+    sub="イヌガヤなどの木を削り、しなやかに仕上げます";
+  }else if(craftId==="trapkit"){
+    inner='<g><ellipse cx="400" cy="296" rx="150" ry="26" fill="#5c422a"/>'+
+      '<path d="M282 286 l236 20 M300 308 l200 -24" stroke="#7a5a38" stroke-width="7" stroke-linecap="round"/>'+
+      (step>=1?'<circle cx="400" cy="252" r="42" fill="none" stroke="#a98a5c" stroke-width="8"/>':"")+
+      (step>=2?'<path d="M330 238 q70 -34 140 0" fill="none" stroke="#5d9c52" stroke-width="9" stroke-linecap="round"/>':"")+'</g>'+
+      feelPerson(196,262,1.15,"#43602a",false,0)+feelDog(618,306,.85,true);
+    cap=["枝を集める","くくり輪を作る","仕掛けを組む"][step]||"罠を作る";
+    sub="獣道に仕掛ける知恵を、手で組み立てます";
+  }else if(craftId==="urushi"){
+    var gloss=step>=2;
+    inner='<g><path d="M286 238 Q400 314 514 238 L490 284 Q400 332 310 284Z" fill="'+(gloss?(data.color==="黒"?"#2c2622":"#a83226"):"#a98a5c")+'"/>'+
+      '<ellipse cx="400" cy="238" rx="114" ry="24" fill="'+(gloss?(data.color==="黒"?"#453c36":"#c0452f"):"#c4a878")+'"/>'+
+      (gloss?'<path d="M330 262 Q400 292 470 262" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>':"")+
+      '<path d="M362 312 L438 312 L450 336 L350 336Z" fill="'+(gloss?"#7d241a":"#8a6a45")+'"/></g>'+
+      feelPerson(196,262,1.15,"#a83226",false,0)+feelPerson(618,262,1.05,"#7a5a8c",true,0);
+    cap=["樹液を集める","下地を塗る","漆を塗る","湿気で乾かす"][step]||"漆を塗る";
+    sub="何度も塗り重ねて、艶のあるハレの器にします";
+  }
+  return '<svg viewBox="0 0 800 360" aria-hidden="true">'+bg+inner+'</svg>'+
+    '<div class="feel-caption"><b>'+esc(cap)+'</b><small>'+esc(sub)+'</small></div>';
+}
+
+function feelCraftSteps(id){
+  var able=feelAble().length;
+  var houseTaps=Math.max(2,7-Math.floor(able/2));
+  var steps={
+    knife:[
+      {title:"石を選ぶ",type:"choice",narration:"黒曜石は産地が限られ、交易で遠くまで運ばれてきました。どの石で作りますか。",
+       choices:[["shinshu","信州の黒曜石","交易で運ばれた、よく割れる石"],["hokkaido","北海道の黒曜石","遠くの産地から来た石"],["local","地元の石","黒曜石を使わない。少し粗い仕上がり"]]},
+      {title:"打って割る",type:"timing",narration:"たたく石で、狙いの帯に入った瞬間に打ってください。強すぎると欠けてしまいます。"},
+      {title:"形を整える",type:"tap",taps:4,action:"細かく打って整える",
+       lines:["小さな破片が飛び、形が見えてきました。","手のひらに合う曲線になってきました。","縁が、少しずつ鋭くなっています。","形が整いました。次は刃です。"]},
+      {title:"刃を付ける",type:"timing",narration:"刃先を細かく打つ工程です。帯は少し狭くなっています。"},
+      {title:"柄を付ける",type:"tap",taps:2,action:"柄を巻いて固定する",
+       lines:["木の柄に、繊維を巻いて固定しました。","握りやすく、狩りと調理で使えるナイフになりました。"]}
+    ],
+    pottery:[
+      {title:"粘土をこねる",type:"tap",taps:5,action:"粘土をこねる",
+       lines:["粘土を押し、折り、空気を抜いています。","手に吸い付く、よい硬さになってきました。","砂を混ぜて、割れにくくしました。","表面がなめらかになってきました。","こね上がりました。形を選びましょう。"]},
+      {title:"形を選ぶ",type:"choice",narration:"どんな器を作りますか。深鉢は煮炊きに、浅鉢は盛り付けに使えます。",
+       choices:[["deep","深鉢","煮込み・スープ・鍋に"],["shallow","浅鉢","盛り付けて、みんなで囲む"],["flame","火焔型風の器","炎のような突起。祭りの器に"]]},
+      {title:"ひも状にして積み上げる",type:"tap",taps:4,action:"粘土のひもを積む",
+       lines:["粘土をひも状にして、輪を1段積みました。","指でなじませながら、2段目を積みました。","器の高さが出てきました。","積み上がりました。形を整え、文様を付けます。"]},
+      {title:"文様を付ける",type:"choice",narration:"文様を選びます。縄目文様は、縄を転がして付けました。",
+       choices:[["rope","縄目文様","縄文の名前の由来"],["swirl","渦巻き文様","力強い渦の模様"],["none","無文","素朴で使いやすい"]]},
+      {title:"乾かす",type:"tap",taps:2,action:"日陰で見守る",
+       lines:["日陰でゆっくり乾かしています。急ぐとひびが入ります。","乾きました。焼く準備ができました。"]},
+      {title:"焼く",type:"fire",narration:"火加減を見ながら焼きます。薪をくべたり弱めたりして、緑の帯を保ってください。強すぎるとひびが入ります。"}
+    ],
+    house:[
+      {title:"地面を掘る",type:"tap",taps:houseTaps,action:"みんなで掘る",
+       lines:["みんなで地面を掘り下げています。土の匂いがします。","床の形が見えてきました。","掘り下げが進み、住居の輪郭ができました。","もう少しで、柱を立てる深さです。"]},
+      {title:"柱を立てる",type:"tap",taps:houseTaps,action:"柱を起こして立てる",
+       lines:["柱を起こし、穴に立てました。声を合わせて支えます。","柱が並び、家の骨組みが見えてきました。","柱が安定しました。次は梁です。"]},
+      {title:"梁を渡す",type:"tap",taps:Math.max(2,houseTaps-1),action:"梁を渡して結ぶ",
+       lines:["梁を渡し、縄で結びました。","屋根の形が、少しずつ見えてきました。","骨組みが完成しました。屋根を選びます。"]},
+      {title:"屋根を葺く",type:"choiceThenTap",taps:houseTaps,action:"屋根を葺く",
+       narration:"屋根の材料を選びます。三内丸山の復元では、土・茅・樹皮が作り分けられています。屋根の形は復元の推定です。",
+       choices:[["土","土葺き","重くて暖かい"],["茅","茅葺き","軽くて水はけがよい"],["樹皮","樹皮葺き","木の皮を重ねる"]],
+       lines:["屋根を少しずつ葺いています。","雨をしのぐ形になってきました。","屋根が葺き上がりました。"]},
+      {title:"炉を作る",type:"tap",taps:3,action:"炉の石を並べる",
+       lines:["中央に石を並べ、炉の形を作りました。","火を入れました。煙がゆっくりと上ります。","炉の火が安定し、家の中が暖かくなりました。"]}
+    ],
+    rope:[
+      {title:"繊維をほぐす",type:"tap",taps:4,action:"繊維をほぐす",
+       lines:["植物の繊維をほぐし、束にしました。","細い繊維が、たくさん集まりました。","束をそろえ、よる準備ができました。","ほぐし終わりました。"]},
+      {title:"よる",type:"tap",taps:5,action:"縄をよる",
+       lines:["繊維をねじり合わせると、縄らしくなってきました。","手のひらで転がし、締めていきます。","縄が長く伸びてきました。","強く、しなやかな縄になっています。","より上がりました。"]},
+      {title:"仕上げる",type:"choice",narration:"どんな縄に仕上げますか。",
+       choices:[["thick","太い縄","罠や家づくりに"],["thin","細い縄","編布や結び目に"]]}
+    ],
+    bow:[
+      {title:"木を選ぶ",type:"choice",narration:"弓の木を選びます。イヌガヤは遺跡の近くにも生えていました。",
+       choices:[["inugaya","イヌガヤ","しなやかで強い"],["kashi","カシ","硬くて丈夫"]]},
+      {title:"削る",type:"tap",taps:5,action:"木を削る",
+       lines:["石の道具で、少しずつ削っています。","弓の曲線が見えてきました。","しなりを確かめながら削ります。","表面がなめらかになってきました。","削り上がりました。弦を張ります。"]},
+      {title:"弦を張る",type:"tap",taps:3,action:"弦を張る",
+       lines:["繊維の弦を、弓の端に結びました。","弦を張ると、弓が弓らしくなりました。","張り具合を調整しました。"]},
+      {title:"試し引きする",type:"timing",narration:"試し引きです。狙いの帯で放って、弓の調子を確かめてください。"}
+    ],
+    trapkit:[
+      {title:"枝を集める",type:"tap",taps:3,action:"枝を集める",
+       lines:["しなやかな枝を集めました。","罠に使う枝を選びました。","材料がそろいました。"]},
+      {title:"くくり輪を作る",type:"tap",taps:4,action:"くくり輪を作る",
+       lines:["縄で輪を作り、滑らかに動くようにしました。","輪の大きさを、獣の足に合わせました。","仕掛けの要ができました。","くくり輪が完成しました。"]},
+      {title:"仕掛けを組む",type:"tap",taps:3,action:"仕掛けを組む",
+       lines:["枝と縄を組み合わせ、仕掛けを作りました。","獣道に置く形に整えました。","仕掛け罠が完成しました。"]}
+    ],
+    urushi:[
+      {title:"樹液を集める",type:"tap",taps:3,action:"ウルシの樹液を集める",
+       lines:["ウルシの木に傷を付け、樹液を集めました。","樹液を濾して、不純物を取りました。","漆の準備ができました。"]},
+      {title:"下地を塗る",type:"tap",taps:3,action:"下地を塗る",
+       lines:["器に下地を塗り、表面を整えました。","下地が乾き、なめらかになりました。","漆を塗る準備ができました。"]},
+      {title:"漆を塗る",type:"choiceThenTap",taps:4,action:"漆を塗り重ねる",
+       narration:"漆の色を選びます。赤漆の椀や高坏は、祭りやもてなしのハレの器でした。",
+       choices:[["赤","赤漆","祭りに映える赤"],["黒","黒漆","落ち着いた艶"]],
+       lines:["漆を薄く塗りました。艶が出てきました。","重ね塗りで、色が深くなりました。","表面が鏡のように光っています。","塗り上がりました。"]},
+      {title:"湿気で乾かす",type:"tap",taps:2,action:"湿った場所で見守る",
+       lines:["漆は湿気で固まります。静かに見守ります。","乾きました。艶のある椀が完成しました。"]}
+    ]
+  };
+  return steps[id]||[];
+}
+function feelStartCraft(id){
+  var defs=feelCraftDefs(), def=null;
+  defs.forEach(function(d){if(d.id===id)def=d;});
+  if(!def)return;
+  if(!def.can){toast("材料か技術が足りません");return;}
+  /* 材料は完成したときに使う。途中で閉じても材料は減らない */
+  if(ensureFeel(S).energy<def.energy)toast("元気が少なめです。炉のそばで休むと回復します");
+  feelSession={kind:"craft",craftId:id,step:0,tapCount:0,quality:60,data:{layers:0},defName:def.name,energy:def.energy};
+  feelRenderCraftStep();
+}
+function feelCraftStepData(){
+  var s=feelSession;
+  return s.data;
+}
+function feelRenderCraftStep(msg){
+  var s=feelSession;if(!s||s.kind!=="craft")return;
+  var steps=feelCraftSteps(s.craftId), step=steps[s.step];
+  if(!step){feelFinishCraft();return;}
+  var progressDots=steps.map(function(st,i){
+    return '<span class="tag '+(i<s.step?"moss":i===s.step?"gold":"")+'">'+(i+1)+' '+esc(st.title)+'</span>';
+  }).join("");
+  var extra='<div style="margin-top:10px" aria-label="工程の進み具合">'+progressDots+'</div>';
+  var choices="";
+  if(step.type==="choice"||(step.type==="choiceThenTap"&&!s.data.choiceDone)){
+    choices=step.choices.map(function(ch){
+      return feelChoiceBtn("craft-choice:"+ch[0],ch[1],ch[2],"moss");
+    }).join("")+feelChoiceBtn("craft-cancel","やめる","使った材料は戻ります","sub");
+  }else if(step.type==="tap"||step.type==="choiceThenTap"){
+    var left=step.taps-s.tapCount;
+    extra+='<div class="feel-timing"><p style="margin:0">あと <b>'+left+'回</b> 操作すると、次の工程へ進みます。'+
+      (s.craftId==="house"?"仲間が多いほど、回数が少なくなります。":"")+'</p></div>';
+    choices=feelChoiceBtn("craft-tap",step.action,"押すたびに工程が進みます","moss")+
+      feelChoiceBtn("craft-cancel","やめる","使った材料は戻ります","sub");
+  }else if(step.type==="timing"){
+    var zoneW=s.craftId==="knife"&&s.step===3?16:22;
+    s.zoneW=zoneW;s.pos=0;s.dir=1;
+    extra+='<div class="feel-timing"><div class="tm-track"><div class="tm-zone" style="left:'+(50-zoneW/2)+'%;width:'+zoneW+'%"></div>'+
+      '<div class="tm-marker" id="feelMarker" style="left:0%"></div></div>'+
+      '<p>真ん中の帯で打つと、きれいに仕上がります。外れると欠けることがあります。</p></div>';
+    choices=feelChoiceBtn("craft-timing",s.craftId==="bow"?"試し引きで放つ":"今、打つ","タイミングが大事","moss")+
+      feelChoiceBtn("craft-cancel","やめる","使った材料は戻ります","sub");
+  }else if(step.type==="fire"){
+    if(s.fire===undefined){s.fire=50;s.fireTicks=0;s.fireInZone=0;s.cracked=false;}
+    extra+='<div class="feel-cook-gauges"><div class="feel-gauge fire"><div class="g-top"><span>焼く火加減</span><span id="craftFireNum">'+Math.round(s.fire)+'</span></div>'+
+      '<div class="g-track"><div class="g-zone" style="left:38%;width:32%"></div><div class="g-fill" id="craftFireFill" style="width:'+s.fire+'%"></div></div>'+
+      '<small>緑の帯を保つと、きれいに焼けます</small></div>'+
+      '<div class="feel-gauge prog"><div class="g-top"><span>焼き上がり</span><span id="craftProgNum">'+Math.min(100,Math.round((s.fireTicks||0)*9))+'%</span></div>'+
+      '<div class="g-track"><div class="g-fill" id="craftProgFill" style="width:'+Math.min(100,(s.fireTicks||0)*9)+'%"></div></div>'+
+      '<small>火を見守るうちに焼き上がります</small></div></div>';
+    choices='<div class="feel-cook-btns" style="flex:1 1 100%">'+
+      '<button class="sub" data-feel-act="craft-fire-weak">火を弱める</button>'+
+      '<button data-feel-act="craft-fire-strong">薪をくべる</button>'+
+      '<button class="sub" data-feel-act="craft-cancel">やめる<small>材料は戻ります</small></button></div>';
+  }
+  feelOpen(s.defName+" ― "+(s.step+1)+"/"+steps.length+" "+step.title,
+    feelCraftSceneSvg(s.craftId,s.step,s.data),
+    msg||step.narration||"",extra,choices);
+  if(step.type==="timing"){
+    if(feelTimer)clearInterval(feelTimer);
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var speed=reduced?0.5:1.05;
+    feelTimer=setInterval(function(){
+      if(!feelSession||feelSession.kind!=="craft"){clearInterval(feelTimer);feelTimer=null;return;}
+      feelSession.pos+=feelSession.dir*speed;
+      if(feelSession.pos>=100){feelSession.pos=100;feelSession.dir=-1;}
+      if(feelSession.pos<=0){feelSession.pos=0;feelSession.dir=1;}
+      var m=document.getElementById("feelMarker");if(m)m.style.left=feelSession.pos+"%";
+    },30);
+  }
+  if(step.type==="fire"&&!feelTimer){
+    feelTimer=setInterval(function(){
+      var ss=feelSession;
+      if(!ss||ss.kind!=="craft"||feelCraftSteps(ss.craftId)[ss.step].type!=="fire"){
+        clearInterval(feelTimer);feelTimer=null;return;
+      }
+      ss.fireTicks=(ss.fireTicks||0)+1;
+      ss.fire=Math.max(5,ss.fire-2.2);
+      if(ss.fire>=38&&ss.fire<=70){ss.fireInZone=(ss.fireInZone||0)+1;ss.quality=Math.min(100,ss.quality+2);}
+      else if(ss.fire>82){ss.quality=Math.max(0,ss.quality-5);if(Math.random()<0.3)ss.cracked=true;}
+      else ss.quality=Math.max(0,ss.quality-1);
+      if(ss.fireTicks>=12){
+        clearInterval(feelTimer);feelTimer=null;
+        ss.step++;ss.tapCount=0;
+        feelRenderCraftStep(ss.cracked?"焼き上がりましたが、火が強くて小さなひびが入りました。それでも使える器です。":
+          "焼き上がりました。土器の色が、きれいな赤茶色になりました。");
+        return;
+      }
+      var cfn=document.getElementById("craftFireNum"),cff=document.getElementById("craftFireFill");
+      var cpn=document.getElementById("craftProgNum"),cpf=document.getElementById("craftProgFill");
+      if(cfn)cfn.textContent=Math.round(ss.fire);
+      if(cff)cff.style.width=ss.fire+"%";
+      if(cpn)cpn.textContent=Math.min(100,Math.round(ss.fireTicks*9))+"%";
+      if(cpf)cpf.style.width=Math.min(100,ss.fireTicks*9)+"%";
+      if(ss.fireTicks%3===0)feelSetNarration(ss.fire>82?"火が強すぎます。ひびが入る前に弱めてください。":
+        ss.fire<38?"火が弱くなっています。薪をくべてください。":"ちょうどよい火で焼けています。");
+    },650);
+  }
+}
+function feelCraftRefund(){
+  /* 材料は完成時に使うので、やめても材料は減っていない */
+}
+function feelCraftAction(act){
+  var s=feelSession;if(!s||s.kind!=="craft")return;
+  var steps=feelCraftSteps(s.craftId), step=steps[s.step], c=ensureCraft(S);
+  if(act==="craft-cancel"){
+    if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+    feelCraftRefund();feelClose();save();render();
+    toast("ものづくりをやめました。材料は戻っています");
+    return;
+  }
+  if(act.indexOf("craft-choice:")===0){
+    var val=act.split(":")[1];
+    if(s.craftId==="knife"&&s.step===0){
+      s.data.stone=val;
+      if(val==="local"){s.quality-=12;s.data.obsidianUsed=false;}
+      else{
+        if(c.obsidian<1){toast("黒曜石がありません。交易で手に入れるか、地元の石を選んでください");return;}
+        s.data.obsidianUsed=true;s.quality+=8;
+      }
+    }
+    if(s.craftId==="pottery"&&s.step===1)s.data.shape=val;
+    if(s.craftId==="pottery"&&s.step===3)s.data.pattern=val;
+    if(s.craftId==="house"&&s.step===3)s.data.roof=val;
+    if(s.craftId==="rope"&&s.step===2)s.data.ropeKind=val;
+    if(s.craftId==="bow"&&s.step===0)s.data.woodKind=val;
+    if(s.craftId==="urushi"&&s.step===2)s.data.color=val;
+    if(step.type==="choiceThenTap"){
+      s.data.choiceDone=true;s.tapCount=0;
+      feelRenderCraftStep("「"+val+"」を選びました。工程を進めてください。");
+    }else{
+      s.step++;s.tapCount=0;s.data.choiceDone=false;
+      feelRenderCraftStep();
+    }
+    return;
+  }
+  if(act==="craft-tap"){
+    s.tapCount++;
+    if(s.craftId==="pottery"&&s.step===2)s.data.layers=s.tapCount;
+    s.quality=Math.min(100,s.quality+2);
+    var line=(step.lines||[])[Math.min(s.tapCount-1,(step.lines||[]).length-1)]||"工程が進みました。";
+    if(s.tapCount>=step.taps){
+      s.step++;s.tapCount=0;s.data.choiceDone=false;
+      feelRenderCraftStep(line);
+    }else{
+      feelRenderCraftStep(line+"（あと"+(step.taps-s.tapCount)+"回）");
+    }
+    return;
+  }
+  if(act==="craft-timing"){
+    if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+    var dist=Math.abs((s.pos||0)-50), zoneW=s.zoneW||22;
+    var grade=dist<=zoneW/2?"hit":dist<=zoneW?"graze":"miss";
+    var msg="";
+    if(grade==="hit"){s.quality=Math.min(100,s.quality+18);msg="きれいに打てました。破片が、思いどおりに剥がれました。";}
+    else if(grade==="graze"){s.quality+=4;msg="少しずれましたが、使える形になりました。";}
+    else{
+      s.quality=Math.max(0,s.quality-20);s.data.chipped=true;
+      msg=s.craftId==="bow"?"矢はそれましたが、弓のしなりは確かめられました。調整して仕上げます。":
+        "欠けてしまいました。小さくなりましたが、まだナイフとして使えます。次は慎重に。";
+    }
+    s.step++;s.tapCount=0;
+    feelRenderCraftStep(msg);
+    return;
+  }
+  if(act==="craft-fire-weak"){s.fire=Math.max(5,(s.fire||50)-16);feelRenderCraftStep("火を弱めました。炎が落ち着きました。");return;}
+  if(act==="craft-fire-strong"){s.fire=Math.min(100,(s.fire||50)+16);feelRenderCraftStep("薪をくべました。炎が大きくなりました。");return;}
+}
+function feelFinishCraft(){
+  var s=feelSession;if(!s)return;
+  if(feelTimer){clearInterval(feelTimer);feelTimer=null;}
+  var c=ensureCraft(S), id=s.craftId, q=Math.round(Math.max(0,Math.min(100,s.quality)));
+  var title="",narration="",loot={},cheer=null;
+  addFeel(-(s.energy||8),8);
+  /* ここで材料を使う */
+  if(id==="pottery")c.clay=Math.max(0,c.clay-1);
+  if(id==="house"){c.wood=Math.max(0,c.wood-2);c.fiber=Math.max(0,c.fiber-1);}
+  if(id==="rope")c.fiber=Math.max(0,c.fiber-1);
+  if(id==="bow"){c.wood=Math.max(0,c.wood-1);c.fiber=Math.max(0,c.fiber-1);}
+  if(id==="trapkit")c.wood=Math.max(0,c.wood-1);
+  if(id==="knife"&&s.data.obsidianUsed)c.obsidian=Math.max(0,c.obsidian-1);
+  c.madeCount++;
+  gainWorkerExp(S,"craft",6);
+  if(id==="knife"){
+    c.knife++;c.knifeQuality=Math.max(c.knifeQuality,q);
+    title="黒曜石のナイフができた";
+    narration=(s.data.chipped?"欠けたところはありますが、":"")+"鋭い刃のナイフが完成しました（仕上がり "+q+" / 100）。"+
+      "狩りでは獲物が増えやすくなり、調理の下ごしらえも進みます。黒曜石は産地が限られ、交易で運ばれてきた石です。";
+    loot={};cheer=["鋭い刃だ！","狩りが楽しみだね","調理にも使えるね","ありがとう！"];
+    log(S,"黒曜石のナイフを作った（仕上がり"+q+"）。");
+  }else if(id==="pottery"){
+    var shape=s.data.shape||"deep";
+    if(shape==="shallow"){c.potShallow++;title="浅鉢ができた";}
+    else if(shape==="flame"){c.potFlame++;c.potDeep++;title="火焔型風の器ができた";}
+    else{c.potDeep++;title="深鉢ができた";}
+    addItem(S,"dokiware",1);loot={dokiware:1};
+    narration=(s.cracked?"小さなひびはありますが、":"")+
+      (shape==="shallow"?"浅鉢が完成しました（仕上がり "+q+" / 100）。料理を盛り付けて、みんなで囲めます。":
+       shape==="flame"?"炎のような突起の器が完成しました（仕上がり "+q+" / 100）。祭りの器として使えます。深鉢としても使えます。":
+       "深鉢が完成しました（仕上がり "+q+" / 100）。炉で煮込む調理が進みやすくなります。")+
+      " 土器は蔵で交換して貝貨にもできます。";
+    cheer=["きれいな器だ！","文様が素敵だね","今夜の料理に使おう","ありがとう！"];
+    log(S,title+"（仕上がり"+q+"）。");
+  }else if(id==="house"){
+    c.housesBuilt++;c.lastRoof=s.data.roof||"茅";c.houseRoofs.push(c.lastRoof);
+    var granted=false;
+    ensureVillage(S);
+    if(!hasFacility(S,"houses")){S.village.built.push("houses");granted=true;}
+    S.reputation=Math.min(100,S.reputation+2);
+    addFeel(10,14);
+    title="竪穴住居が建った";
+    narration="みんなで建てた"+c.lastRoof+"葺きの竪穴住居が完成しました（仕上がり "+q+" / 100）。"+
+      "俯瞰マップの住居の数に現れています。炉に火が入り、新しい家の中は暖かい。評判 +2。"+
+      (granted?" 住居が増えたので、仲間へのお礼も少し安くなります。":"")+
+      " 屋根の形は復元の推定で、確実なのは掘り下げた床と中央の炉です。";
+    cheer=["新しい家だ！","みんなで建てたね","炉が暖かい！","ありがとう！"];
+    log(S,c.lastRoof+"葺きの竪穴住居をみんなで建てた。");
+  }else if(id==="rope"){
+    c.ropeMade++;addItem(S,"nawa",1);loot={nawa:1};
+    title="縄ができた";
+    narration=(s.data.ropeKind==="thick"?"太くて強い縄":"細くてしなやかな縄")+"が完成しました（仕上がり "+q+" / 100）。在庫に縄が増えました。罠や交換に使えます。";
+    cheer=["強い縄だ！","罠に使えるね","ありがとう","縄文の技術だね"];
+    log(S,"縄をなった。");
+  }else if(id==="bow"){
+    c.bow++;title="弓ができた";
+    narration="手作りの弓が完成しました（仕上がり "+q+" / 100）。狩りの狙いの帯が広くなり、仕留めやすくなります。";
+    cheer=["いい弓だ！","森へ行こう","ありがとう","猟犬も喜んでる"];
+    log(S,"弓を作った。");
+  }else if(id==="trapkit"){
+    c.trapKit++;title="仕掛け罠ができた";
+    narration="仕掛け罠が完成しました（仕上がり "+q+" / 100、今 "+c.trapKit+"つ）。罠の見回りで使うと、獲物が増えます。";
+    cheer=["罠の知恵だね","獣道に仕掛けよう","ありがとう","獲物が楽しみだ"];
+    log(S,"仕掛け罠を作った。");
+  }else if(id==="urushi"){
+    c.urushiBowls++;S.reputation=Math.min(100,S.reputation+1);
+    title="漆の椀ができた";
+    narration=(s.data.color==="黒"?"黒漆":"赤漆")+"の椀が完成しました（仕上がり "+q+" / 100、今 "+c.urushiBowls+"個）。"+
+      "祭りや大切な客をもてなすハレの器です。評判 +1。個人用だったか共用だったかは未解明です。";
+    cheer=["艶がきれいだ！","祭りに使おう","ハレの器だね","ありがとう！"];
+    log(S,"漆の椀を作った。");
+  }
+  feelSession=null;
+  syncUnlocks(S,false);save();render();
+  showResult(title,narration,Object.keys(loot).map(function(k){return PARTS[k].name+" ×"+loot[k];}));
+  var sceneStep=id==="knife"?4:id==="pottery"?5:id==="house"?4:id==="rope"?2:id==="bow"?3:id==="trapkit"?2:3;
+  var extra=(Object.keys(loot).length?feelLootHtml(loot,"作ったものが在庫に加わりました。蔵で交換して貝貨にもできます。").html:"")+
+    '<p class="feel-gain">元気 -'+Math.max(0,(s.energy||8)-(id==="house"?10:0))+'、安心感 +'+(id==="house"?22:8)+'。作ったものは「ものづくり工房」で確認できます。</p>'+
+    feelCheerHtml(cheer);
+  feelOpen(title,feelCraftSceneSvg(id,sceneStep,s.data),narration,extra,
+    (id==="house"?feelChoiceBtn("goto-village","俯瞰マップで家を見る","住居の数が増えています","moss"):
+     id==="knife"||id==="bow"||id==="trapkit"?feelChoiceBtn("goto-forest","森で使ってみる","狩りと罠へ","moss"):
+     feelChoiceBtn("goto-today","炉と店へ","料理と盛り付けへ","moss"))+
+    feelChoiceBtn("goto-craft","工房へ戻る","次のものづくりへ","sub")+
+    feelChoiceBtn("goto-home","住居で休む","炉のそばで回復","sub"));
+}
+
+/* ---- 既存の仕組みとのつなぎ ---- */
+function updateFeelPanels(){
+  if(!S)return;
+  ensureFeel(S);ensureCraft(S);
+  updateFeelHome();
+  updateFeelForest();
+  updateFeelGather("river");
+  updateFeelGather("sea");
+  updateFeelCookBanner();
+  updateFeelCraft();
+  var chip=document.getElementById("chipHome");
+  if(chip){
+    var phase=(typeof uiPhase!=="undefined")?uiPhase:"asa";
+    chip.classList.toggle("ready",phase==="yoru"||ensureFeel(S).energy<40);
+    var small=chip.querySelector("small");
+    if(small)small.textContent=phase==="yoru"?"炉と安心・元気"+ensureFeel(S).energy:
+      "炉のそばで休む・元気"+ensureFeel(S).energy;
+  }
+}
+(function hookFeelRender(){
+  var orig=window.render;
+  if(typeof orig!=="function")return;
+  window.render=function(){
+    var r=orig.apply(this,arguments);
+    updateFeelPanels();
+    return r;
+  };
+})();
+(function hookFeelActions(){
+  var origHunt=window.doHunt;
+  if(typeof origHunt==="function"){
+    window.doHunt=function(method){
+      var before=S.huntsLeft;
+      var r=origHunt.apply(this,arguments);
+      if(S.huntsLeft<before){
+        addFeel(method==="trap"?-8:-10,3);
+        save();render();
+      }
+      return r;
+    };
+  }
+  var origCook=window.doCook;
+  if(typeof origCook==="function"){
+    window.doCook=function(recipeId,quality){
+      var r=origCook.apply(this,arguments);
+      addFeel(-6,quality>=80?7:4);
+      save();
+      return r;
+    };
+  }
+  var origServe=window.serveCustomer;
+  if(typeof origServe==="function"){
+    window.serveCustomer=function(){
+      var before=S.servedCount;
+      var r=origServe.apply(this,arguments);
+      if(S.servedCount>before){addFeel(-3,3);save();render();}
+      return r;
+    };
+  }
+  var origFestival=window.holdFestival;
+  if(typeof origFestival==="function"){
+    window.holdFestival=function(){
+      var before=ensureLife(S).festivalCount;
+      var r=origFestival.apply(this,arguments);
+      if(S.life.festivalCount>before){addFeel(-8,14);save();render();}
+      return r;
+    };
+  }
+  var origNextDay=window.nextDay;
+  if(typeof origNextDay==="function"){
+    window.nextDay=function(){
+      var r=origNextDay.apply(this,arguments);
+      var f=ensureFeel(S);
+      f.energy=Math.max(62,Math.min(100,72+Math.round(f.calm/6)));
+      f.calm=Math.max(35,Math.min(100,f.calm-6+10));
+      save();render();
+      return r;
+    };
+  }
+})();
+/* 調理ボタンは体感調理へ（切りの時は今までどおり） */
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;
+  if(!t||t.disabled||!S)return;
+  if(t.dataset&&t.dataset.cook&&ensureFeel(S).cookFeel){
+    e.preventDefault();e.stopPropagation();
+    feelStartCook(t.dataset.cook);
+  }
+},true);
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;
+  if(!t||t.disabled||!S)return;
+  if(t.dataset.place||t.hasAttribute("data-phase-btn")){updateFeelPanels();}
+  if(t.dataset.feelHome){feelHomeAction(t.dataset.feelHome);return;}
+  if(t.dataset.feelForest){feelStartForest(t.dataset.feelForest);return;}
+  if(t.dataset.feelSpot){
+    var parts=t.dataset.feelSpot.split(":");
+    feelGatherTap(parts[0],+parts[1]);return;
+  }
+  if(t.dataset.feelClaim){feelGatherClaim(t.dataset.feelClaim);return;}
+  if(t.dataset.feelCookToggle){
+    var f=ensureFeel(S);f.cookFeel=!f.cookFeel;save();render();
+    toast(f.cookFeel?"体感調理に戻しました":"さっと作る形に切り替えました");
+    return;
+  }
+  if(t.dataset.feelCraft){feelStartCraft(t.dataset.feelCraft);return;}
+  if(t.dataset.feelMaterial){feelMaterial(t.dataset.feelMaterial);return;}
+  if(t.dataset.feelAct){
+    var act=t.dataset.feelAct;
+    if(act==="close"){feelClose();return;}
+    if(act==="goto-home"||act==="goto-today"||act==="goto-village"||act==="goto-forest"||act==="goto-craft"){
+      feelClose();
+      var target={ "goto-home":"home","goto-today":"today","goto-village":"village",
+        "goto-forest":"forest","goto-craft":"craft"}[act];
+      if(target==="today"||target==="village"){
+        var tb=document.querySelector('[data-tab="'+target+'"]');if(tb)tb.click();
+      }else{
+        document.querySelectorAll("section.tabpage").forEach(function(p){p.classList.remove("active");});
+        var pg=document.getElementById("tab-"+target);if(pg)pg.classList.add("active");
+        document.querySelectorAll(".tabs button").forEach(function(b){
+          b.setAttribute("aria-selected",b.dataset.tab===(target==="forest"||target==="home"||target==="craft"?"village":target)?"true":"false");
+        });
+      }
+      window.scrollTo({top:0,behavior:"smooth"});
+      render();
+      return;
+    }
+    if(act.indexOf("cook-")===0){feelCookAction(act);return;}
+    if(act.indexOf("craft-")===0){feelCraftAction(act);return;}
+    feelForestChoice(act);
+    return;
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    var ov=document.getElementById("feelOverlay");
+    if(ov&&ov.classList.contains("show")){
+      if(feelSession&&feelSession.kind==="craft")feelCraftAction("craft-cancel");
+      else if(feelSession&&feelSession.kind==="cook")feelCookAction("cook-cancel");
+      else feelClose();
+    }
+  }
 });
 
 S=load()||newState();
